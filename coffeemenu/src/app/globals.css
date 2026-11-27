@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   coffeemenu — dark & luxe
+   Charcoal canvas, champagne gold, serif display for the wordmark and section
+   headings, Vazirmatn for Persian body copy.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --color-canvas: #14100e;
+  --color-surface: #1d1814;
+  --color-surface-2: #241d17;
+
+  --color-ink: #f2ebe0;
+  --color-ink-soft: #d9cec0;
+  --color-muted: #9a8873;
+
+  --color-gold: #c8a165;
+  --color-gold-soft: #e8d6b6;
+  --color-line: #2e2620;
+  --color-line-strong: #3a3027;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-gold) 35%, transparent);
+  color: var(--color-gold-soft);
+}
+
+/* The category strip scrolls horizontally on phones; hide its scrollbar. */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}

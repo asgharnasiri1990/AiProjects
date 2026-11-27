@@ -1,6 +1,6 @@
 # AiProjects
 
-Seven **independent** Next.js apps in one git repo. There is no workspace tooling, no
+Eight **independent** Next.js apps in one git repo. There is no workspace tooling, no
 root `package.json`, and no shared code: each app owns its `package.json`,
 `node_modules`, and `AGENTS.md`. Always `cd` into the app directory before running
 anything — `npm install` / `npm run dev` at the repo root does nothing useful.
@@ -14,8 +14,10 @@ anything — `npm install` / `npm run dev` at the repo root does nothing useful.
 | `myportfolio3/` | `portfolio-v3` | **The live portfolio** — monochrome, reference-style single page, English default with a Persian RTL version. Paper/ink themes, scroll reveal, animated counters. Content in `src/content/`. See `myportfolio3/AGENTS.md`. |
 | `price-compare/` | `price-compare` | **Phone price comparator** — Persian RTL; one model across Technolife, Farnaa and user-supplied URLs. Prices are scraped live; a broken shop shows an error row, never a fake price. See `price-compare/AGENTS.md` and `price-compare/PROGRESS.md`. |
 | `mobilepayam/` | `mobilepayam` | **MobilePayam** — Digikala-style Persian storefront for phones and accessories. Front-end only for v1: 6 categories / 24 products seeded from `src/data/catalog.ts` and persisted in `localStorage`, including a working in-browser admin. See `mobilepayam/AGENTS.md` and `PROGRESS.md`. |
+| `coffeemenu/` | `coffeemenu` | **coffeMenu** — Persian RTL single-page digital menu for a coffeeshop (QR-at-the-table). Dark/charcoal + champagne-gold direction chosen from `mockups/03-dark-luxe.html`; 6 categories seeded in `src/data/menu.ts`, Persian numerals, Toman prices. See `coffeemenu/AGENTS.md`. |
+| `mockups/` | — | Not an app. Design boards (`01-warm-cozy`, `02-modern-minimal`, `03-dark-luxe`, `04-editorial-print`) plus the `build.mjs` that generates them from one content array. `03` is the direction `coffeemenu/` implements. |
 
-All seven apps use the same stack: **Next.js 16.4.3 (App Router) · React 19.3 · TypeScript 5 · Tailwind CSS v4**.
+All eight apps use the same stack: **Next.js 16.4.3 (App Router) · React 19.3 · TypeScript 5 · Tailwind CSS v4**.
 
 ## Read the framework first
 
