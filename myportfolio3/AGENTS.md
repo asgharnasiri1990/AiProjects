@@ -85,17 +85,22 @@ module-not-found error. The fonts are bundled; the site builds offline.
   the bar stays on one line.
 - **Mobile:** root font is 17px under 640px, work cards are one column, and
   labels/body copy are bumped up; desktop keeps two columns and the smaller labels.
-- **Work images** are real screenshots (`work-*.webp`), rendered grayscale.
-  Do not replace them with stock photos; keep the `work.ts` sources real.
-- **The project section is a 3D sphere** (`components/work-sphere.tsx`): twelve
-  cards on a Fibonacci sphere, radius from the stage height (`.48`) with cards at
-  `.58` of that radius, `perspective: 1500`. It spins slowly on its own (~4°/s),
-  the section's travel through the viewport adds up to 150° of yaw, and dragging
-  adds yaw/pitch with momentum. Cards that turn edge-on dim (never vanish
-  completely) so they don't read as slivers. The section title sits on a paper
-  plate above the cards. Clicking a card opens the detail modal; the modal CTA is
-  `View source` when the item has a repository and `Open site` when it only has a
-  `live` URL.
+- **Work images** are real screenshots (`work-*.webp`). Do not replace them with
+  stock photos; keep the `work.ts` sources real. They render **in colour** inside
+  the globe and the project modal (owner's choice, 2026-11-21) — the rest of the
+  page stays monochrome.
+- **The project section is a photo globe** (`components/work-sphere.tsx`), modelled
+  on the "Photo Globe" reference: latitude/longitude rows of tiles (8 rows,
+  15 columns at the equator, fewer towards the poles) laid on the sphere with
+  `rotateY(lon) rotateX(-lat) translateZ(R)`, small paper-coloured gaps between
+  them, `backface-visibility: hidden` so the far side reads as a solid ball. The
+  12 project screenshots cycle across the tiles. The heading sits above the globe,
+  not on top of it. It spins on its own (~9°/s), the section's travel through the
+  viewport adds up to 120° of yaw, dragging adds yaw/pitch with momentum, and a
+  wheel gesture **inside the globe** spins it faster instead of scrolling the
+  page (outside the globe the page scrolls normally). Clicking a tile opens that
+  project's modal; the CTA is `View source` with a repository and `Open site`
+  with only a `live` URL.
 - **Services** are intentionally the five labels from the reference (the
   owner's choice): UI/UX, WEB DESIGN, LANDING PAGE DESIGN, UI DESIGN FIGMA,
   MOBILE APP DESIGN. The accordion opens one row at a time.
