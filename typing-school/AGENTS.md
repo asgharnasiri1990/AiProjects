@@ -66,7 +66,15 @@ src/app/lessons/[slug]      one lesson, driven by the player
   which course an id belongs to.
 - Persian UI uses **Persian numerals** via `num(value, locale)`. Do not call
   `toLocaleString` — output must be identical everywhere.
-- The player takes `dir`, `rows` and `labels`; it never assumes a language.
+- **The player takes `dir`, `rows`, `labels` and `locale`**; it never assumes a
+  language.
+- **Practice parity with the reference site** (utype.ir): a stopwatch (`mm:ss`),
+  a pause that freezes the clock and blocks input, and an on-screen keyboard that
+  is **hidden by default** behind a toggle. Keep those three: they are what makes
+  the session feel like the original. `pause` is a reducer action, not a flag, so
+  paused time is subtracted from WPM instead of inflating the clock.
+- The result panel reports **most-missed keys** from `state.missed`; it is
+  populated only by wrong keystrokes, so an empty list means a clean run.
 
 ## Rules that matter
 

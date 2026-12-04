@@ -38,22 +38,41 @@ type State = {
   typed: string;
   strokes: number;
   errors: number;
+  missed: Record<string, number>;
   startedAt: number | null;
   finishedAt: number | null;
+  pausedAt: number | null;
+  pausedMs: number;
 };
 
 type Action =
   | { type: "char"; char: string; at: number }
   | { type: "backspace" }
   | { type: "finish"; at: number }
+  | { type: "pause"; at: number }
+  | { type: "resume"; at: number }
   | { type: "reset"; target: string };
+
+const BLANK = {
+  typed: "",
+  strokes: 0,
+  errors: 0,
+  missed: {},
+  startedAt: null,
+  finishedAt: null,
+  pausedAt: null,
+  pausedMs: 0,
+} as const;
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "char": {
-      if (state.finishedAt || state.typed.length >= state.target.length) return state;
+      if (state.finishedAt || state.pausedAt || state.typed.length >= state.target.length) {
+        return state;
+      }
 
       const expected = state.target[state.typed.length];
+      const correct = action.char === expected;
       const typed = state.typed + action.char;
       const done = typed.length >= state.target.length;
 
@@ -61,14 +80,17 @@ function reducer(state: State, action: Action): State {
         ...state,
         typed,
         strokes: state.strokes + 1,
-        errors: state.errors + (action.char === expected ? 0 : 1),
+        errors: state.errors + (correct ? 0 : 1),
+        missed: correct
+          ? state.missed
+          : { ...state.missed, [expected]: (state.missed[expected] ?? 0) + 1 },
         startedAt: state.startedAt ?? action.at,
         finishedAt: done ? action.at : null,
       };
     }
 
     case "backspace": {
-      if (state.finishedAt || state.typed.length === 0) return state;
+      if (state.finishedAt || state.pausedAt || state.typed.length === 0) return state;
       return { ...state, typed: state.typed.slice(0, -1) };
     }
 
@@ -77,16 +99,30 @@ function reducer(state: State, action: Action): State {
       return { ...state, finishedAt: action.at };
     }
 
-    case "reset":
+    case "pause": {
+      if (!state.startedAt || state.finishedAt || state.pausedAt) return state;
+      return { ...state, pausedAt: action.at };
+    }
+
+    case "resume": {
+      if (!state.pausedAt) return state;
       return {
-        target: action.target,
-        typed: "",
-        strokes: 0,
-        errors: 0,
-        startedAt: null,
-        finishedAt: null,
+        ...state,
+        pausedAt: null,
+        pausedMs: state.pausedMs + (action.at - state.pausedAt),
       };
+    }
+
+    case "reset":
+      return { ...BLANK, target: action.target };
   }
+}
+
+function clock(ms: number): string {
+  const total = Math.floor(Math.max(0, ms) / 1000);
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 export function TypingSession({
@@ -106,25 +142,30 @@ export function TypingSession({
   t,
 }: SessionProps) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
+    ...BLANK,
     target: text,
-    typed: "",
-    strokes: 0,
-    errors: 0,
-    startedAt: null,
-    finishedAt: null,
   }));
   const [now, setNow] = useState(() => Date.now());
+  const [showKeyboard, setShowKeyboard] = useState(false);
   const recorded = useRef(false);
 
   const finished = state.finishedAt !== null;
+  const paused = state.pausedAt !== null;
+  const running = Boolean(state.startedAt) && !finished && !paused;
+
+  // The clock freezes while paused and stops for good when finished.
+  const frozenNow = state.pausedAt ?? state.finishedAt ?? now;
   const stats = statsFor(
     state.typed,
     state.target,
     state.strokes,
     state.errors,
     state.startedAt,
-    state.finishedAt ?? now,
+    frozenNow,
+    state.pausedMs,
   );
+  const elapsed = state.startedAt ? frozenNow - state.startedAt - state.pausedMs : 0;
+
   const nextChar = state.target[state.typed.length];
   const hint = hintFromRows(rows, nextChar);
   const fingerLabel = hint.finger ? (labels[hint.finger] ?? FINGER_LABEL[hint.finger as Finger]) : "";
@@ -133,11 +174,17 @@ export function TypingSession({
   const progress = Math.min(100, Math.round((state.typed.length / state.target.length) * 100));
   const secondsLeft =
     mode === "test" && timeLimit && state.startedAt
-      ? Math.max(0, Math.ceil(timeLimit - (now - state.startedAt) / 1000))
+      ? Math.max(0, Math.ceil(timeLimit - elapsed / 1000))
       : null;
+
+  const missed = Object.entries(state.missed)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
   // Keyboard input goes to the window, so the learner never has to click a field.
   useEffect(() => {
+    if (paused || finished) return;
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.key === "Backspace") {
@@ -152,28 +199,28 @@ export function TypingSession({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [paused, finished]);
 
   // Live clock while a session is running.
   useEffect(() => {
-    if (!state.startedAt || finished) return;
+    if (!running) return;
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
-  }, [state.startedAt, finished]);
+  }, [running]);
 
   // The 60-second test ends on the clock, not on the text.
   useEffect(() => {
-    if (mode !== "test" || !timeLimit || !state.startedAt || finished) return;
+    if (mode !== "test" || !timeLimit || !running || !state.startedAt) return;
     const startedAt = state.startedAt;
+    const pausedMs = state.pausedMs;
     const id = window.setInterval(() => {
       const tick = Date.now();
-      setNow(tick);
-      if (tick - startedAt >= timeLimit * 1000) {
-        dispatch({ type: "finish", at: startedAt + timeLimit * 1000 });
+      if (tick - startedAt - pausedMs >= timeLimit * 1000) {
+        dispatch({ type: "finish", at: startedAt + pausedMs + timeLimit * 1000 });
       }
     }, 200);
     return () => window.clearInterval(id);
-  }, [mode, timeLimit, state.startedAt, finished]);
+  }, [mode, timeLimit, running, state.startedAt, state.pausedMs]);
 
   // Persist exactly once per attempt.
   useEffect(() => {
@@ -197,6 +244,11 @@ export function TypingSession({
     dispatch({ type: "reset", target: makeText ? makeText() : text });
   }
 
+  function togglePause() {
+    setNow(Date.now());
+    dispatch({ type: paused ? "resume" : "pause", at: Date.now() });
+  }
+
   const current = lessonId ? findLesson(lessonId) : undefined;
   const next = current ? nextLessonIn(current) : null;
 
@@ -208,13 +260,21 @@ export function TypingSession({
           {subtitle && <p className="mt-1 text-sm">{subtitle}</p>}
         </div>
 
-        <dl className="flex items-center gap-2">
+        <dl className="flex flex-wrap items-center gap-2">
+          <Stat
+            label={t.sessionTime}
+            value={
+              mode === "test" && timeLimit
+                ? clock(Math.max(0, timeLimit * 1000 - elapsed))
+                : clock(elapsed)
+            }
+          />
           <Stat label={t.sessionWpm} value={num(stats.wpm, locale)} />
           <Stat label={t.sessionAccuracy} value={`${num(stats.accuracy, locale)}%`} />
           {secondsLeft !== null ? (
             <Stat
-              label={t.sessionTime}
-              value={locale === "fa" ? `${num(secondsLeft, locale)} ثانیه` : `${secondsLeft}s`}
+              label={t.sessionDone}
+              value={`${num(progress, locale)}%`}
               accent
             />
           ) : (
@@ -236,7 +296,7 @@ export function TypingSession({
         />
       </div>
 
-      <div className="rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
+      <div className="relative rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
         {!state.startedAt && !finished && (
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-teal-dark">
             {t.sessionStartTyping}
@@ -262,6 +322,23 @@ export function TypingSession({
             );
           })}
         </p>
+
+        {paused && (
+          <div className="absolute inset-0 grid place-items-center rounded-xl bg-white/85 backdrop-blur-[2px]">
+            <div className="text-center">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-dark">
+                {t.sessionPause}
+              </p>
+              <button
+                type="button"
+                onClick={togglePause}
+                className="mt-3 rounded-md bg-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
+              >
+                {t.sessionResume}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -279,16 +356,34 @@ export function TypingSession({
             t.sessionWellDone
           )}
         </p>
-        <button
-          type="button"
-          onClick={restart}
-          className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
-        >
-          {mode === "test" ? t.sessionNewTest : t.sessionRestart}
-        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowKeyboard((value) => !value)}
+            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
+          >
+            {showKeyboard ? t.sessionHideKeyboard : t.sessionShowKeyboard}
+          </button>
+          <button
+            type="button"
+            onClick={togglePause}
+            disabled={!state.startedAt || finished}
+            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark disabled:opacity-50"
+          >
+            {paused ? t.sessionResume : t.sessionPause}
+          </button>
+          <button
+            type="button"
+            onClick={restart}
+            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
+          >
+            {mode === "test" ? t.sessionNewTest : t.sessionRestart}
+          </button>
+        </div>
       </div>
 
-      <VirtualKeyboard nextChar={nextChar} rows={rows} />
+      {showKeyboard && <VirtualKeyboard nextChar={nextChar} rows={rows} />}
 
       {finished && (
         <div className="rounded-xl border border-teal/30 bg-teal-soft/60 p-6 sm:p-8">
@@ -309,10 +404,32 @@ export function TypingSession({
                   : `${num(stats.wpm, locale)} WPM`}
               </p>
               <p className="mt-1 text-sm">
-                {num(stats.accuracy, locale)}% ·{" "}
+                {num(stats.accuracy, locale)}% · {clock(elapsed)} ·{" "}
                 {fill(t.sessionErrors, { n: num(state.errors, locale) })} ·{" "}
                 {fill(t.sessionKeystrokes, { n: num(state.strokes, locale) })}
               </p>
+
+              {missed.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+                    {t.sessionMissed}
+                  </p>
+                  <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                    {missed.map(([char, count]) => (
+                      <li
+                        key={char}
+                        className="rounded border border-line-strong bg-white px-2 py-0.5 font-mono text-[12px] text-ink"
+                      >
+                        {char === " " ? "␣" : char}
+                        <span className="ms-1.5 text-[11px] text-error">
+                          ×{num(count, locale)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {mode === "lesson" && (
                 <p className="mt-2 text-xs text-muted">
                   {fill(t.sessionTarget, {

@@ -22,6 +22,18 @@ v1 shipped in English; the Persian course and UI are in.
 - Progress store on `localStorage` via `useSyncExternalStore`.
 - Placeholder photography with credits.
 
+### Parity pass against utype.ir
+
+- Compared the live practice screen: utype runs a **stopwatch** (counts up from
+  00:00), a **pause** control that freezes the session, and an **on-screen
+  keyboard hidden by default**, opened from a small button at the bottom.
+  Its results screen reports time, speed, accuracy and errors.
+- Added all of those: `mm:ss` clock, pause/resume overlay, keyboard toggle,
+  elapsed time in the results, and a most-missed-keys list.
+- Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
+  summer/yalda) and the in-player progress chart. Both are cosmetic; the chart
+  exists at `/progress`.
+
 ### Persian
 
 - `ts-locale` cookie + header switch; the root layout sets `dir="rtl"`, loads

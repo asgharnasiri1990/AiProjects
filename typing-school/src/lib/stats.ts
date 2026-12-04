@@ -13,9 +13,9 @@ export type Stats = {
   done: boolean;
 };
 
-export function elapsedMinutes(startedAt: number | null, now: number): number {
+export function elapsedMinutes(startedAt: number | null, now: number, pausedMs = 0): number {
   if (!startedAt) return 0;
-  return Math.max(0, (now - startedAt) / 60000);
+  return Math.max(0, (now - startedAt - pausedMs) / 60000);
 }
 
 /**
@@ -31,13 +31,14 @@ export function statsFor(
   errors: number,
   startedAt: number | null,
   now: number,
+  pausedMs = 0,
 ): Stats {
   let correct = 0;
   for (let i = 0; i < typed.length; i += 1) {
     if (typed[i] === target[i]) correct += 1;
   }
 
-  const minutes = elapsedMinutes(startedAt, now);
+  const minutes = elapsedMinutes(startedAt, now, pausedMs);
   // A five-character word is the conventional unit, so 200 chars/min ≈ 40 wpm.
   // Clamp: an instant completion (or a pasted-looking burst) must not report a
   // six-figure speed into the progress store.
