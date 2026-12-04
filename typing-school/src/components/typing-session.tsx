@@ -43,6 +43,8 @@ type State = {
   finishedAt: number | null;
   pausedAt: number | null;
   pausedMs: number;
+  /** Timestamp of the last wrong key, for the red flash. */
+  errorAt: number | null;
 };
 
 type Action =
@@ -62,6 +64,7 @@ const BLANK = {
   finishedAt: null,
   pausedAt: null,
   pausedMs: 0,
+  errorAt: null,
 } as const;
 
 function reducer(state: State, action: Action): State {
@@ -72,7 +75,24 @@ function reducer(state: State, action: Action): State {
       }
 
       const expected = state.target[state.typed.length];
-      const correct = action.char === expected;
+
+      // Locked input, like the reference site: a wrong key never advances the
+      // caret. It is counted, flashed red, and the same character is asked for
+      // again until it is typed correctly.
+      if (action.char !== expected) {
+        return {
+          ...state,
+          strokes: state.strokes + 1,
+          errors: state.errors + 1,
+          missed: {
+            ...state.missed,
+            [expected]: (state.missed[expected] ?? 0) + 1,
+          },
+          startedAt: state.startedAt ?? action.at,
+          errorAt: action.at,
+        };
+      }
+
       const typed = state.typed + action.char;
       const done = typed.length >= state.target.length;
 
@@ -80,12 +100,9 @@ function reducer(state: State, action: Action): State {
         ...state,
         typed,
         strokes: state.strokes + 1,
-        errors: state.errors + (correct ? 0 : 1),
-        missed: correct
-          ? state.missed
-          : { ...state.missed, [expected]: (state.missed[expected] ?? 0) + 1 },
         startedAt: state.startedAt ?? action.at,
         finishedAt: done ? action.at : null,
+        errorAt: null,
       };
     }
 
@@ -309,11 +326,12 @@ export function TypingSession({
           data-testid="stream"
         >
           {[...state.target].map((char, index) => {
+            const flashing = state.errorAt !== null && frozenNow - state.errorAt < 400;
             let className = "todo";
             if (index < state.typed.length) {
-              className = state.typed[index] === char ? "done" : "wrong";
+              className = "done";
             } else if (index === state.typed.length) {
-              className = "current";
+              className = flashing ? "wrong flash" : "current";
             }
             return (
               <span key={index} className={className}>

@@ -37,6 +37,14 @@ v1 shipped in English; the Persian course and UI are in.
 - Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
   summer/yalda).
 
+### Locked input
+
+- Confirmed on utype: a wrong key does not move the caret — the same character
+  is asked for until it is typed correctly. Replaced the Monkeytype-style
+  "advance and mark red" model with that: wrong keys are counted, flash the
+  current character, and leave `typed` unchanged. Backspace is still allowed
+  (utype's own keyboard has one); it only undoes correct progress.
+
 ### Persian
 
 - `ts-locale` cookie + header switch; the root layout sets `dir="rtl"`, loads

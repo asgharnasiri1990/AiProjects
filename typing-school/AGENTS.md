@@ -75,6 +75,11 @@ src/app/lessons/[slug]      one lesson, driven by the player
   paused time is subtracted from WPM instead of inflating the clock.
 - The result panel reports **most-missed keys** from `state.missed`; it is
   populated only by wrong keystrokes, so an empty list means a clean run.
+- **Input is locked, like the reference site.** A wrong key does not advance the
+  caret: it counts as a stroke and an error, increments `missed[expected]`, sets
+  `errorAt` for the red flash, and the same character is requested again. Never
+  "helpfully" append the wrong character — the reference asks for the character
+  until it is right, and the drill depends on that.
 
 ## Rules that matter
 
