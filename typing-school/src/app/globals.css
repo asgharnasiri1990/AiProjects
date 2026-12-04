@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   typing-school — light, teal, content-forward
+   Close in spirit to the reference site (white surface, grey copy, teal accent)
+   without copying its layout or assets.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --color-canvas: #fefefe;
+  --color-surface: #f7f9f9;
+  --color-surface-2: #eef2f2;
+
+  --color-ink: #1f2424;
+  --color-body: #616161;
+  --color-muted: #8a9292;
+
+  --color-teal: #009688;
+  --color-teal-dark: #00695c;
+  --color-teal-soft: #e6f4f2;
+  --color-error: #c2410c;
+
+  --color-line: #e4e8e8;
+  --color-line-strong: #d3dada;
+
+  /* Finger colours for the on-screen keyboard. */
+  --color-f-lp: #e3a3a3;
+  --color-f-lr: #e8c58f;
+  --color-f-lm: #bdd6a8;
+  --color-f-li: #9fc6d8;
+  --color-f-ri: #a9b8e0;
+  --color-f-rm: #c3a8d8;
+  --color-f-rr: #e3a3c8;
+  --color-f-rp: #d9a89a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-teal) 22%, transparent);
+  color: var(--color-teal-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Typing surface: the text stream is monospace and never reflows mid-word. */
+.stream {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  line-height: 2.1;
+  letter-spacing: 0.01em;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.stream .done {
+  color: var(--color-ink);
+}
+
+.stream .wrong {
+  color: var(--color-error);
+  background-color: #fdece6;
+  border-radius: 2px;
+}
+
+.stream .todo {
+  color: var(--color-muted);
+}
+
+.stream .current {
+  color: var(--color-ink);
+  box-shadow: inset 2px 0 0 var(--color-teal);
+  background-color: var(--color-teal-soft);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stream .current {
+    animation: caret-pulse 1s steps(2, start) infinite;
+  }
+}
+
+@keyframes caret-pulse {
+  50% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+/* Hide the scrollbar on the horizontal lesson strip. */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
