@@ -34,5 +34,16 @@
   ],
   "hero": [
     "photos/hero-1.jpg"
+  ],
+  "iced": [
+    "photos/iced-1.jpg",
+    "photos/iced-2.jpg",
+    "photos/iced-3.jpg"
+  ],
+  "salad": [
+    "photos/salad-1.jpg",
+    "photos/salad-2.jpg",
+    "photos/sandwich-1.jpg",
+    "photos/sandwich-2.jpg"
   ]
 }

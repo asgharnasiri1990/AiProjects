@@ -25,3 +25,13 @@ candidate sets. Swap in the shop’s own photos before launch.
 - `breakfast-2.jpg` — _Blueberry Pancakes (29903206507).jpg_ by Theo Crazzolara (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Blueberry_Pancakes_(29903206507).jpg
 - `breakfast-3.jpg` — _Breakfast at yak's koffee shop and cafe, just south of mount shasta (14839191208).jpg_ by george ruiz (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Breakfast_at_yak%27s_koffee_shop_and_cafe,_just_south_of_mount_shasta_(14839191208).jpg
 - `hero-1.jpg` — _Making of Latte art of cappuccino on Coffee Right in Brno, Brno-City District.jpg_ by Frettie (CC BY 3.0) — https://commons.wikimedia.org/wiki/File:Making_of_Latte_art_of_cappuccino_on_Coffee_Right_in_Brno,_Brno-City_District.jpg
+
+## Added with the second menu pass
+
+- `iced-1.jpg` — _Iced coffee (Eiskaffee).jpg_ by Anke Klitzing (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Iced_coffee_(Eiskaffee).jpg
+- `iced-2.jpg` — _Japanese iced coffee - 01.jpg_ by Quercus acuta (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Japanese_iced_coffee_-_01.jpg
+- `iced-3.jpg` — _Iced Coffee in Glass - Sunshine Coffee - Laramie Cafe (53838344552).jpg_ by Tony Webster (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Iced_Coffee_in_Glass_-_Sunshine_Coffee_-_Laramie_Cafe_(53838344552).jpg
+- `salad-1.jpg` — _CaesarSaladaRubySlipperSept08.jpg_ by Infrogmation of New Orleans (CC BY-SA 3.0) — https://commons.wikimedia.org/wiki/File:CaesarSaladaRubySlipperSept08.jpg
+- `salad-2.jpg` — _Grounded Coffee Cafe Old Jefferson Louisiana Caesar Salad.jpg_ by Infrogmation of New Orleans (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Grounded_Coffee_Cafe_Old_Jefferson_Louisiana_Caesar_Salad.jpg
+- `sandwich-1.jpg` — _Croissant sandwiches (8691108157).jpg_ by Cafeterías Nebraska (CC BY 2.0) — https://commons.wikimedia.org/wiki/File:Croissant_sandwiches_(8691108157).jpg
+- `sandwich-2.jpg` — _Club sandwich at Café Picnic.jpg_ by JIP (CC BY-SA 4.0) — https://commons.wikimedia.org/wiki/File:Club_sandwich_at_Caf%C3%A9_Picnic.jpg
