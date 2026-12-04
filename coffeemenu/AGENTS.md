@@ -18,6 +18,12 @@ npx tsc --noEmit     # types
 npm run build        # the real gate
 ```
 
+Deployed on Vercel: **https://coffee-rest.vercel.app** (project `coffeemenu`,
+owner `payamasghar2020-8632`). `vercel --prod` from this folder redeploys; `.vercel/`
+is gitignored. The project's Root Directory must stay **empty** — the repo root is
+the monorepo, so setting it to `coffeemenu` makes Vercel look for
+`coffeemenu/coffeemenu` and fail.
+
 ## Visual source of truth
 
 `../mockups/03-dark-luxe.html` — the chosen direction ("Dark & luxe").
