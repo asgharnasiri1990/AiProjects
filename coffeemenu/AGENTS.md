@@ -35,10 +35,13 @@ The other three mockups in `../mockups/` were the rejected options.
 ## Layout rules that matter
 
 - Items are **cards** in a responsive grid — 2 columns by default, 3 at `md` —
-  with a 4:3 photo on top, name + English label, description, price and the
-  add-to-cart control. The first version used rows with small circular thumbs
-  and dotted leaders; that was replaced on request, so
+  with a 4:3 photo on top, name + English label, description, dietary chips,
+  price and the add-to-cart control. The first version used rows with small
+  circular thumbs and dotted leaders; that was replaced on request, so
   `mockups/03-dark-luxe.html` no longer matches.
+- A filter row sits under the category strip: "همه" plus every tag with its
+  item count. Filtering is client-side in `src/components/menu.tsx`; the strip
+  and the grid both shrink to the categories that still have matches.
 - The category strip is sticky and sets `scroll-mt-[70px]` on sections; change
   one and you must change the other.
 - Hero and card photos use `next/image` with `fill`; `images.unoptimized` is on,
@@ -47,33 +50,61 @@ The other three mockups in `../mockups/` were the rejected options.
 - The page carries `pb-20 sm:pb-24` so the fixed order bar never covers the
   footer.
 
+## Options and tags
+
+```
+src/data/menu.ts            items, option groups, tags, price maths
+src/components/menu.tsx     filter row + grid (client component)
+src/components/item-options.tsx  option picker sheet
+```
+
+- An item may carry `options: OptionGroup[]`. `single` groups are required and
+  fall back to `defaultId` (else the first choice); `multi` groups are
+  optional. Choice `delta` is added to the base price.
+- `normaliseOptions()` filters unknown choices, fills defaults and orders the
+  result by group — so the same selection always yields the same cart key.
+- Tags are typed: `diet` tags (`vegan`, `vegetarian`, `gluten-free`,
+  `caffeine-free`) render as small chips and drive the filter row; `feature`
+  tags (`new`, `best-seller`) render as the corner badge.
+- Adding a tag or a group is data-only — no component change needed.
+
 ## Cart
 
 ```
 src/lib/cart.tsx            provider + module store (useSyncExternalStore)
 src/components/add-to-cart.tsx   "+" / stepper on each card
+src/components/item-options.tsx  option picker (mounted only while open)
 src/components/cart-bar.tsx      fixed total bar + bottom sheet + receipt
 ```
 
-- State lives in `localStorage` under `coffeemenu.cart.v1` as `{ "coffee:latte": 2 }`.
-  Ids come from `makeId(category, en)` — rename an English label and its cart
+- State lives in `localStorage` under `coffeemenu.cart.v2` as
+  `{ "coffee:latte|size:l,milk:oat": { item: "coffee:latte", opts: ["size:l","milk:oat"], qty: 1 } }`.
+  The key is `makeLineKey(itemId, opts)`, so one item can sit in the cart as
+  several variants.
+- Ids come from `makeId(category, en)` — rename an English label and its cart
   line stops resolving, so bump the storage key if you rename in production.
 - **Do not** hydrate with `useState` + `useEffect`: that trips the React
   Compiler lint rule about `setState` in an effect. The store uses
   `useSyncExternalStore` with an empty server snapshot instead.
-- Orders are **not sent anywhere**. Confirming shows an itemised receipt to hand
-  to a waiter and clears the cart. A real kitchen flow needs a backend.
+- Card steppers show the total quantity of an item across variants; `dec()`
+  removes from the most recently added line. The sheet's steppers act on one
+  specific line via `decLine(key)`.
+- Orders are **not sent anywhere**. Confirming shows an itemised receipt —
+  options included — to hand to a waiter and clears the cart. A real kitchen
+  flow needs a backend.
 
 ## Content
 
 ```
-src/data/menu.ts     categories + 22 items + faNumber()
+src/data/menu.ts     categories + 38 items + options + tags + faNumber()
 public/photos/       placeholder photography (see ../mockups/PHOTO-CREDITS.md)
 ```
 
-Photos are CC-licensed placeholders from Wikimedia Commons, chosen by eye.
-They are **not** the shop's own — replace them (same filenames work) before
-launch. Every item keeps its photo path, so swapping files needs no code change.
+Eight categories: coffee, iced drinks, tea, juice, smoothies, desserts,
+breakfast, salads & sandwiches. Photos are CC-licensed placeholders from
+Wikimedia Commons, picked by eye. They are **not** the shop's own — replace
+them (same filenames work) before launch. Every item keeps its photo path, so
+swapping files needs no code change.
 
 ## Not built yet
 
@@ -83,6 +114,10 @@ launch. Every item keeps its photo path, so swapping files needs no code change.
 - No QR landing behaviour (e.g. table number) and no analytics.
 - Orders stay on the device; there is no backend, no table number, and no way
   for staff to receive them.
+- **Dietary tags are illustrative, not allergen data.** Do not present them as
+  a safety guarantee; a real menu needs the kitchen to confirm each one.
+- Option prices and the extra categories are invented to show the pattern —
+  replace them with the shop's real choices before launch.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -8,20 +8,32 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { makeId, menu, type CategoryId, type MenuItem } from "@/data/menu";
+import {
+  defaultOptions,
+  findMenuItem,
+  makeLineKey,
+  normaliseOptions,
+  unitPrice,
+  type MenuItem,
+} from "@/data/menu";
 
-const STORAGE_KEY = "coffeemenu.cart.v1";
+const STORAGE_KEY = "coffeemenu.cart.v2";
 const MAX_QTY = 99;
 
-export type CartLine = { id: string; item: MenuItem; qty: number };
-type CartState = Record<string, number>;
+export type CartLine = {
+  /** Item id + options, e.g. "coffee:latte|milk:oat,size:m". */
+  key: string;
+  itemId: string;
+  item: MenuItem;
+  /** Normalised option ids, e.g. ["size:m", "milk:oat"]. */
+  opts: string[];
+  qty: number;
+  /** Price of one unit including option deltas. */
+  unit: number;
+};
 
-/** id -> item, built once so the cart can resolve prices without the category. */
-const catalog = new Map<string, MenuItem>(
-  (Object.entries(menu) as [CategoryId, MenuItem[]][]).flatMap(([category, items]) =>
-    items.map((item) => [makeId(category, item.en), item] as const),
-  ),
-);
+type LineData = { item: string; opts: string[]; qty: number };
+type CartState = Record<string, LineData>;
 
 /* ---------------------------------------------------------------------------
    Module store. `useSyncExternalStore` reads it, and because the server
@@ -39,11 +51,20 @@ function parseCart(raw: string | null): CartState {
   try {
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const clean: CartState = {};
-    for (const [id, value] of Object.entries(parsed)) {
-      const qty = Number(value);
-      if (catalog.has(id) && Number.isFinite(qty) && qty > 0) {
-        clean[id] = Math.min(MAX_QTY, Math.floor(qty));
-      }
+    for (const value of Object.values(parsed)) {
+      if (!value || typeof value !== "object") continue;
+      const line = value as Partial<LineData>;
+      const item = typeof line.item === "string" ? findMenuItem(line.item) : null;
+      if (!item) continue;
+
+      const qty = Number(line.qty);
+      if (!Number.isFinite(qty) || qty <= 0) continue;
+
+      const opts = normaliseOptions(item, Array.isArray(line.opts) ? line.opts.filter((o) => typeof o === "string") : []);
+      const key = makeLineKey(line.item as string, opts);
+      const safeQty = Math.min(MAX_QTY, Math.floor(qty));
+      const existing = clean[key];
+      clean[key] = { item: line.item as string, opts, qty: existing ? Math.min(MAX_QTY, existing.qty + safeQty) : safeQty };
     }
     return clean;
   } catch {
@@ -88,9 +109,15 @@ type CartApi = {
   lines: CartLine[];
   count: number;
   total: number;
-  qty: (id: string) => number;
-  add: (id: string) => void;
-  remove: (id: string) => void;
+  /** Total quantity of one item across every option combination. */
+  qtyFor: (itemId: string) => number;
+  /** Add one unit; options default to the item's defaults when omitted. */
+  add: (itemId: string, opts?: string[]) => void;
+  /** Drop one unit of the most recently added line of this item. */
+  dec: (itemId: string) => void;
+  /** Drop one unit of one specific line. */
+  decLine: (key: string) => void;
+  removeLine: (key: string) => void;
   clear: () => void;
 };
 
@@ -99,40 +126,74 @@ const CartContext = createContext<CartApi | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const cart = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const add = useCallback((id: string) => {
+  const add = useCallback((itemId: string, opts?: string[]) => {
+    const item = findMenuItem(itemId);
+    if (!item) return;
+
+    const normalised = normaliseOptions(item, opts ?? defaultOptions(item));
+    const key = makeLineKey(itemId, normalised);
     const current = getSnapshot();
-    commit({ ...current, [id]: Math.min(MAX_QTY, (current[id] ?? 0) + 1) });
+    const qty = Math.min(MAX_QTY, (current[key]?.qty ?? 0) + 1);
+    commit({ ...current, [key]: { item: itemId, opts: normalised, qty } });
   }, []);
 
-  const remove = useCallback((id: string) => {
+  const dec = useCallback((itemId: string) => {
     const current = getSnapshot();
+    // Object key order is insertion order, so this is the last line added.
+    const key = Object.keys(current).reverse().find((k) => current[k].item === itemId);
+    if (!key) return;
+
     const next = { ...current };
-    const qty = (next[id] ?? 0) - 1;
-    if (qty <= 0) delete next[id];
-    else next[id] = qty;
+    const qty = next[key].qty - 1;
+    if (qty <= 0) delete next[key];
+    else next[key] = { ...next[key], qty };
+    commit(next);
+  }, []);
+
+  const decLine = useCallback((key: string) => {
+    const current = getSnapshot();
+    const line = current[key];
+    if (!line) return;
+
+    const next = { ...current };
+    if (line.qty <= 1) delete next[key];
+    else next[key] = { ...line, qty: line.qty - 1 };
+    commit(next);
+  }, []);
+
+  const removeLine = useCallback((key: string) => {
+    const current = getSnapshot();
+    if (!current[key]) return;
+    const next = { ...current };
+    delete next[key];
     commit(next);
   }, []);
 
   const clear = useCallback(() => commit({}), []);
 
   const value = useMemo<CartApi>(() => {
-    const lines: CartLine[] = Object.entries(cart)
-      .map(([id, qty]) => {
-        const item = catalog.get(id);
-        return item ? { id, item, qty } : null;
-      })
-      .filter((line): line is CartLine => line !== null);
+    const lines: CartLine[] = Object.entries(cart).map(([key, line]) => {
+      const item = findMenuItem(line.item) as MenuItem;
+      return { key, itemId: line.item, item, opts: line.opts, qty: line.qty, unit: unitPrice(item, line.opts) };
+    });
+
+    const qtyByItem = new Map<string, number>();
+    for (const line of lines) {
+      qtyByItem.set(line.itemId, (qtyByItem.get(line.itemId) ?? 0) + line.qty);
+    }
 
     return {
       lines,
       count: lines.reduce((sum, line) => sum + line.qty, 0),
-      total: lines.reduce((sum, line) => sum + line.qty * line.item.price, 0),
-      qty: (id) => cart[id] ?? 0,
+      total: lines.reduce((sum, line) => sum + line.qty * line.unit, 0),
+      qtyFor: (itemId) => qtyByItem.get(itemId) ?? 0,
       add,
-      remove,
+      dec,
+      decLine,
+      removeLine,
       clear,
     };
-  }, [cart, add, remove, clear]);
+  }, [cart, add, dec, decLine, removeLine, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

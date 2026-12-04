@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { faNumber } from "@/data/menu";
+import { faNumber, optionLabels } from "@/data/menu";
 import { useCart, type CartLine } from "@/lib/cart";
 
 type Receipt = { lines: CartLine[]; total: number; count: number };
@@ -12,7 +12,7 @@ type Receipt = { lines: CartLine[]; total: number; count: number };
  * shows an itemised summary the guest hands to staff — nothing is sent.
  */
 export function CartBar() {
-  const { lines, count, total, add, remove, clear } = useCart();
+  const { lines, count, total, add, decLine, clear } = useCart();
   const [open, setOpen] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
 
@@ -105,22 +105,30 @@ export function CartBar() {
                   </p>
 
                   <ul className="mt-5 divide-y divide-line border-y border-line">
-                    {receipt.lines.map((line) => (
-                      <li
-                        key={line.id}
-                        className="flex items-baseline justify-between gap-3 py-2.5 text-[13px]"
-                      >
-                        <span className="text-ink-soft">
-                          {line.item.fa}
-                          <span className="mr-1.5 text-[11px] text-muted">
-                            × {faNumber(line.qty)}
+                    {receipt.lines.map((line) => {
+                      const labels = optionLabels(line.item, line.opts);
+                      return (
+                        <li
+                          key={line.key}
+                          className="flex items-baseline justify-between gap-3 py-2.5 text-[13px]"
+                        >
+                          <span className="min-w-0 text-ink-soft">
+                            {line.item.fa}
+                            <span className="mr-1.5 text-[11px] text-muted">
+                              × {faNumber(line.qty)}
+                            </span>
+                            {labels.length > 0 ? (
+                              <span className="mt-0.5 block text-[10.5px] text-muted">
+                                {labels.join(" · ")}
+                              </span>
+                            ) : null}
                           </span>
-                        </span>
-                        <span className="whitespace-nowrap font-semibold text-gold">
-                          {faNumber(line.item.price * line.qty)}
-                        </span>
-                      </li>
-                    ))}
+                          <span className="whitespace-nowrap font-semibold text-gold">
+                            {faNumber(line.unit * line.qty)}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <div className="mt-3 flex items-center justify-between text-sm">
@@ -133,52 +141,60 @@ export function CartBar() {
                 </div>
               ) : (
                 <ul className="divide-y divide-line">
-                  {lines.map((line) => (
-                    <li key={line.id} className="flex items-center gap-3 py-3">
-                      <Image
-                        src={line.item.photo}
-                        alt=""
-                        width={44}
-                        height={44}
-                        className="size-11 shrink-0 rounded-sm border border-line-strong object-cover"
-                      />
+                  {lines.map((line) => {
+                    const labels = optionLabels(line.item, line.opts);
+                    return (
+                      <li key={line.key} className="flex items-center gap-3 py-3">
+                        <Image
+                          src={line.item.photo}
+                          alt=""
+                          width={44}
+                          height={44}
+                          className="size-11 shrink-0 rounded-sm border border-line-strong object-cover"
+                        />
 
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-semibold">
-                          {line.item.fa}
-                        </p>
-                        <p className="text-[11px] text-muted">
-                          {faNumber(line.item.price)} تومان
-                        </p>
-                      </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-[13px] font-semibold">
+                            {line.item.fa}
+                          </p>
+                          {labels.length > 0 ? (
+                            <p className="line-clamp-2 text-[10.5px] leading-snug text-muted">
+                              {labels.join(" · ")}
+                            </p>
+                          ) : null}
+                          <p className="text-[11px] text-muted">
+                            {faNumber(line.unit)} تومان
+                          </p>
+                        </div>
 
-                      <div className="flex items-center gap-1 rounded-full border border-line px-1">
-                        <button
-                          type="button"
-                          onClick={() => add(line.id)}
-                          aria-label="یکی بیشتر"
-                          className="grid size-6 place-items-center text-gold"
-                        >
-                          +
-                        </button>
-                        <span className="min-w-4 text-center text-[11px] font-bold">
-                          {faNumber(line.qty)}
+                        <div className="flex items-center gap-1 rounded-full border border-line px-1">
+                          <button
+                            type="button"
+                            onClick={() => add(line.itemId, line.opts)}
+                            aria-label="یکی بیشتر"
+                            className="grid size-6 place-items-center text-gold"
+                          >
+                            +
+                          </button>
+                          <span className="min-w-4 text-center text-[11px] font-bold">
+                            {faNumber(line.qty)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => decLine(line.key)}
+                            aria-label="یکی کمتر"
+                            className="grid size-6 place-items-center text-ink-soft"
+                          >
+                            −
+                          </button>
+                        </div>
+
+                        <span className="w-16 shrink-0 text-left text-[12.5px] font-semibold whitespace-nowrap text-gold">
+                          {faNumber(line.unit * line.qty)}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => remove(line.id)}
-                          aria-label="یکی کمتر"
-                          className="grid size-6 place-items-center text-ink-soft"
-                        >
-                          −
-                        </button>
-                      </div>
-
-                      <span className="w-16 shrink-0 text-left text-[12.5px] font-semibold whitespace-nowrap text-gold">
-                        {faNumber(line.item.price * line.qty)}
-                      </span>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
