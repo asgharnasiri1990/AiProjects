@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { courseFor } from "@/data/course";
 import { resetProgress, useProgress } from "@/lib/progress";
+import { ProgressChart } from "@/components/progress-chart";
 import { num, type DictKey, type Locale } from "@/lib/i18n";
 
 export function ProgressClient({
@@ -56,6 +57,8 @@ export function ProgressClient({
           }
         />
       </dl>
+
+      <ProgressChart course={course} records={progress.lessons} locale={locale} t={t} />
 
       <div className="mt-8 overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full min-w-[560px] text-right text-sm">

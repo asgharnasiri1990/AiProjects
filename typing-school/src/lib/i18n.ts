@@ -119,6 +119,11 @@ const en = {
   sessionShowKeyboard: "Show keyboard",
   sessionHideKeyboard: "Hide keyboard",
   sessionMissed: "Most missed keys",
+  sessionChart: "Progress chart",
+  chartTitle: "Best speed per lesson",
+  chartCaption:
+    "Each bar is the best WPM recorded for that lesson. The dashed line is the course's average target.",
+  chartEmpty: "Finish a lesson to see the chart.",
   sessionPassed: "Lesson passed",
   sessionKeep: "Keep practising",
   sessionTestComplete: "Test complete",
@@ -250,6 +255,11 @@ const fa: Record<DictKey, string> = {
   sessionShowKeyboard: "نمایش صفحه‌کلید",
   sessionHideKeyboard: "پنهان‌کردن صفحه‌کلید",
   sessionMissed: "بیشترین اشتباه",
+  sessionChart: "نمودار پیشرفت",
+  chartTitle: "بهترین سرعت در هر درس",
+  chartCaption:
+    "هر میله بهترین سرعت ثبت‌شده برای آن درس است. خط‌چین، میانگین هدف دوره است.",
+  chartEmpty: "برای دیدن نمودار، یک درس را تمام کن.",
   sessionPassed: "درس قبول شد",
   sessionKeep: "باز هم تمرین کن",
   sessionTestComplete: "آزمون تمام شد",

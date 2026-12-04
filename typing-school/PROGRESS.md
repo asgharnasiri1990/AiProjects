@@ -30,9 +30,12 @@ v1 shipped in English; the Persian course and UI are in.
   Its results screen reports time, speed, accuracy and errors.
 - Added all of those: `mm:ss` clock, pause/resume overlay, keyboard toggle,
   elapsed time in the results, and a most-missed-keys list.
+- Added a real **progress chart** (`progress-chart.tsx`): best WPM per lesson as
+  hand-drawn SVG bars, the course's average target as a dashed baseline, mirrored
+  right-to-left for Persian. Linked from the player ("نمودار پیشرفت") and shown on
+  `/progress` above the table. No chart library.
 - Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
-  summer/yalda) and the in-player progress chart. Both are cosmetic; the chart
-  exists at `/progress`.
+  summer/yalda).
 
 ### Persian
 

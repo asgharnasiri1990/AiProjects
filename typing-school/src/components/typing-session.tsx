@@ -380,6 +380,12 @@ export function TypingSession({
           >
             {mode === "test" ? t.sessionNewTest : t.sessionRestart}
           </button>
+          <Link
+            href="/progress"
+            className="rounded-md px-3 py-1.5 text-sm text-body transition-colors hover:text-teal-dark"
+          >
+            {t.sessionChart}
+          </Link>
         </div>
       </div>
 
