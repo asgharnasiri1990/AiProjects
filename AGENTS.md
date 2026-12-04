@@ -16,7 +16,7 @@ anything — `npm install` / `npm run dev` at the repo root does nothing useful.
 | `mobilepayam/` | `mobilepayam` | **MobilePayam** — Digikala-style Persian storefront for phones and accessories. Front-end only for v1: 6 categories / 24 products seeded from `src/data/catalog.ts` and persisted in `localStorage`, including a working in-browser admin. See `mobilepayam/AGENTS.md` and `PROGRESS.md`. |
 | `lawfirm/` | `lawfirm` | **دفتر وکلای حق‌ستان** — bilingual (fa RTL / en LTR) site for a fictional law office, built as a portfolio sample. Dark/gold design from `mockups/lawfirm/dark.html`; booking calendar, phone+code demo auth and a client portal (appointments, cases, profile) all live in `localStorage`. See `lawfirm/AGENTS.md` and `lawfirm/PROGRESS.md`. |
 | `coffeemenu/` | `coffeemenu` | **coffeMenu** — Persian RTL single-page digital menu for a coffeeshop (QR-at-the-table). Dark/charcoal + champagne-gold direction chosen from `mockups/03-dark-luxe.html`; 8 categories / 38 items seeded in `src/data/menu.ts`, per-item options (size, milk, sugar, extras), dietary tags with a filter row, Persian numerals, Toman prices and a local cart. See `coffeemenu/AGENTS.md`. |
-| `typing-school/` | `typing-school` | **typing-school** — English touch-typing course (25 lessons, two keys at a time) modelled on utype.ir. Light/teal design, live WPM + accuracy, on-screen keyboard with finger colours, practice and a 60-second speed test; progress in `localStorage`. See `typing-school/AGENTS.md` and `PROGRESS.md`. |
+| `typing-school/` | `typing-school` | **typing-school** — touch-typing course in English (25 lessons) and Persian (20 lessons), modelled on utype.ir. Light/teal design, live WPM + accuracy, on-screen keyboard with finger colours, practice and a 60-second speed test; progress in `localStorage`, language via a cookie. See `typing-school/AGENTS.md` and `PROGRESS.md`. |
 | `mockups/` | — | Not an app. Design boards (`01-warm-cozy`, `02-modern-minimal`, `03-dark-luxe`, `04-editorial-print`) plus the `build.mjs` that generates them from one content array. `03` is the direction `coffeemenu/` implements. |
 
 All ten apps use the same stack: **Next.js 16.4.3 (App Router) · React 19.3 · TypeScript 5 · Tailwind CSS v4**.
@@ -69,6 +69,9 @@ demo price or a hard-coded fallback.
   it. Never commit them, and never print secrets into a commit message or a log.
 - Don't reformat or reorganize a file you were not asked to change. These apps are
   hand-polished; large diffs hide the actual fix.
+- **Commit after each coherent piece of work**, not at the end of a session.
+  Stage only the app you changed (`git add <app>/`), keep unrelated untracked
+  work out of the commit, and write a `type(scope): summary` message.
 
 ## API budget (matters for `shop/`)
 

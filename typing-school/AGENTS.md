@@ -1,6 +1,6 @@
 # typing-school
 
-A twenty-five lesson English touch-typing course. Learn the keyboard two keys at
+A touch-typing course in **English and Persian**. Learn the keyboard two keys at
 a time, drill real words, and watch speed and accuracy update live. The design
 language follows the reference site it was modelled on (light surface, grey copy,
 teal accent) without copying its layout or assets.
@@ -37,15 +37,36 @@ npm run build        # the real gate
 ## Where things live
 
 ```
-src/data/keyboard.ts        key rows, finger map, hintFor(char)
-src/data/lessons.ts         the 25-lesson course (text + targets)
-src/data/words.ts           speed-test word list, seeded + random runs
+src/data/keyboard.ts        English rows, finger map, hintFromRows()
+src/data/keyboard-fa.ts     Persian rows, آ on Shift+h, finger labels
+src/data/lessons.ts         25 English lessons (text + targets)
+src/data/lessons-fa.ts      20 Persian lessons (حروف + اعداد)
+src/data/course.ts          courseFor(locale), findLesson(), nextLessonIn()
+src/data/words.ts           English word list, seeded + random runs
+src/data/words-fa.ts        Persian word list
+src/lib/i18n.ts             en/fa dictionary, fill(), num() numerals
+src/lib/locale.ts           getLocale() from the ts-locale cookie
 src/lib/stats.ts            WPM / accuracy maths (pure)
 src/lib/progress.ts         localStorage store + useProgress()
 src/components/typing-session.tsx   the player (keyboard capture, timer, result)
 src/components/virtual-keyboard.tsx on-screen keys, finger colours
 src/app/lessons/[slug]      one lesson, driven by the player
 ```
+
+## Language
+
+- The whole app switches with the header button, which writes `ts-locale` and
+  calls `router.refresh()`. `getLocale()` reads that cookie in the root layout,
+  so `<html dir>` flips to `rtl` and the Vazirmatn stylesheet is added.
+- **Reading cookies makes every route dynamic** (`ƒ` in the build output). That
+  is the cost of one cookie; a `[locale]` route segment is the alternative if
+  static pages ever matter again.
+- Course ids encode the language: `lesson-1`…`lesson-25` (English) and `fa-1`…
+  `fa-20` (Persian). `findLesson()` searches both; `localeOfLesson()` tells you
+  which course an id belongs to.
+- Persian UI uses **Persian numerals** via `num(value, locale)`. Do not call
+  `toLocaleString` — output must be identical everywhere.
+- The player takes `dir`, `rows` and `labels`; it never assumes a language.
 
 ## Rules that matter
 
@@ -69,8 +90,11 @@ src/app/lessons/[slug]      one lesson, driven by the player
   form fields and lets Backspace correct mistakes. Keyboard shortcuts with
   Ctrl/Meta/Alt are ignored so browser shortcuts still work.
 - **WPM uses five characters to a word** (`correct / 5 / minutes`); accuracy is
-  `(strokes − errors) / strokes`. Do not switch to the Persian CPM convention
-  here — v1 is English only.
+  `(strokes − errors) / strokes`. Persian reports the same unit, labelled
+  کلمه/دقیقه; do not switch to a CPM variant without changing the data.
+- **The on-screen keyboard must stay LTR.** Its wrapper carries `dir="ltr"` on
+  purpose: a physical keyboard never mirrors, even when the page is RTL. Removing
+  it flips Tab to the right-hand side and puts ۰ next to the Tab key.
 
 ## Photos
 
@@ -79,8 +103,8 @@ src/app/lessons/[slug]      one lesson, driven by the player
 
 ## Not built yet
 
-- Persian course, English UI switcher, numerals and RTL — the engine is
-  layout-driven so this is data plus copy, not a refactor.
+- Persian should eventually cover all 32 letters in a longer course; it currently
+  stops at 20 lessons (alphabet complete, plus digits).
 - Accounts and cross-device progress. Everything is local to one browser.
 - Lesson locking, certificates, leaderboards, a blog.
 - Mobile: the window-level key listener assumes a physical keyboard; there is no

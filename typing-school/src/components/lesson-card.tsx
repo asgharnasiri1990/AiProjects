@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { getDict, num, type Locale } from "@/lib/i18n";
 import { useProgress } from "@/lib/progress";
 import type { Lesson } from "@/data/lessons";
 
-export function LessonCard({ lesson }: { lesson: Lesson }) {
+export function LessonCard({ lesson, locale }: { lesson: Lesson; locale: Locale }) {
+  const t = getDict(locale);
   const progress = useProgress();
   const record = progress.lessons[lesson.id];
   const done = record?.completed ?? false;
+  const isFa = locale === "fa";
 
   return (
     <Link
@@ -16,15 +19,15 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
     >
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
-          Lesson {lesson.number}
+          {isFa ? `درس ${num(lesson.number, locale)}` : `Lesson ${lesson.number}`}
         </span>
         {done ? (
           <span className="rounded-full bg-teal-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal-dark">
-            Done
+            {t.progressDone}
           </span>
         ) : record ? (
           <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted">
-            In progress
+            {t.progressInProgress}
           </span>
         ) : null}
       </div>
@@ -46,8 +49,10 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
       </div>
 
       <div className="mt-auto flex items-center justify-between pt-3 text-[11px] text-muted">
-        <span>{lesson.targetWpm} WPM target</span>
-        <span className="font-mono">{record ? `${record.bestWpm} best` : "—"}</span>
+        <span>{isFa ? `هدف ${num(lesson.targetWpm, locale)} کلمه/دقیقه` : `${lesson.targetWpm} WPM target`}</span>
+        <span className="font-mono">
+          {record ? `${num(record.bestWpm, locale)} ${isFa ? "بهترین" : "best"}` : "—"}
+        </span>
       </div>
     </Link>
   );

@@ -1,20 +1,20 @@
 import {
   FINGER_COLOR,
   KEY_ROWS,
-  hintFor,
+  hintFromRows,
   type KeyDef,
   type Finger,
 } from "@/data/keyboard";
 
 /** A compact, synthetic keyboard used on the home page. */
-export function KeyboardPreview() {
+export function KeyboardPreview({ rows = KEY_ROWS }: { rows?: KeyDef[][] }) {
   return (
     <div
       aria-hidden
       className="rounded-xl border border-line bg-white p-3 shadow-[0_18px_40px_-28px_rgba(31,36,36,0.45)]"
     >
       <div className="flex flex-col gap-1.5">
-        {KEY_ROWS.map((row, rowIndex) => (
+        {rows.map((row, rowIndex) => (
           <div key={rowIndex} className="flex gap-1.5">
             {row.map((key) => (
               <div
@@ -38,16 +38,23 @@ type KeyboardProps = {
   /** The character of the most recent keystroke, for a short press flash. */
   lastChar?: string;
   compact?: boolean;
+  /** Layout; defaults to English QWERTY. */
+  rows?: KeyDef[][];
 };
 
-export function VirtualKeyboard({ nextChar, lastChar, compact = false }: KeyboardProps) {
-  const hint = hintFor(nextChar);
-  const last = hintFor(lastChar);
+export function VirtualKeyboard({
+  nextChar,
+  lastChar,
+  compact = false,
+  rows = KEY_ROWS,
+}: KeyboardProps) {
+  const hint = hintFromRows(rows, nextChar);
+  const last = hintFromRows(rows, lastChar);
 
   return (
-    <div className="w-full overflow-x-auto no-bar">
+    <div className="w-full overflow-x-auto no-bar" dir="ltr">
       <div className="flex min-w-[560px] flex-col gap-1.5 sm:min-w-0">
-        {KEY_ROWS.map((row, rowIndex) => (
+        {rows.map((row, rowIndex) => (
           <div key={rowIndex} className="flex gap-1.5">
             {row.map((key) => (
               <Key

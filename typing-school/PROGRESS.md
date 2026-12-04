@@ -2,7 +2,7 @@
 
 ## Status
 
-v1 scaffolded and building. English course, 25 lessons, front-end only.
+v1 shipped in English; the Persian course and UI are in.
 
 ## Done
 
@@ -22,9 +22,21 @@ v1 scaffolded and building. English course, 25 lessons, front-end only.
 - Progress store on `localStorage` via `useSyncExternalStore`.
 - Placeholder photography with credits.
 
+### Persian
+
+- `ts-locale` cookie + header switch; the root layout sets `dir="rtl"`, loads
+  Vazirmatn, and every page reads its copy from `src/lib/i18n.ts`.
+- Persian keyboard (`keyboard-fa.ts`): standard fa-IR layout, آ on Shift+h,
+  Persian digits, finger labels.
+- 20 Persian lessons (`lessons-fa.ts`): the 32 letters in keyboard-row order,
+  then digits — each drill restricted to letters already taught.
+- Player accepts `dir`, `rows`, `labels`, `locale`; RTL stream with Vazirmatn,
+  Persian numerals throughout the UI.
+- Persian speed-test word list.
+
 ## Decisions log (from the grilling session)
 
-- Product is both languages; **v1 is English only**, Persian comes later.
+- Product is both languages; **v1 shipped English first**, Persian followed.
 - Scope: home, lessons, player, result, practice, speed test, progress.
 - No accounts, no payments, no paywall; progress is local.
 - Visual direction: *closer to the reference site* — white, grey text, teal,

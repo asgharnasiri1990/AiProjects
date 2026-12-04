@@ -95,6 +95,18 @@ h3 {
   border-radius: 2px;
 }
 
+/* Persian stream: proportional type is easier to read than monospace. */
+.stream-fa {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  font-size: 1.35rem;
+  line-height: 2.2;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .stream .current {
     animation: caret-pulse 1s steps(2, start) infinite;

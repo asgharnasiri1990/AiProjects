@@ -144,26 +144,30 @@ export type KeyHint = {
  * a Shift hint; a space points at the space bar.
  */
 export function hintFor(char: string | undefined): KeyHint {
+  return hintFromRows(KEY_ROWS, char);
+}
+
+/** Same resolution, for any layout (the Persian course supplies its own rows). */
+export function hintFromRows(rows: KeyDef[][], char: string | undefined): KeyHint {
   if (!char) return { key: null, shift: false, finger: null };
 
+  const chars = rows.flat().filter((key) => !key.wide && key.label.length === 1);
+  const space = rows[rows.length - 1][0];
+
   if (char === " ") {
-    return {
-      key: KEY_ROWS[4][0],
-      shift: false,
-      finger: "r-index",
-    };
+    return { key: space, shift: false, finger: space.finger };
   }
 
   const lower = char.toLowerCase();
-  const isUpper = char !== lower;
 
-  const base = CHAR_KEYS.find((key) => key.label === lower);
-  if (base) {
+  const base = chars.find((key) => key.label === char) ?? chars.find((key) => key.label === lower);
+  if (base && (base.label === char || base.label === lower)) {
+    const isUpper = base.label !== char;
     return { key: base, shift: isUpper, finger: base.finger };
   }
 
-  // Shifted symbols: "!" lives on "1", "?" on "/", and so on.
-  const shifted = CHAR_KEYS.find((key) => key.shift === char);
+  // Shifted symbols: "!" lives on "1", "آ" on the Persian "ا", and so on.
+  const shifted = chars.find((key) => key.shift === char);
   if (shifted) {
     return { key: shifted, shift: true, finger: shifted.finger };
   }

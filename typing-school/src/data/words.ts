@@ -30,21 +30,25 @@ export const WORDS: string[] = [
  * Deterministic run of words, identical on the server and in the browser.
  * Used for the speed test's first render so hydration cannot mismatch.
  */
-export function seededWords(seed: number, count: number): string {
+export function seededWords(
+  seed: number,
+  count: number,
+  list: string[] = WORDS,
+): string {
   let state = seed >>> 0;
   const picked: string[] = [];
   for (let i = 0; i < count; i += 1) {
     state = (state * 1664525 + 1013904223) >>> 0;
-    picked.push(WORDS[state % WORDS.length]);
+    picked.push(list[state % list.length]);
   }
   return picked.join(" ");
 }
 
 /** A random run of words, long enough that a fast typist won't run out. */
-export function randomWords(count: number): string {
+export function randomWords(count: number, list: string[] = WORDS): string {
   const picked: string[] = [];
   for (let i = 0; i < count; i += 1) {
-    picked.push(WORDS[Math.floor(Math.random() * WORDS.length)]);
+    picked.push(list[Math.floor(Math.random() * list.length)]);
   }
   return picked.join(" ");
 }

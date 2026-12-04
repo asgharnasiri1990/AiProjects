@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { VirtualKeyboard } from "@/components/virtual-keyboard";
-import { FINGER_LABEL, hintFor } from "@/data/keyboard";
-import { nextLessonId } from "@/data/lessons";
+import { FINGER_LABEL, KEY_ROWS, hintFromRows, type Finger, type KeyDef } from "@/data/keyboard";
+import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
+import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
 import { statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
@@ -23,6 +24,13 @@ type SessionProps = {
   makeText?: () => string;
   title?: string;
   subtitle?: string;
+  /** Stream direction and layout. */
+  dir?: "ltr" | "rtl";
+  rows?: KeyDef[][];
+  labels?: Record<string, string>;
+  /** UI language, for numerals. Defaults to English. */
+  locale?: Locale;
+  t: Record<DictKey, string>;
 };
 
 type State = {
@@ -91,6 +99,11 @@ export function TypingSession({
   makeText,
   title,
   subtitle,
+  dir = "ltr",
+  rows = KEY_ROWS,
+  labels = FINGER_LABEL,
+  locale = "en",
+  t,
 }: SessionProps) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
     target: text,
@@ -113,7 +126,8 @@ export function TypingSession({
     state.finishedAt ?? now,
   );
   const nextChar = state.target[state.typed.length];
-  const hint = hintFor(nextChar);
+  const hint = hintFromRows(rows, nextChar);
+  const fingerLabel = hint.finger ? (labels[hint.finger] ?? FINGER_LABEL[hint.finger as Finger]) : "";
 
   const passed = stats.wpm >= targetWpm && stats.accuracy >= targetAccuracy;
   const progress = Math.min(100, Math.round((state.typed.length / state.target.length) * 100));
@@ -183,7 +197,8 @@ export function TypingSession({
     dispatch({ type: "reset", target: makeText ? makeText() : text });
   }
 
-  const next = lessonId ? nextLessonId(lessonId) : null;
+  const current = lessonId ? findLesson(lessonId) : undefined;
+  const next = current ? nextLessonIn(current) : null;
 
   return (
     <div className="space-y-6">
@@ -194,12 +209,16 @@ export function TypingSession({
         </div>
 
         <dl className="flex items-center gap-2">
-          <Stat label="WPM" value={String(stats.wpm)} />
-          <Stat label="Accuracy" value={`${stats.accuracy}%`} />
+          <Stat label={t.sessionWpm} value={num(stats.wpm, locale)} />
+          <Stat label={t.sessionAccuracy} value={`${num(stats.accuracy, locale)}%`} />
           {secondsLeft !== null ? (
-            <Stat label="Time" value={`${secondsLeft}s`} accent />
+            <Stat
+              label={t.sessionTime}
+              value={locale === "fa" ? `${num(secondsLeft, locale)} ثانیه` : `${secondsLeft}s`}
+              accent
+            />
           ) : (
-            <Stat label="Done" value={`${progress}%`} />
+            <Stat label={t.sessionDone} value={`${num(progress, locale)}%`} />
           )}
         </dl>
       </div>
@@ -207,18 +226,28 @@ export function TypingSession({
       <div className="h-1 w-full overflow-hidden rounded-full bg-surface-2">
         <div
           className="h-full rounded-full bg-teal transition-[width] duration-150"
-          style={{ width: `${mode === "test" ? Math.max(0, 100 - (secondsLeft ?? 0) * (100 / (timeLimit ?? 60))) : progress}%` }}
+          style={{
+            width: `${
+              mode === "test"
+                ? Math.max(0, 100 - (secondsLeft ?? 0) * (100 / (timeLimit ?? 60)))
+                : progress
+            }%`,
+          }}
         />
       </div>
 
       <div className="rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
         {!state.startedAt && !finished && (
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-teal-dark">
-            Start typing to begin
+            {t.sessionStartTyping}
           </p>
         )}
 
-        <p className="stream select-none" data-testid="stream">
+        <p
+          className={dir === "rtl" ? "stream stream-fa select-none" : "stream select-none"}
+          dir={dir}
+          data-testid="stream"
+        >
           {[...state.target].map((char, index) => {
             let className = "todo";
             if (index < state.typed.length) {
@@ -239,12 +268,15 @@ export function TypingSession({
         <p className="text-sm">
           {hint.finger ? (
             <>
-              Next key <span className="font-mono font-semibold text-ink">{nextChar === " " ? "space" : nextChar}</span>{" "}
-              — <span className="text-ink">{FINGER_LABEL[hint.finger]}</span>
+              {t.sessionNext}{" "}
+              <span className="font-mono font-semibold text-ink">
+                {nextChar === " " ? "space" : nextChar}
+              </span>{" "}
+              — <span className="text-ink">{fingerLabel}</span>
               {hint.shift && <span className="text-muted"> + Shift</span>}
             </>
           ) : (
-            "Well done."
+            t.sessionWellDone
           )}
         </p>
         <button
@@ -252,11 +284,11 @@ export function TypingSession({
           onClick={restart}
           className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
         >
-          {mode === "test" ? "New test" : "Restart"}
+          {mode === "test" ? t.sessionNewTest : t.sessionRestart}
         </button>
       </div>
 
-      <VirtualKeyboard nextChar={nextChar} />
+      <VirtualKeyboard nextChar={nextChar} rows={rows} />
 
       {finished && (
         <div className="rounded-xl border border-teal/30 bg-teal-soft/60 p-6 sm:p-8">
@@ -265,20 +297,28 @@ export function TypingSession({
               <p className="text-xs font-medium uppercase tracking-[0.16em] text-teal-dark">
                 {mode === "lesson"
                   ? passed
-                    ? "Lesson passed"
-                    : "Keep practising"
+                    ? t.sessionPassed
+                    : t.sessionKeep
                   : mode === "test"
-                    ? "Test complete"
-                    : "Session complete"}
+                    ? t.sessionTestComplete
+                    : t.sessionComplete}
               </p>
-              <p className="mt-2 text-4xl font-semibold text-ink">{stats.wpm} WPM</p>
+              <p className="mt-2 text-4xl font-semibold text-ink">
+                {locale === "fa"
+                  ? `${num(stats.wpm, locale)} کلمه/دقیقه`
+                  : `${num(stats.wpm, locale)} WPM`}
+              </p>
               <p className="mt-1 text-sm">
-                {stats.accuracy}% accuracy · {state.errors} error{state.errors === 1 ? "" : "s"} ·{" "}
-                {state.strokes} keystrokes
+                {num(stats.accuracy, locale)}% ·{" "}
+                {fill(t.sessionErrors, { n: num(state.errors, locale) })} ·{" "}
+                {fill(t.sessionKeystrokes, { n: num(state.strokes, locale) })}
               </p>
               {mode === "lesson" && (
                 <p className="mt-2 text-xs text-muted">
-                  Target: {targetWpm} WPM at {targetAccuracy}% accuracy.
+                  {fill(t.sessionTarget, {
+                    wpm: num(targetWpm, locale),
+                    acc: num(targetAccuracy, locale),
+                  })}
                 </p>
               )}
             </div>
@@ -289,21 +329,25 @@ export function TypingSession({
                 onClick={restart}
                 className="rounded-md border border-line-strong bg-white px-4 py-2 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
               >
-                Try again
+                {t.sessionTryAgain}
               </button>
               {next && (
                 <Link
                   href={`/lessons/${next}`}
                   className="rounded-md bg-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
                 >
-                  Next lesson
+                  {t.sessionNextLesson}
                 </Link>
               )}
               <Link
                 href={mode === "practice" ? "/practice" : mode === "test" ? "/speed-test" : "/lessons"}
                 className="rounded-md px-4 py-2 text-sm text-body transition-colors hover:text-teal-dark"
               >
-                {mode === "practice" ? "Change text" : mode === "test" ? "Speed test home" : "All lessons"}
+                {mode === "practice"
+                  ? t.sessionChangeText
+                  : mode === "test"
+                    ? t.sessionSpeedHome
+                    : t.sessionAllLessons}
               </Link>
             </div>
           </div>

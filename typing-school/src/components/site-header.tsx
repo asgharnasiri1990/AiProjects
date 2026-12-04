@@ -2,16 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import type { DictKey, Locale } from "@/lib/i18n";
 
-const LINKS = [
-  { href: "/lessons", label: "Lessons" },
-  { href: "/practice", label: "Practice" },
-  { href: "/speed-test", label: "Speed test" },
-  { href: "/progress", label: "Progress" },
-];
+type HeaderProps = {
+  locale: Locale;
+  t: Record<DictKey, string>;
+};
 
-export function SiteHeader() {
+export function SiteHeader({ locale, t }: HeaderProps) {
   const pathname = usePathname();
+  const links = [
+    { href: "/lessons", label: t.navLessons },
+    { href: "/practice", label: t.navPractice },
+    { href: "/speed-test", label: t.navSpeed },
+    { href: "/progress", label: t.navProgress },
+  ];
+  const startHref = locale === "fa" ? "/lessons/fa-1" : "/lessons/lesson-1";
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
@@ -23,13 +30,11 @@ export function SiteHeader() {
           >
             ts
           </span>
-          <span className="text-[15px] font-semibold tracking-tight text-ink">
-            typing<span className="text-teal">-</span>school
-          </span>
+          <span className="text-[15px] font-semibold tracking-tight text-ink">{t.brand}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
-          {LINKS.map((link) => {
+          {links.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
               <Link
@@ -48,16 +53,19 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <Link
-          href="/lessons/lesson-1"
-          className="hidden shrink-0 rounded-md bg-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-dark sm:block"
-        >
-          Start lesson 1
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <LocaleSwitcher locale={locale} label={t.switchLocale} />
+          <Link
+            href={startHref}
+            className="hidden rounded-md bg-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-dark sm:block"
+          >
+            {t.startLesson1}
+          </Link>
+        </div>
       </div>
 
       <nav aria-label="Main" className="grid grid-cols-4 gap-1 border-t border-line px-2 py-2 sm:hidden">
-        {LINKS.map((link) => {
+        {links.map((link) => {
           const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
             <Link
