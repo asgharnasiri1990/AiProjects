@@ -1,0 +1,37 @@
+# Progress
+
+## 2026-12-04 — Shipcraft-inspired redesign
+
+- Ported the chosen prototype (`mockups/team/v2/index.html`) into the app:
+  near-black/amber palette, fixed glass header, two-column hero with a tilted
+  code editor, services → work → team → process order, closing CTA with proof
+  stats, and a footer with marble hands + giant `ARTA CODE` wordmark.
+- Removed the four-palette switcher; one art direction only.
+- Added the coffee-menu project (six projects total); work is a two-column grid
+  with no separate case-study pages. Stats are 7 / 9 / 6 / 4.
+- Persian hero is «تیمی برای ساختن / ایده‌های بزرگ.»; English is
+  “Where Vision / Meets Technology.”
+- Contact rows are placeholders (`—`, Ardabil); socials are `#` placeholders.
+- Fixed a Turbopack/Tailwind issue: CSS modules produce empty class maps, so
+  prototype styles were moved to global `src/app/arta.css` with `arta-` classes.
+- Clean `tsc`, `lint`, `build` (build prints the Next 16.4.3 security advisory).
+
+Hands: `public/images/hands-custom.png` is a custom AI-generated marble-hands
+render, cut out with rembg and cropped/warm-graded for the footer. No reference
+assets are used by the app.
+
+## 2026-12-04 — real content
+
+- Replaced the MADAR placeholder roster with the real **ARTA CODE** team:
+  Amirreza M. Afzal (team lead), Hadi Nemati, Asghar Nasiri, Mahdieh Kargar,
+  Amin Mohammadzadeh, Nima Taghavi, Behnaz Didevar.
+- Real roles, portfolios, social links and skills from
+  `team-site-mu.vercel.app`; five real portraits.
+- Added services (9) and selected work; real process and stats.
+
+## Next
+
+- Fill phone / Telegram / working hours in `copy.ts`; turn social icons into
+  real links.
+- Add a real OG image and deploy.
+- Consider case-study pages only when there is enough real content.

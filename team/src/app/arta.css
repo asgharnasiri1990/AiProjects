@@ -1,0 +1,553 @@
+﻿/* Ported prototype styles. Global because the Turbopack Tailwind rule does not produce CSS-module class maps. */
+
+.arta-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - 86px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.arta-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.arta-bg::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto 30%;
+  height: 78%;
+  background:
+    radial-gradient(closest-side, rgba(240, 162, 76, 0.18), transparent 72%),
+    radial-gradient(closest-side at 70% 40%, rgba(224, 161, 101, 0.1), transparent 70%);
+  filter: blur(10px);
+}
+
+.arta-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 70% at 60% 40%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 70% at 60% 40%, #000 15%, transparent 78%);
+}
+
+.arta-watermark {
+  position: absolute;
+  inset-inline-start: -2vw;
+  bottom: -0.22em;
+  font-family: var(--font-en);
+  font-size: clamp(10rem, 30vw, 30rem);
+  font-weight: 100;
+  letter-spacing: -0.06em;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 162, 76, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.arta-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  align-items: center;
+  gap: 48px;
+  padding-block: 56px 30px;
+}
+
+.arta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(29, 21, 16, 0.72);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+
+.arta-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(240, 162, 76, 0.1), 0 0 14px rgba(240, 162, 76, 0.7);
+}
+
+.arta-title {
+  margin-top: 25px;
+  font-size: clamp(2.9rem, 5.7vw, 6.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.arta-amber {
+  color: transparent;
+  background: linear-gradient(92deg, #f0a24c 0%, #f6d3a4 58%, #d2873e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.arta-line {
+  display: block;
+  white-space: nowrap;
+}
+
+[dir="ltr"] .arta-title {
+  font-size: clamp(3rem, 4.9vw, 5.2rem);
+}
+
+.arta-lede {
+  max-width: 33rem;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 2.05;
+}
+
+.arta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.arta-primary,
+.arta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-family: var(--font-fa);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.arta-primary {
+  color: var(--on-accent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%),
+    linear-gradient(180deg, #f0a24c, #b96c2a);
+  border-color: rgba(255, 223, 184, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(240, 162, 76, 0.16),
+    0 14px 34px rgba(240, 162, 76, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.arta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(240, 162, 76, 0.3),
+    0 20px 46px rgba(240, 162, 76, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.arta-ghost {
+  color: var(--ink);
+  border-color: var(--line);
+  background: rgba(240, 162, 76, 0.035);
+}
+
+.arta-ghost:hover {
+  border-color: rgba(240, 162, 76, 0.5);
+  color: var(--accent);
+}
+
+.arta-stats {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.arta-stat {
+  padding-inline: 24px;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.arta-stat:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.arta-stat b {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.arta-stat span {
+  color: var(--dim, #8a8178);
+  font-size: 10px;
+}
+
+.arta-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.arta-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8a8178;
+}
+
+.arta-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arta-scroll::before {
+  content: "";
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(var(--accent), transparent);
+  display: inline-block;
+}
+
+.arta-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arta-open i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+@media (max-width: 1100px) {
+  .arta-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-block: 50px 32px;
+  }
+  .arta-visual { order: 2; }
+  .arta-foot .arta-scroll { display: none; }
+}
+
+@media (max-width: 760px) {
+  .arta-hero { min-height: 0; }
+  .arta-title { font-size: clamp(2.7rem, 12vw, 3.6rem); }
+  .arta-line { white-space: normal; }
+  .arta-lede { font-size: 14px; }
+  .arta-stat { padding-inline: 14px; }
+  .arta-stats { gap: 10px 0; }
+}
+
+
+.arta-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  perspective: 1300px;
+}
+
+.arta-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 12% -10% -14% 4%;
+  background: radial-gradient(closest-side, rgba(240, 162, 76, 0.22), transparent 70%);
+  filter: blur(28px);
+  z-index: 0;
+}
+
+.arta-editor {
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(240, 162, 76, 0.26);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 22%),
+    linear-gradient(155deg, #1c1611 0%, #0e0c09 72%);
+  box-shadow:
+    0 50px 120px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 70px rgba(240, 162, 76, 0.08);
+  overflow: hidden;
+  transform: perspective(1300px) rotateX(4deg) rotateY(-13deg) rotateZ(-1.5deg);
+  transition: transform 0.35s ease-out;
+  animation: arta-panelIn 1s 0.25s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[dir="ltr"] .arta-editor {
+  transform: perspective(1300px) rotateX(4deg) rotateY(13deg) rotateZ(1.5deg);
+}
+
+.arta-editor::before {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 211, 154, 0.9), transparent);
+  box-shadow: 0 0 22px rgba(240, 162, 76, 0.8);
+}
+
+.arta-editor::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  background: linear-gradient(transparent, rgba(8, 7, 6, 0.85));
+  pointer-events: none;
+}
+
+.arta-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.018);
+  direction: ltr;
+}
+
+.arta-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.arta-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+}
+
+.arta-dots i:nth-child(1) { background: #ff5f57; }
+.arta-dots i:nth-child(2) { background: #febc2e; }
+.arta-dots i:nth-child(3) { background: #28c840; }
+
+.arta-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 12px;
+  height: 100%;
+}
+
+.arta-tab {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 12px;
+  color: #8a8178;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border-inline: 1px solid transparent;
+}
+
+.arta-tabActive {
+  color: var(--ink);
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.arta-tabActive::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-inline-end: 7px;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.arta-deployed {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: #62d99a;
+  border: 1px solid rgba(98, 217, 154, 0.18);
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: rgba(98, 217, 154, 0.04);
+}
+
+.arta-deployed i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #62d99a;
+  box-shadow: 0 0 8px #62d99a;
+}
+
+.arta-body {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  min-height: 382px;
+  direction: ltr;
+  text-align: left;
+}
+
+.arta-tree {
+  padding: 16px 10px;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 2.15;
+  color: #6f665c;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.arta-folder { color: #8d8275; margin-top: 5px; }
+.arta-folder:first-child { margin-top: 0; }
+.arta-file { padding-inline-start: 12px; display: block; }
+.arta-fileActive { color: var(--accent); }
+.arta-fileActive::before { content: "â€º "; color: var(--accent); }
+
+.arta-code {
+  padding: 16px 0 18px;
+  overflow: hidden;
+}
+
+.arta-ln {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.2px;
+  line-height: 2.02;
+  white-space: nowrap;
+}
+
+.arta-no {
+  width: 26px;
+  flex: none;
+  text-align: right;
+  color: #5a5148;
+  user-select: none;
+}
+
+.arta-src { color: #e0d6c9; }
+.arta-kw { color: var(--accent); }
+.arta-str { color: #f6cd8b; }
+.arta-typ { color: #d2bfff; }
+.arta-fn { color: #8cebdc; }
+.arta-com { color: #94836f; }
+.arta-punc { color: #a3988a; }
+
+.arta-status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 30px;
+  padding-inline: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: #7c7266;
+  direction: ltr;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.arta-ok { color: #62d99a; }
+.arta-statusRight { margin-inline-start: auto; display: flex; gap: 14px; }
+
+.arta-badge {
+  position: absolute;
+  z-index: 3;
+  top: -18px;
+  inset-inline-start: -18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  background: rgba(20, 16, 12, 0.86);
+  border: 1px solid rgba(240, 162, 76, 0.22);
+  border-radius: 999px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(240, 162, 76, 0.08);
+  backdrop-filter: blur(10px);
+  direction: ltr;
+  font-family: var(--font-en);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.arta-badge b { color: var(--accent); font-weight: 600; }
+
+.arta-avs { display: flex; }
+
+.arta-avs span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-inline-start: -6px;
+  border: 1px solid #1a140e;
+  background: linear-gradient(135deg, #f0a24c, #8d4e21);
+  color: #1a0f06;
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.arta-avs span:first-child { margin-inline-start: 0; }
+
+@keyframes arta-panelIn {
+  from {
+    opacity: 0;
+    transform: perspective(1300px) rotateX(10deg) rotateY(-19deg) rotateZ(-2.5deg) translateY(30px) scale(0.96);
+  }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arta-editor { animation: none; transform: none; }
+}
+
+@media (max-width: 1100px) {
+  .arta-editor { transform: none; }
+  [dir="ltr"] .arta-editor { transform: none; }
+  .arta-body { grid-template-columns: 110px 1fr; }
+}
+
+@media (max-width: 760px) {
+  .arta-body { grid-template-columns: 1fr; }
+  .arta-tree { display: none; }
+  .arta-ln { font-size: 10px; }
+  .arta-badge { display: none; }
+}
+

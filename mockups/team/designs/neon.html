@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTA CODE — جهت ۰۲ / شبکه</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --bg: #04060b;
+    --panel: #080d18;
+    --panel-2: #0b1220;
+    --ink: #e9f1ff;
+    --muted: #8795b2;
+    --line: #182640;
+    --cyan: #3df5d0;
+    --violet: #8b5cf6;
+    --pink: #ff4d8d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(600px 420px at 78% 4%, rgba(61, 245, 208, .10), transparent 65%),
+      radial-gradient(700px 520px at 8% 44%, rgba(139, 92, 246, .10), transparent 65%),
+      linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+    background-size: auto, auto, 72px 72px, 72px 72px;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--cyan); color: #04100d; }
+  .wrap { width: min(1320px, 100%); margin: 0 auto; padding-inline: 32px; }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+
+  /* ---------- nav ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .brand .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 14px var(--cyan);
+  }
+  .brand span { color: var(--cyan); }
+  .brand em { font-style: normal; color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+  .top nav { display: flex; gap: 8px; }
+  .top nav a {
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px;
+    transition: .2s;
+  }
+  .top nav a:hover { color: var(--ink); border-color: var(--line); background: var(--panel); }
+  .top .cta {
+    padding: 8px 14px;
+    border: 1px solid var(--cyan);
+    border-radius: 8px;
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .06em;
+    transition: .2s;
+  }
+  .top .cta:hover { background: var(--cyan); color: #04100d; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 74px 0 54px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .prompt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 22px;
+    direction: ltr;
+    text-align: right;
+  }
+  .prompt b { color: var(--cyan); font-weight: 500; }
+  .prompt .cursor {
+    display: inline-block;
+    width: 7px; height: 14px;
+    background: var(--cyan);
+    vertical-align: -2px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 {
+    font-size: clamp(3.4rem, 6.7vw, 6.8rem);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -.03em;
+  }
+  h1 .grad {
+    background: linear-gradient(95deg, var(--cyan), var(--violet) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede {
+    max-width: 33rem;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 2.05;
+  }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--cyan);
+    color: #04100d;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+  }
+  .btn:hover { box-shadow: 0 0 30px rgba(61, 245, 208, .35); transform: translateY(-1px); }
+  .ghost {
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: .2s;
+  }
+  .ghost:hover { border-color: var(--violet); color: var(--ink); }
+  .stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .stat b {
+    display: block;
+    font-family: var(--font-en);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .stat span { color: var(--muted); font-size: 10px; }
+
+  /* terminal */
+  .term-wrap { position: relative; }
+  .term-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 8% -6% -8% 6%;
+    background: radial-gradient(circle, rgba(61, 245, 208, .14), transparent 68%);
+    filter: blur(20px);
+    z-index: -1;
+  }
+  .term {
+    background: linear-gradient(180deg, #0a111e, #060a13);
+    border: 1px solid #1b2a46;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .6);
+    transform: rotate(-1deg);
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #192743;
+    background: rgba(255, 255, 255, .015);
+    direction: ltr;
+  }
+  .term-bar i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+  .term-bar i:nth-child(1) { background: #ff5f57; }
+  .term-bar i:nth-child(2) { background: #febc2e; }
+  .term-bar i:nth-child(3) { background: #28c840; }
+  .term-bar span {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+  }
+  .term-body {
+    padding: 20px 18px 18px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 2.05;
+    direction: ltr;
+    text-align: left;
+  }
+  .ln { display: flex; gap: 12px; color: #9aaccb; white-space: nowrap; }
+  .ln .n { color: #2d3f5f; width: 16px; text-align: end; flex: none; }
+  .k { color: var(--violet); }
+  .s { color: var(--cyan); }
+  .p { color: #5e7191; }
+  .memberline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    margin-inline: -8px;
+    border-radius: 6px;
+    transition: background .2s;
+    direction: rtl;
+    text-align: right;
+  }
+  .memberline:hover { background: rgba(61, 245, 208, .06); }
+  .memberline i { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); flex: none; }
+  .memberline b { color: var(--ink); font-weight: 500; font-size: 11.5px; }
+  .memberline em { color: var(--muted); font-style: normal; font-size: 10px; }
+  .memberline .arr { margin-inline-start: auto; color: var(--cyan); }
+  .term-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-top: 1px solid #192743;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+  }
+  .term-foot .on { color: #46e08a; }
+  .deploy-badge {
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--cyan);
+    color: #04100d;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    box-shadow: 0 0 28px rgba(61, 245, 208, .35);
+    z-index: 3;
+  }
+
+  /* ---------- team ---------- */
+  .team { padding: 84px 0 10px; }
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 34px;
+  }
+  .head .mono { color: var(--cyan); }
+  .head h2 {
+    margin-top: 8px;
+    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+    line-height: 1.16;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+  .head p { max-width: 24rem; color: var(--muted); font-size: 13px; line-height: 2; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .card {
+    background: linear-gradient(180deg, rgba(11, 18, 32, .95), rgba(6, 10, 19, .95));
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(61, 245, 208, .55);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .45), 0 0 26px rgba(61, 245, 208, .08);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+  }
+  .card-top i { width: 6px; height: 6px; border-radius: 50%; background: #263858; }
+  .card-top span { margin-inline-start: auto; }
+  .card-body { padding: 16px; }
+  .card-id { display: flex; align-items: center; gap: 13px; }
+  .avatar {
+    width: 58px; height: 58px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 18px;
+    color: #04100d;
+    background: linear-gradient(135deg, var(--cyan), #9bf8e6);
+    flex: none;
+  }
+  .card:nth-child(2) .avatar { background: linear-gradient(135deg, var(--violet), #c4b5fd); }
+  .card:nth-child(3) .avatar { background: linear-gradient(135deg, var(--pink), #ff9ec1); }
+  .card:nth-child(4) .avatar { background: linear-gradient(135deg, #ffd166, #ffe9b0); }
+  .card:nth-child(5) .avatar { background: linear-gradient(135deg, #63a4ff, #a8c8ff); }
+  .card:nth-child(6) .avatar { background: linear-gradient(135deg, #7bed9f, #c3f7d0); }
+  .card-id h3 { font-size: 17px; line-height: 1.5; }
+  .card-id p { color: var(--muted); font-size: 10.5px; }
+  .code {
+    margin-top: 14px;
+    padding: 10px 11px;
+    border: 1px solid #13203a;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, .22);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 1.9;
+    color: #8fa1bf;
+    direction: ltr;
+    text-align: left;
+  }
+  .code .key { color: var(--violet); }
+  .code .str { color: var(--cyan); }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 11px;
+    border-top: 1px dashed #1a2945;
+    font-size: 10px;
+  }
+  .card-foot .status { color: #46e08a; font-family: var(--font-mono); }
+  .card-foot a { color: var(--cyan); font-family: var(--font-mono); font-size: 9.5px; }
+  .card-foot a:hover { text-decoration: underline; }
+
+  /* ---------- pipeline ---------- */
+  .pipeline-wrap { padding: 52px 0 10px; }
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(8, 13, 24, .8);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    direction: ltr;
+  }
+  .pipeline b { color: var(--ink); font-weight: 500; }
+  .pipeline .node { color: var(--cyan); }
+  .pipeline .arrow { color: #2d3f5f; }
+
+  /* ---------- cta ---------- */
+  .cta { margin: 64px 0 72px; }
+  .cta-box {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(61, 245, 208, .25);
+    border-radius: 18px;
+    padding: 52px;
+    background:
+      radial-gradient(600px 300px at 88% 0%, rgba(61, 245, 208, .12), transparent 70%),
+      radial-gradient(500px 300px at 0% 100%, rgba(139, 92, 246, .15), transparent 70%),
+      #070c16;
+  }
+  .cta-box .mono { color: var(--cyan); }
+  .cta-box h2 {
+    margin-top: 12px;
+    font-size: clamp(2.8rem, 6vw, 5.6rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -.03em;
+  }
+  .cta-box h2 span { color: var(--cyan); }
+  .cta-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .cta-row p { max-width: 30rem; color: var(--muted); font-size: 13px; line-height: 2; }
+  .cmd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .cmd b { color: var(--cyan); }
+  .mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--cyan);
+    color: #04100d;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .mail:hover { box-shadow: 0 0 28px rgba(61, 245, 208, .35); }
+
+  footer { padding: 0 0 34px; color: var(--muted); }
+  footer .row { display: flex; justify-content: space-between; gap: 20px; padding-top: 22px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .head { flex-direction: column; align-items: flex-start; }
+    .pipeline { flex-wrap: wrap; justify-content: flex-start; border-radius: 14px; }
+    .cta-row { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding-inline: 20px; }
+    .top nav { display: none; }
+    h1 { font-size: clamp(3rem, 14vw, 4.4rem); }
+    .grid { grid-template-columns: 1fr; }
+    .cta-box { padding: 28px; }
+    .term { transform: none; }
+    .deploy-badge { left: 10px; }
+    .stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#">
+    <span class="dot"></span> artacode<span>_</span> <em>TEAM.OS</em>
+  </a>
+  <nav>
+    <a href="#team">team</a>
+    <a href="#process">process</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <a class="cta" href="#contact">start_project →</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <p class="prompt">~/artacode $ <b>whoami</b><span class="cursor"></span></p>
+        <h1>از ایده تا<br><span class="grad">دیپلوی.</span></h1>
+        <p class="lede">
+          یک تیم هفت‌نفره از مهندسان و طراحان که محصول را از اولین کامیت تا
+          انتشار نهایی جلو می‌برد. هر عضو، پورتفولیوی مستقل خودش را دارد؛
+          اینجا با هم یک تیم اجرا هستیم.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#contact">شروع پروژه <span>↗</span></a>
+          <a class="ghost" href="#team">دیدن تیم</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>06</b><span>متخصص</span></div>
+          <div class="stat"><b>05</b><span>پروژه</span></div>
+          <div class="stat"><b>09</b><span>خدمت</span></div>
+          <div class="stat"><b>04</b><span>صنعت</span></div>
+        </div>
+      </div>
+
+      <div class="term-wrap">
+        <span class="deploy-badge">● DEPLOYED 2m AGO</span>
+        <div class="term">
+          <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span>team.json — artacode/core</span>
+          </div>
+          <div class="term-body">
+            <div class="ln"><span class="n">1</span><span><span class="p">{</span></span></div>
+            <div class="ln"><span class="n">2</span><span>&nbsp;&nbsp;<span class="k">"studio"</span><span class="p">:</span> <span class="s">"ARTA CODE"</span><span class="p">,</span></span></div>
+            <div class="ln"><span class="n">3</span><span>&nbsp;&nbsp;<span class="k">"members"</span><span class="p">:</span> <span class="s">6</span><span class="p">,</span></span></div>
+            <div class="ln"><span class="n">4</span><span>&nbsp;&nbsp;<span class="k">"status"</span><span class="p">:</span> <span class="s">"shipping"</span></span></div>
+            <div class="ln"><span class="n">5</span><span><span class="p">}</span></span></div>
+            <div class="ln"><span class="n">6</span><span>&nbsp;</span></div>
+            <div class="ln"><span class="n">7</span><span><span class="p">//</span> <span class="p">team roster</span></span></div>
+            <div class="memberline"><i></i><b>امیررضا محمدی افضل</b><em>full-stack</em><span class="arr">↗</span></div>
+            <div class="memberline"><i style="background:#c4b5fd"></i><b>هادی نعمتی</b><em>frontend</em><span class="arr">↗</span></div>
+            <div class="memberline"><i style="background:#ff9ec1"></i><b>اصغر نصیری</b><em>ui design</em><span class="arr">↗</span></div>
+            <div class="memberline"><i style="background:#ffe9b0"></i><b>مهدیه کارگر</b><em>frontend</em><span class="arr">↗</span></div>
+            <div class="memberline"><i style="background:#a8c8ff"></i><b>امین محمدزاده</b><em>web</em><span class="arr">↗</span></div>
+            <div class="memberline"><i style="background:#c3f7d0"></i><b>نیما تقوی</b><em>frontend</em><span class="arr">↗</span></div>
+          </div>
+          <div class="term-foot">
+            <span>utf-8 · 6 members</span>
+            <span class="on">● all systems operational</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap team" id="team">
+    <div class="head">
+      <div>
+        <p class="mono">// 01 — TEAM</p>
+        <h2>تیمی که با هم<br>کامپایل می‌شود.</h2>
+      </div>
+      <p>
+        هر کارت یک عضو است با تخصص‌ها و لینک مستقیم پورتفولیو. تیم کوچک است
+        چون می‌خواهیم همه در جزئیات حاضر باشند.
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>amirreza.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">AA</div><div><h3>امیررضا محمدی افضل</h3><p>سرپرست تیم</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"React"</span>, <span class="str">"Next.js"</span>, <span class="str">"a11y"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>hadi.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">HN</div><div><h3>هادی نعمتی</h3><p>توسعه‌دهندهٔ فرانت‌اند</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"research"</span>, <span class="str">"systems"</span>, <span class="str">"Figma"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>asghar.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">AN</div><div><h3>اصغر نصیری</h3><p>فرانت‌اند و طراحی رابط کاربری</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"Node"</span>, <span class="str">"Postgres"</span>, <span class="str">"API"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>mahdieh.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">MK</div><div><h3>مهدیه کارگر</h3><p>توسعه‌دهندهٔ فرانت‌اند</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"React Native"</span>, <span class="str">"Expo"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>amin.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">AM</div><div><h3>امین محمدزاده</h3><p>توسعه‌دهندهٔ وب</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"Docker"</span>, <span class="str">"K8s"</span>, <span class="str">"CI/CD"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top"><i></i><i></i><i></i><span>nima.ts</span></div>
+        <div class="card-body">
+          <div class="card-id"><div class="avatar">NT</div><div><h3>نیما تقوی</h3><p>فرانت‌اند و طراحی وب</p></div></div>
+          <div class="code"><span class="key">skills</span>: [<span class="str">"discovery"</span>, <span class="str">"data"</span>, <span class="str">"roadmap"</span>]</div>
+          <div class="card-foot"><span class="status">● available</span><a href="#">portfolio ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap pipeline-wrap" id="process">
+    <div class="pipeline">
+      <span class="node">●</span> <b>discover</b> <span class="arrow">──→</span>
+      <b>design</b> <span class="arrow">──→</span>
+      <b>build</b> <span class="arrow">──→</span>
+      <b>ship</b> <span class="arrow">──→</span>
+      <span class="node">●</span> <b>grow</b>
+      <span style="margin-inline-start:auto">avg. cycle: 4-6 weeks</span>
+    </div>
+  </div>
+
+  <section class="wrap cta" id="contact">
+    <div class="cta-box">
+      <p class="mono">// 03 — CONTACT</p>
+      <h2>پروژه‌ات را<br><span>بفرست.</span></h2>
+      <div class="cta-row">
+        <div>
+          <p class="cmd">$ <b>npx</b> start-project@artacode</p>
+          <p>یک ایده یا یک مشکل کافی است. معمولاً کمتر از یک روز کاری جواب می‌دهیم.</p>
+        </div>
+        <a class="mail" href="https://t.me/Amirm_afzal2">@Amirm_afzal2 ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="row mono">
+    <span>© 2026 ARTA CODE — ALL SYSTEMS OPERATIONAL</span>
+    <span>ARDABIL / UTC+3:30</span>
+  </div>
+</footer>
+
+</body>
+</html>

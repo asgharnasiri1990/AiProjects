@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTA CODE — جهت ۰۱ / کاغذ و مرکب</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --paper: #f4f0e6;
+    --ink: #15130f;
+    --red: #d63a1c;
+    --olive: #59603f;
+    --muted: #6f695c;
+    --line: #d8d0bf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    font-size: 16px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--red); color: var(--paper); }
+  .wrap { width: min(1400px, 100%); margin: 0 auto; padding-inline: 48px; }
+  .mono {
+    font-family: var(--font-en);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- top bar ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 48px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand b { font-size: 23px; font-weight: 800; letter-spacing: -.02em; }
+  .brand .mark { color: var(--red); font-size: 20px; line-height: 1; }
+  .brand small {
+    font-family: var(--font-en);
+    font-size: 9px;
+    letter-spacing: .18em;
+    color: var(--muted);
+  }
+  nav { display: flex; gap: 30px; font-size: 13px; }
+  nav a { color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+  .top .meta { color: var(--muted); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 54px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, .75fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .04em;
+  }
+  .eyebrow i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+  }
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(4rem, 9.2vw, 9.2rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+    position: relative;
+    white-space: nowrap;
+  }
+  h1 em::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: .04em;
+    height: .07em;
+    background: var(--red);
+    opacity: .9;
+  }
+  .lede {
+    max-width: 35rem;
+    margin-top: 28px;
+    color: #4d473b;
+    font-size: 16px;
+    line-height: 2.05;
+  }
+  .actions { display: flex; align-items: center; gap: 26px; margin-top: 32px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .25s, transform .25s;
+  }
+  .btn:hover { background: var(--red); transform: translateY(-2px); }
+  .link {
+    font-size: 13px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: color .2s, border-color .2s;
+  }
+  .link:hover { color: var(--red); border-color: var(--red); }
+
+  /* photo stack */
+  .hero-stack { position: relative; height: 550px; margin-top: 6px; }
+  .photo {
+    position: absolute;
+    border: 1px solid var(--ink);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 9px 9px 0 rgba(21, 19, 15, .10);
+  }
+  .photo .mono { font-size: 9px; opacity: .75; }
+  .photo b {
+    font-family: var(--font-en);
+    font-size: 78px;
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: -.06em;
+  }
+  .photo.p1 {
+    right: 20px; top: 0;
+    width: 220px; height: 290px;
+    background: var(--olive); color: var(--paper);
+    transform: rotate(-4deg);
+    z-index: 2;
+  }
+  .photo.p2 {
+    right: 145px; top: 152px;
+    width: 190px; height: 250px;
+    background: var(--red); color: var(--paper);
+    transform: rotate(4deg);
+    z-index: 3;
+  }
+  .photo.p3 {
+    right: 272px; top: 278px;
+    width: 152px; height: 204px;
+    background: #fbf8f0; color: var(--ink);
+    transform: rotate(-2deg);
+    z-index: 4;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+  .photo.p3 b { font-size: 54px; }
+  .stamp {
+    position: absolute;
+    left: 4px; top: 430px;
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    z-index: 6;
+    transform: rotate(-8deg);
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1;
+  }
+  .stamp small { display: block; font-size: 8px; letter-spacing: .16em; margin-top: 5px; }
+  .stack-note {
+    position: absolute;
+    left: 0; top: 20px;
+    writing-mode: vertical-rl;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .18em;
+  }
+  .hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 34px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    color: var(--muted);
+  }
+  .hero-foot .open { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-foot .open i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red);
+    display: inline-block;
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    padding: 11px 0;
+    border-block: 1px solid var(--ink);
+  }
+  .ticker-track {
+    display: flex;
+    gap: 34px;
+    width: max-content;
+    white-space: nowrap;
+    animation: slide 26s linear infinite;
+    font-size: 11px;
+    letter-spacing: .08em;
+  }
+  .ticker-track span { color: var(--red); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- team roster ---------- */
+  .team { padding-top: 86px; }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 32px;
+    align-items: end;
+  }
+  .section-head h2 {
+    margin-top: 10px;
+    font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+  }
+  .section-head p {
+    max-width: 25rem;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    justify-self: start;
+  }
+  .roster { margin-top: 40px; border-top: 1px solid var(--ink); }
+  .member {
+    display: grid;
+    grid-template-columns: 54px 1.05fr 1fr 52px 120px;
+    align-items: center;
+    gap: 22px;
+    padding: 20px 6px;
+    border-bottom: 1px solid var(--line);
+    transition: background .2s, color .2s, padding .2s;
+  }
+  .member:hover { background: var(--red); color: var(--paper); padding-inline: 18px; }
+  .member .num { color: var(--muted); font-family: var(--font-en); font-size: 11px; }
+  .member:hover .num, .member:hover .role, .member:hover .tags,
+  .member:hover .go { color: rgba(244, 240, 230, .75); }
+  .member h3 { font-size: 24px; font-weight: 700; line-height: 1.4; }
+  .member .role { color: var(--muted); font-size: 12px; }
+  .member .tags { color: var(--muted); font-size: 12px; }
+  .member .mini {
+    width: 48px; height: 48px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-en);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .member .go {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: end;
+    border-bottom: 1px solid currentColor;
+    justify-self: end;
+    padding-bottom: 1px;
+  }
+
+  /* ---------- process ---------- */
+  .process {
+    margin-top: 86px;
+    padding: 70px 0 74px;
+    background: #ebe4d5;
+    border-block: 1px solid var(--ink);
+  }
+  .process .mono { color: var(--muted); }
+  .process h2 {
+    margin: 10px 0 40px;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .step { padding: 24px 20px 0 0; border-inline-start: 1px solid var(--line); }
+  .step:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  .step b {
+    display: block;
+    font-family: var(--font-en);
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--ink);
+    margin-bottom: 22px;
+  }
+  .step h3 { font-size: 19px; }
+  .step p { color: var(--muted); font-size: 12px; line-height: 1.9; margin-top: 8px; }
+
+  /* ---------- cta ---------- */
+  .cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 90px 0 84px;
+  }
+  .cta .mono { color: rgba(244, 240, 230, .55); }
+  .cta h2 {
+    margin-top: 18px;
+    font-size: clamp(3.6rem, 9vw, 8.6rem);
+    font-weight: 850;
+    line-height: 1.03;
+    letter-spacing: -.04em;
+  }
+  .cta h2 em { font-style: normal; color: var(--red); }
+  .cta-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(244, 240, 230, .25);
+  }
+  .cta p { max-width: 30rem; color: rgba(244, 240, 230, .65); font-size: 14px; line-height: 2; }
+  .mail {
+    font-family: var(--font-en);
+    font-size: clamp(1.05rem, 2vw, 1.7rem);
+    border-bottom: 1px solid var(--red);
+    padding-bottom: 6px;
+    white-space: nowrap;
+  }
+  .mail span { color: var(--red); }
+
+  footer { padding: 26px 0 34px; }
+  footer .row { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); }
+
+  @media (max-width: 980px) {
+    .wrap, .top { padding-inline: 24px; }
+    .top { padding-block: 18px; }
+    .top .meta, nav { display: none; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stack { height: 500px; max-width: 380px; margin-inline: auto; }
+    .section-head { grid-template-columns: 1fr; }
+    .section-head p { justify-self: start; }
+    .member { grid-template-columns: 40px 1fr 48px; gap: 14px; }
+    .member .tags, .member .go { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+    .cta-row { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 620px) {
+    h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+    .photo { transform: none; }
+    .photo.p1 { width: 190px; height: 240px; }
+    .photo.p2 { right: 90px; top: 120px; width: 170px; height: 220px; }
+    .photo.p3 { right: 0; top: 260px; width: 190px; height: 200px; }
+    .hero-stack { height: 470px; }
+    .stamp { top: 360px; width: 92px; height: 92px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-block: 20px; }
+    .member h3 { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">
+    <span class="mark">✳</span>
+    <b>آرتا کد</b>
+    <small>ARTA CODE®</small>
+  </a>
+  <nav>
+    <a href="#team">تیم</a>
+    <a href="#process">روش کار</a>
+    <a href="#contact">تماس</a>
+  </nav>
+  <span class="meta mono">ARDABIL — ARDABIL</span>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow"><i></i> استودیوی محصول دیجیتال / ۰۱</p>
+        <h1>ما تیمِ<br><em>ساختنیم.</em></h1>
+        <p class="lede">
+          شش نفر، شش تخصص متفاوت و یک استاندارد مشترک: کاری که تمیز شروع شود،
+          درست ساخته شود و بدون دردسر منتشر شود. هر عضو، پورتفولیوی مستقل خودش
+          را دارد؛ اینجا کنار هم یک تیم هستیم.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#team">با تیم آشنا شو <span class="mono">↓</span></a>
+          <a class="link" href="#contact">شروع همکاری</a>
+        </div>
+      </div>
+
+      <div class="hero-stack" aria-hidden="true">
+        <span class="stack-note mono">SIX PEOPLE / ONE STANDARD</span>
+        <div class="photo p1">
+          <span class="mono">۰۱ — FRONTEND</span>
+          <b>AA</b>
+        </div>
+        <div class="photo p2">
+          <span class="mono">۰۲ — PRODUCT</span>
+          <b>HN</b>
+        </div>
+        <div class="photo p3">
+          <span class="mono">۰۳ — BACKEND</span>
+          <b>AN</b>
+        </div>
+        <div class="stamp">۰۶<small>MEMBERS</small></div>
+      </div>
+    </div>
+
+    <div class="hero-foot mono">
+      <span>SCROLL ↓</span>
+      <span>۰۶ SPECIALISTS / ۰۵ PROJECTS</span>
+      <span class="open"><i></i> OPEN FOR NEW WORK</span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>✳</span> FRONTEND <span>✳</span> BACKEND <span>✳</span> PRODUCT DESIGN
+      <span>✳</span> MOBILE <span>✳</span> INFRASTRUCTURE <span>✳</span> STRATEGY
+      <span>✳</span> FRONTEND <span>✳</span> BACKEND <span>✳</span> PRODUCT DESIGN
+      <span>✳</span> MOBILE <span>✳</span> INFRASTRUCTURE <span>✳</span> STRATEGY
+    </div>
+  </div>
+
+  <section class="team wrap" id="team">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><i></i> ۰۱ / تیم</p>
+        <h2>آدم‌هایی که<br>محصول را می‌سازند.</h2>
+      </div>
+      <p>
+        روی هر ردیف بزنید تا پروفایل کامل و لینک پورتفولیوی همان عضو باز شود.
+        تخصص‌ها را کنار هم گذاشته‌ایم، نه پشت هم.
+      </p>
+    </div>
+
+    <div class="roster">
+      <a class="member" href="#">
+        <span class="num">۰۱</span>
+        <div><h3>امیررضا محمدی افضل</h3><p class="role">سرپرست تیم</p></div>
+        <p class="tags">فول‌استک · فروشگاه اینترنتی · ربات تلگرام</p>
+        <span class="mini">AA</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+      <a class="member" href="#">
+        <span class="num">۰۲</span>
+        <div><h3>هادی نعمتی</h3><p class="role">توسعه‌دهندهٔ فرانت‌اند</p></div>
+        <p class="tags">فرانت‌اند · تعامل و انیمیشن · تست رابط</p>
+        <span class="mini">HN</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+      <a class="member" href="#">
+        <span class="num">۰۳</span>
+        <div><h3>اصغر نصیری</h3><p class="role">فرانت‌اند و طراحی رابط کاربری</p></div>
+        <p class="tags">طراحی رابط · تایپوگرافی RTL · دسترس‌پذیری</p>
+        <span class="mini">AN</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+      <a class="member" href="#">
+        <span class="num">۰۴</span>
+        <div><h3>مهدیه کارگر</h3><p class="role">توسعه‌دهندهٔ فرانت‌اند</p></div>
+        <p class="tags">فرانت‌اند · طراحی ریسپانسیو · اتصال API</p>
+        <span class="mini">MK</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+      <a class="member" href="#">
+        <span class="num">۰۵</span>
+        <div><h3>امین محمدزاده</h3><p class="role">توسعه‌دهندهٔ وب</p></div>
+        <p class="tags">توسعهٔ وب · بک‌اند · مدل‌سازی داده</p>
+        <span class="mini">AM</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+      <a class="member" href="#">
+        <span class="num">۰۶</span>
+        <div><h3>نیما تقوی</h3><p class="role">فرانت‌اند و طراحی وب</p></div>
+        <p class="tags">فرانت‌اند · طراحی وب · وردپرس</p>
+        <span class="mini">NT</span>
+        <span class="go">پورتفولیو ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="wrap">
+      <p class="mono">۰۲ / PROCESS</p>
+      <h2>از سؤال تا انتشار، در چهار قدم.</h2>
+      <div class="steps">
+        <div class="step">
+          <b>01</b>
+          <h3>کشف</h3>
+          <p>قبل از کد، مسئله و معیار موفقیت را با هم روشن می‌کنیم.</p>
+        </div>
+        <div class="step">
+          <b>02</b>
+          <h3>طراحی</h3>
+          <p>جریان کاربر و سیستم طراحی را می‌سازیم و زود تست می‌کنیم.</p>
+        </div>
+        <div class="step">
+          <b>03</b>
+          <h3>ساخت</h3>
+          <p>در چرخه‌های کوتاه تحویل می‌دهیم؛ قابل‌دیدن و قابل‌اتکا.</p>
+        </div>
+        <div class="step">
+          <b>04</b>
+          <h3>رشد</h3>
+          <p>منتشر می‌کنیم، اندازه می‌گیریم و بر اساس داده بهتر می‌کنیم.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <p class="mono">۰۳ / CONTACT</p>
+      <h2>بیایید چیزی<br><em>بسازیم.</em></h2>
+      <div class="cta-row">
+        <p>
+          یک ایده، یک مشکل یا حتی یک صفحهٔ خالی. برای شروع کافی است یک پیام
+          بفرستید؛ معمولاً کمتر از یک روز کاری پاسخ می‌دهیم.
+        </p>
+        <a class="mail" href="https://t.me/Amirm_afzal2">@Amirm_afzal2 <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row mono">
+    <span>© 2026 ARTA CODE — ALL RIGHTS RESERVED</span>
+    <span>ARDABIL / ۳۵.۶۸۹° N</span>
+  </div>
+</footer>
+
+</body>
+</html>

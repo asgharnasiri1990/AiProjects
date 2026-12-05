@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTA CODE — چهار جهت طراحی</title>
+<link rel="stylesheet" href="designs/fonts.css">
+<style>
+  :root {
+    --paper: #f1ede3;
+    --ink: #14120e;
+    --muted: #6f6a5e;
+    --line: #d6cebd;
+    --red: #d6411f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--red); color: var(--paper); }
+  .wrap { width: min(1380px, 100%); margin: 0 auto; padding-inline: 42px; }
+  .mono {
+    font-family: var(--font-en);
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  header { border-bottom: 1px solid var(--ink); }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; font-weight: 800; font-size: 21px; }
+  .brand span { color: var(--red); }
+  .brand small { font-family: var(--font-en); font-size: 9px; letter-spacing: .18em; color: var(--muted); font-weight: 400; }
+  .top p { color: var(--muted); direction: ltr; }
+
+  .intro { padding: 64px 0 58px; display: grid; grid-template-columns: 1.35fr .65fr; gap: 40px; align-items: end; }
+  .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 11px; }
+  .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  h1 {
+    margin-top: 16px;
+    font-size: clamp(3.4rem, 8vw, 7.6rem);
+    font-weight: 850;
+    line-height: 1.04;
+    letter-spacing: -.04em;
+  }
+  h1 em { font-style: normal; color: var(--red); }
+  .intro .side { max-width: 28rem; color: var(--muted); font-size: 14px; line-height: 2.05; }
+  .intro .side b { color: var(--ink); }
+
+  .directions { border-top: 1px solid var(--ink); }
+  .direction {
+    display: grid;
+    grid-template-columns: .72fr 1.28fr;
+    gap: 38px;
+    padding: 46px 0 52px;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta .num {
+    font-family: var(--font-en);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--red);
+  }
+  .meta h2 {
+    margin-top: 8px;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-weight: 850;
+  }
+  .meta .tagline { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.95; }
+  .meta p { margin-top: 14px; font-size: 13px; line-height: 2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .chips span {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(20, 18, 14, .18);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 24px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--red); }
+  .textlink { font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .textlink:hover { color: var(--ink); border-color: var(--ink); }
+
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+  .shot {
+    display: block;
+    border: 1px solid var(--line);
+    background: #fff;
+    overflow: hidden;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1440 / 1000;
+    object-fit: cover;
+    object-position: top;
+    transition: transform .5s ease;
+  }
+  .shot:hover img { transform: scale(1.02); }
+  .shot .label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .shot .label b { color: var(--ink); font-weight: 500; }
+
+  .palettes { padding: 58px 0 66px; }
+  .palettes-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+  .palettes-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em; }
+  .palettes-head p { max-width: 25rem; color: var(--muted); font-size: 12px; line-height: 1.9; }
+  .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
+  .palette { border: 1px solid var(--line); background: #fff; }
+  .palette img { display: block; width: 100%; aspect-ratio: 1440/1000; object-fit: cover; object-position: top; }
+  .palette .cap { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; }
+  .palette .cap span:first-child { font-weight: 600; }
+  .palette .cap span:last-child { color: var(--muted); font-family: var(--font-en); font-size: 9px; }
+  .palette:hover img { opacity: .92; }
+
+  footer { border-top: 1px solid var(--ink); padding: 24px 0 34px; }
+  footer .row { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); }
+
+  @media (max-width: 1050px) {
+    .direction { grid-template-columns: 1fr; }
+    .shots { order: -1; }
+    .palette-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding-inline: 18px; }
+    .intro { grid-template-columns: 1fr; gap: 20px; }
+    h1 { font-size: clamp(2.8rem, 14vw, 4.2rem); }
+    .top p { display: none; }
+    .shots { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: 1fr; }
+    .palettes-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand"><span>✳</span> آرتا کد <small>ARTA CODE / DESIGN DIRECTIONS</small></div>
+    <p class="mono">04 DIRECTIONS — NOV 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <p class="eyebrow"><i></i> مقایسهٔ جهت طراحی، نه مقایسهٔ رنگ</p>
+      <h1>چهار مسیر،<br><em>نه چهار رنگ.</em></h1>
+    </div>
+    <div class="side">
+      <p>
+        هر چهار صفحه، یک محتوای مشترک دارند اما <b>ساختار، تایپوگرافی و لحن
+        بصری‌شان کاملاً متفاوت است</b>: از مجلهٔ چاپی تا ترمینال کد، از پوستر
+        بروتالیست تا بنتوی نرم. هرکدام را می‌شود به‌طور کامل در مرورگر باز کرد.
+      </p>
+      <p style="margin-top:14px;font-size:11px;line-height:1.9">
+        این چهار صفحه فقط برای مقایسهٔ چیدمان‌اند و شش عضو را نشان می‌دهند؛
+        اپ <b>team/</b> هر هفت عضو را با پورتفولیوی واقعی دارد.
+      </p>
+    </div>
+  </section>
+
+  <div class="directions">
+    <section class="direction">
+      <div class="meta">
+        <p class="num">۰۱ — EDITORIAL</p>
+        <h2>کاغذ و مرکب</h2>
+        <p class="tagline">مجله‌ای، جدی و دست‌ساز؛ با کلاژ کارت‌های عکس‌دار و فهرست ردیفی اعضا.</p>
+        <p>
+          تایپوگرافی درشت و باریک، خطوط مویی، رنگ سرخ چاپی و یک فهرست اعضا که
+          بیشتر شبیه صفحهٔ اندیس یک مجله است تا کارت‌های معمول تیم. مناسب برندی
+          که می‌خواهد «سلیقه» را قبل از «تکنولوژی» نشان دهد.
+        </p>
+        <div class="chips" aria-label="پالت کاغذ و مرکب">
+          <span style="background:#f4f0e6"></span>
+          <span style="background:#15130f"></span>
+          <span style="background:#d63a1c"></span>
+          <span style="background:#59603f"></span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="designs/editorial.html" target="_blank">باز کردن موکاپ کامل ↗</a>
+          <a class="textlink" href="shots/01-editorial.jpg" target="_blank">تصویر تمام‌قد</a>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="designs/editorial.html" target="_blank">
+          <img src="shots/01-editorial.jpg" alt="موکاپ تحریریه — صفحهٔ اصلی">
+          <span class="label"><b>صفحهٔ اصلی</b><span>01 / HERO</span></span>
+        </a>
+        <a class="shot" href="designs/editorial.html" target="_blank">
+          <img src="shots/01-editorial-team.jpg" alt="موکاپ تحریریه — فهرست تیم">
+          <span class="label"><b>فهرست تیم</b><span>01 / TEAM</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="direction">
+      <div class="meta">
+        <p class="num">۰۲ — TERMINAL</p>
+        <h2>شبکه و نئون</h2>
+        <p class="tagline">تیره، فنی و سینمایی؛ با پنجرهٔ کد زنده و کارت‌های شبیه ادیتور.</p>
+        <p>
+          هویت یک تیم مهندسی که کد را جدی می‌گیرد: ترمینال، سینتکس‌هایلایت،
+          شبکهٔ نئونی و کارت‌هایی با تب فایل. اگر مخاطب اصلی‌تان CTO و تیم فنی
+          است، این جهت بیشترین سیگنال تخصص را می‌فرستد.
+        </p>
+        <div class="chips" aria-label="پالت شبکه">
+          <span style="background:#04060b"></span>
+          <span style="background:#3df5d0"></span>
+          <span style="background:#8b5cf6"></span>
+          <span style="background:#ff4d8d"></span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="designs/neon.html" target="_blank">باز کردن موکاپ کامل ↗</a>
+          <a class="textlink" href="shots/02-neon.jpg" target="_blank">تصویر تمام‌قد</a>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="designs/neon.html" target="_blank">
+          <img src="shots/02-neon.jpg" alt="موکاپ شبکه — صفحهٔ اصلی">
+          <span class="label"><b>صفحهٔ اصلی</b><span>02 / HERO</span></span>
+        </a>
+        <a class="shot" href="designs/neon.html" target="_blank">
+          <img src="shots/02-neon-team.jpg" alt="موکاپ شبکه — کارت‌های تیم">
+          <span class="label"><b>کارت‌های تیم</b><span>02 / TEAM</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="direction">
+      <div class="meta">
+        <p class="num">۰۳ — BRUTALIST</p>
+        <h2>برش رنگی</h2>
+        <p class="tagline">جسور، شلوغ و پرانرژی؛ بلوک‌های رنگ تخت و کارت‌های شبیه کارت بازی.</p>
+        <p>
+          مرزهای سه‌پیکسلی، سایه‌های سخت، تیکر و کارت‌های چرخیده. این جهت
+          ساده‌ترین راه برای «یادت بماند» است، اما صدای بلندی دارد؛ برای تیمی
+          مناسب است که از دیده‌شدن نمی‌ترسد.
+        </p>
+        <div class="chips" aria-label="پالت برش">
+          <span style="background:#f2ead9"></span>
+          <span style="background:#2447f0"></span>
+          <span style="background:#ff5a1f"></span>
+          <span style="background:#b9f2c9"></span>
+          <span style="background:#cdbaff"></span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="designs/brutalist.html" target="_blank">باز کردن موکاپ کامل ↗</a>
+          <a class="textlink" href="shots/03-brutalist.jpg" target="_blank">تصویر تمام‌قد</a>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="designs/brutalist.html" target="_blank">
+          <img src="shots/03-brutalist.jpg" alt="موکاپ بروتالیست — صفحهٔ اصلی">
+          <span class="label"><b>صفحهٔ اصلی</b><span>03 / HERO</span></span>
+        </a>
+        <a class="shot" href="designs/brutalist.html" target="_blank">
+          <img src="shots/03-brutalist-team.jpg" alt="موکاپ بروتالیست — کارت‌های تیم">
+          <span class="label"><b>کارت‌های تیم</b><span>03 / TEAM</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="direction">
+      <div class="meta">
+        <p class="num">۰۴ — BENTO</p>
+        <h2>سطح نرم</h2>
+        <p class="tagline">مدرن، آرام و محصول‌محور؛ با گرید بنتو، آواتارها و کارت‌های گرد.</p>
+        <p>
+          زبان طراحی نزدیک به محصولات SaaS امروزی: تایپ تمیز، فضای زیاد،
+          هایلایت‌های پاستلی و آمار در قالب کاشی. امن‌ترین گزینه برای جذب
+          مشتری غیرفنی و ساختن حس «حرفه‌ای و قابل‌اعتماد».
+        </p>
+        <div class="chips" aria-label="پالت بنتو">
+          <span style="background:#f7f6fb"></span>
+          <span style="background:#5b5bd6"></span>
+          <span style="background:#ff7a59"></span>
+          <span style="background:#dcf6e9"></span>
+          <span style="background:#ffe9b3"></span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="designs/bento.html" target="_blank">باز کردن موکاپ کامل ↗</a>
+          <a class="textlink" href="shots/04-bento.jpg" target="_blank">تصویر تمام‌قد</a>
+        </div>
+      </div>
+      <div class="shots">
+        <a class="shot" href="designs/bento.html" target="_blank">
+          <img src="shots/04-bento.jpg" alt="موکاپ بنتو — صفحهٔ اصلی">
+          <span class="label"><b>صفحهٔ اصلی</b><span>04 / HERO</span></span>
+        </a>
+        <a class="shot" href="designs/bento.html" target="_blank">
+          <img src="shots/04-bento-team.jpg" alt="موکاپ بنتو — کارت‌های تیم">
+          <span class="label"><b>کارت‌های تیم</b><span>04 / TEAM</span></span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <section class="palettes">
+    <div class="palettes-head">
+      <div>
+        <p class="eyebrow"><i></i> بخش جانبی</p>
+        <h2>همان چیدمان، چهار پالت</h2>
+      </div>
+      <p>
+        این چهار تصویر، آزمایش رنگ روی نسخهٔ فعلی سایت هستند (سیگنال، کاغذی،
+        بنفش، کبالت). عمداً جدا نگه داشته‌ام تا با چهار جهت طراحی بالا اشتباه
+        گرفته نشوند.
+      </p>
+    </div>
+    <div class="palette-grid">
+      <a class="palette" href="palettes/01-signal.jpg" target="_blank">
+        <img src="palettes/01-signal.jpg" alt="پالت سیگنال">
+        <span class="cap"><span>سیگنال</span><span>01 / SIGNAL</span></span>
+      </a>
+      <a class="palette" href="palettes/02-paper.jpg" target="_blank">
+        <img src="palettes/02-paper.jpg" alt="پالت کاغذی">
+        <span class="cap"><span>کاغذی</span><span>02 / PAPER</span></span>
+      </a>
+      <a class="palette" href="palettes/03-violet.jpg" target="_blank">
+        <img src="palettes/03-violet.jpg" alt="پالت بنفش">
+        <span class="cap"><span>بنفش</span><span>03 / VIOLET</span></span>
+      </a>
+      <a class="palette" href="palettes/04-cobalt.jpg" target="_blank">
+        <img src="palettes/04-cobalt.jpg" alt="پالت کبالت">
+        <span class="cap"><span>کبالت</span><span>04 / COBALT</span></span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row mono">
+    <span>ARTA CODE — SAMPLE CONTENT / 2026</span>
+    <span>OPEN ANY DESIGN AT FULL SIZE ↗</span>
+  </div>
+</footer>
+
+</body>
+</html>

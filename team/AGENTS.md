@@ -1,0 +1,94 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+## Team site (ARTA CODE)
+
+A bilingual, Persian-first site for **آرتا کد / ARTA CODE**, a seven-person web
+team in Ardabil. One page (hero, services, work, team, process, closing CTA) and
+one profile per member. The design direction is the dark amber
+`mockups/team/v2/index.html` prototype: tilted code editor, glass CTA, marble
+hands, giant closing wordmark.
+
+### Architecture
+
+```
+/fa or /en                 → app/[locale]/layout.tsx (root layout)
+                             page.tsx — Hero, ServicesSection, WorkSection,
+                                        TeamSection, ProcessSection, CtaBand
+/fa/team/<slug>            → app/[locale]/team/[slug]/page.tsx — profile
+```
+
+- Content is data: `src/content/team.ts` (team + roster), `src/content/work.ts`
+  (six projects), `src/content/copy.ts` (UI copy, services, stats, contact
+  rows). Add a member/project there and the cards, hero, profile, next-member
+  link and sitemap follow.
+- `src/proxy.ts` redirects locale-less URLs. Persian is the default.
+- The root layout is inside `[locale]`; `experimental.globalNotFound` in
+  `next.config.ts` is required.
+
+### Design system
+
+- **One palette only**: canvas `#0d0d0d`, surface `#12100d`, ink `#f6f0e6`,
+  muted `#adadad`, accent `#f0a24c`, on-accent `#1a0f06`, closing brown
+  `#5a3418`. Tokens live in `src/app/globals.css`. There is no palette switcher
+  or palette cookie.
+- **Do not use CSS modules.** The Turbopack rule in `next.config.ts` processes
+  all `*.css` and returns empty CSS-module class maps, so module styles silently
+  disappear. Prototype-derived styles live in **global** `src/app/arta.css`
+  with `arta-` classes; everything else uses Tailwind. This is the single most
+  important gotcha in this app.
+- **Header** is sticky glass; brand is the custom `BrandMark` A + `team.name`.
+  Nav order is services → work → team → contact.
+- **Hero** is a two-column layout: copy/CTA/stats beside a tilted `EditorPanel`
+  (`arta-editor*` classes). It deliberately shows en-only code to avoid RTL
+  bidi issues; the page itself stays Persian.
+- **Closing/footer:** amber CTA with proof stats, four-part footer, placeholder
+  contact rows (`—`, Ardabil), `#` social placeholders, custom marble hands and
+  a cropped `ARTA CODE` wordmark. `public/images/hands-custom.png` is the
+  transparent AI-generated hand render; do not hotlink the reference assets.
+- Motion is restrained: entrance rise, editor tilt, hover glows; reduced motion
+  is respected. No scroll-jacking.
+
+### Content rules
+
+- Real roster, roles, portfolios and socials come from
+  `team-site-mu.vercel.app`. Keep portfolio links real.
+- Contact is intentionally incomplete: phone/Telegram/hours are `—`; only the
+  location (Ardabil) is filled. The CTA scrolls to `#contact-info`; do not invent
+  numbers or handles. Social icons are `#` placeholders with `preventDefault`.
+- Six projects; AndisheArta has no public URL (`href: null`), so its card is
+  not clickable and says “coming soon”. The coffee menu is attributed to the
+  whole team.
+- Stats must stay truthful: 7 specialists / 9 services / 6 projects /
+  4 industries.
+- External links use `target="_blank"` + `rel="noopener noreferrer"`; internal
+  links keep the locale prefix.
+
+### Gotchas
+
+1. CSS modules break silently (see above). Use Tailwind or `arta.css`.
+2. `PageProps` / `LayoutProps` only exist after `npx next typegen`.
+3. `next build` prints the Next 16.4.3 security advisory and exits non-zero on
+   the first run. Retry once; do not downgrade.
+4. Hands are in `public/images/`; the proxy excludes `images/`.
+5. The hero/editor classes are global and prefixed; do not rename them without
+   updating `editor-panel.tsx` and `hero.tsx`.
+
+### Verify
+
+```powershell
+npx next typegen
+npx tsc --noEmit
+npm run lint
+npm run build
+```
+
+Smoke test: `/` → 307 `/fa`; `/fa`, `/en`, `/fa/team/amirreza` → 200;
+`/fa/nope` → 404.

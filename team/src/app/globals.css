@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Variable", "Vazirmatn Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: "Archivo Variable", "Vazirmatn Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Vazirmatn Variable", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(2.9rem, 6vw, 6.4rem);
+  --text-display: clamp(2.4rem, 6vw, 5rem);
+  --text-section: clamp(1.9rem, 4vw, 3.4rem);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+/*
+ * One art direction: near-black, warm amber, brown closing type.
+ * The old palette switcher is intentionally gone.
+ */
+:root {
+  --canvas: #0d0d0d;
+  --surface: #12100d;
+  --ink: #f6f0e6;
+  --muted: #adadad;
+  --line: rgba(240, 162, 76, 0.18);
+  --line-strong: rgba(240, 162, 76, 0.34);
+  --accent: #f0a24c;
+  --on-accent: #1a0f06;
+  --accent-soft: rgba(240, 162, 76, 0.08);
+  --grid: rgba(255, 255, 255, 0.025);
+  --display-strong: #f6f0e6;
+  --display-soft: #6b4a2a;
+  --brown: #5a3418;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (max-width: 639px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .amber-text {
+    color: transparent;
+    background-image: linear-gradient(92deg, #f0a24c 0%, #f6d3a4 58%, #d2873e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+/* Glossy amber primary button, shared by header, profile and CTA. */
+.btn-amber {
+  color: var(--on-accent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%),
+    linear-gradient(180deg, #f0a24c, #b96c2a);
+  border: 1px solid rgba(255, 223, 184, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(240, 162, 76, 0.16),
+    0 14px 34px rgba(240, 162, 76, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.btn-amber:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(240, 162, 76, 0.3),
+    0 20px 46px rgba(240, 162, 76, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+@layer base {
+
+  /* Persian needs more air between lines than Latin. */
+  [dir="rtl"] p,
+  [dir="rtl"] li {
+    line-height: 1.95;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    [data-rise],
+    .orbit,
+    .marquee-track,
+    .status-pulse {
+      animation: none !important;
+    }
+  }
+}
+
+/* Big display type fades from ink to a quieter tone. */
+.display-fade {
+  background-image: linear-gradient(
+    101deg,
+    var(--display-strong) 0%,
+    var(--display-strong) 42%,
+    var(--display-soft) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[dir="rtl"] .display-fade {
+  background-image: linear-gradient(
+    259deg,
+    var(--display-strong) 0%,
+    var(--display-strong) 42%,
+    var(--display-soft) 100%
+  );
+}
+
+.display-wide {
+  font-stretch: 112%;
+}
+
+/* A faint blueprint grid; masked out before it becomes a texture. */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 76px 76px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 30%,
+    #000 30%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 30%,
+    #000 30%,
+    transparent 78%
+  );
+}
+
+.portrait-glow {
+  /* Explicit base colour so the tile never depends on transparent compositing. */
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(
+      circle at 72% 18%,
+      color-mix(in oklab, var(--accent) 24%, transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--accent) 7%, transparent),
+      transparent 55%
+    );
+}
+
+/* Slow, quiet orbit mark used in the hero and the closing band. */
+.orbit {
+  animation: orbit-spin 24s linear infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-rise] {
+  animation: rise 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+[data-rise="2"] {
+  animation-delay: 0.08s;
+}
+
+[data-rise="3"] {
+  animation-delay: 0.16s;
+}
+
+[data-rise="4"] {
+  animation-delay: 0.24s;
+}
+
+.marquee {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-right;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* A quiet pulse for the availability dot. */
+.status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  animation: status-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* Hover fill for the member cards. */
+.card-sheen {
+  background-image: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--accent) 10%, transparent),
+    transparent 55%
+  );
+}
+
+[dir="rtl"] .card-sheen {
+  background-image: linear-gradient(
+    240deg,
+    color-mix(in oklab, var(--accent) 10%, transparent),
+    transparent 55%
+  );
+}
