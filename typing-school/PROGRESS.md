@@ -56,7 +56,7 @@ v1 shipped in English; the Persian course and UI are in.
 - Cards follow the reference site's shape: **درس یک** in large type and
   **حروف تمرینی: ش، س** in medium type, one letter separator (،). Status badges,
   focus copy, key chips, targets and best scores were removed — progress lives on
-  `/progress`.
+  `/progress`, with only a quiet `teal/55` check on a finished lesson.
 
 - The English course is kept; the site is monolingual Persian, but the learner
   picks the course. Home shows two cards, the lessons page lists both, and the
