@@ -45,6 +45,10 @@ npm run dev
 ### Members and photos
 
 - Each member's `portfolio` is their own site; keep the links real.
+- Section 03 is a radial team map (`src/components/home/team-orbit.tsx`): a
+  central ARTA CODE hub, seven portrait nodes and a decorative orbit ring. On
+  screens below 1024px it becomes a connected vertical member tree. Roster
+  order drives the ring order.
 - Five real photos live in `public/images/team/`. Nima and Behnaz have no
   source photo and render a monogram.
 - The footer contact block is intentionally **placeholder**:

@@ -27,8 +27,8 @@ smoked-glass hands, giant closing wordmark.
 
 - Content is data: `src/content/team.ts` (team + roster), `src/content/work.ts`
   (six projects), `src/content/copy.ts` (UI copy, services, stats, contact
-  rows). Add a member/project there and the cards, hero, profile, next-member
-  link and sitemap follow.
+  rows). Add a member/project there and the team orbit, hero, profile,
+  next-member link and sitemap follow.
 - `src/proxy.ts` redirects locale-less URLs. Persian is the default.
 - The root layout is inside `[locale]`; `experimental.globalNotFound` in
   `next.config.ts` is required.
@@ -51,6 +51,11 @@ smoked-glass hands, giant closing wordmark.
   real portraits where available and monograms for Nima/Behnaz. It is hidden
   below 760px. The panel deliberately shows en-only code to avoid RTL bidi
   issues; the page itself stays Persian.
+- **Team:** section 03 is a radial hub-and-spoke map
+  (`src/components/home/team-orbit.tsx`): a central glass `ARTA CODE` hub,
+  seven portrait nodes on spokes and a slow decorative orbit ring. Below 1024px
+  it becomes a connected vertical member tree. Each node links to
+  `/team/<slug>`; roster order drives the ring, and the CTA sits below the map.
 - **Contact/footer:** section 05 is a two-column contact block — a smaller
   heading, proof stats and a glass contact form — followed by the footer with
   placeholder contact rows (`—`, Ardabil), `#` social placeholders, two

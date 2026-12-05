@@ -27,6 +27,15 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-05 — team orbit
+
+- Replaced the three-column member-card grid with the hand-drawn hub-and-spoke
+  team map: a central glass ARTA CODE hub, seven portrait nodes on spokes, a
+  slow orbit ring and a CTA strip below.
+- Mobile uses a connected vertical member tree; five real portraits, monograms
+  for Nima and Behnaz.
+- Removed the unused `MemberCard` component and the old team copy fields.
+
 ## 2026-12-05 — AI glass hands
 
 - Replaced the processed reference cutouts with AI-generated smoked amber glass
