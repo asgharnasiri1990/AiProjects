@@ -36,6 +36,8 @@ npm run dev
 | Members (name, role, bio, skills, portfolio) | `src/content/team.ts` → `members` |
 | Projects (6 cards, no case-study pages) | `src/content/work.ts` |
 | UI copy, services, stats, footer contact rows | `src/content/copy.ts` |
+| Contact form copy | `src/content/copy.ts` → `cta.form` |
+| Contact form recipient | `src/content/team.ts` → `team.contact.email` |
 | Palette tokens and global effects | `src/app/globals.css` |
 | Prototype-derived hero/editor/footer classes | `src/app/arta.css` |
 | Site URL for metadata/sitemap | `.env.local` → `NEXT_PUBLIC_SITE_URL` |
@@ -45,9 +47,14 @@ npm run dev
 - Each member's `portfolio` is their own site; keep the links real.
 - Five real photos live in `public/images/team/`. Nima and Behnaz have no
   source photo and render a monogram.
-- The team contact block is intentionally **placeholder**:
+- The footer contact block is intentionally **placeholder**:
   phone/Telegram/hours show `—`; location is Ardabil. Fill the values in
-  `copy.ts` (`footer.contactRows`) and the CTA will start at the footer.
+  `copy.ts` (`footer.contactRows`) when the team has public numbers.
+- Section 05 has a working contact form (name / email / message) with client
+  validation. It composes a `mailto:` to `team.contact.email` (the team lead's
+  published address) and opens the visitor's email app; there is no server-side
+  mail service yet. Swap the submit handler for an API route when a provider is
+  available.
 - Footer social icons are visual placeholders (`#` + `preventDefault`), as
   requested. Swap `PlaceholderSocials` for real links when accounts exist.
 

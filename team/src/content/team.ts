@@ -39,6 +39,8 @@ export const team = {
     label: { fa: "تلگرام", en: "Telegram" },
     display: "@Amirm_afzal2",
     href: "https://t.me/Amirm_afzal2",
+    /** Published on the team lead's portfolio; used by the contact form. */
+    email: "amirrrez70@gmail.com",
   },
   socials: [
     { label: "Telegram", href: "https://t.me/Amirm_afzal2" },

@@ -27,6 +27,15 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-05 — contact form
+
+- Shrank the section 05 heading from `clamp(3.4rem,7.4vw,7.4rem)` to
+  `clamp(2.5rem,5.2vw,5.2rem)` and moved the stats under the copy.
+- Added a glass contact form (name / email / message) in a two-column layout,
+  with client-side validation, field errors and a success state.
+- Submission is a `mailto:` handoff to `team.contact.email` (the team lead's
+  published address). No backend or email provider is wired yet.
+
 ## 2026-12-04 — real content
 
 - Replaced the MADAR placeholder roster with the real **ARTA CODE** team:

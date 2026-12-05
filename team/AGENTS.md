@@ -49,9 +49,13 @@ smoked-glass hands, giant closing wordmark.
 - **Hero** is a two-column layout: copy/CTA/stats beside a tilted `EditorPanel`
   (`arta-editor*` classes). It deliberately shows en-only code to avoid RTL
   bidi issues; the page itself stays Persian.
-- **Closing/footer:** amber CTA with proof stats, four-part footer, placeholder
-  contact rows (`—`, Ardabil), `#` social placeholders, two smoked-glass hands
-  and a cropped `ARTA CODE` wordmark. `public/images/hands-left-prism.png` and
+- **Contact/footer:** section 05 is a two-column contact block — a smaller
+  heading, proof stats and a glass contact form — followed by the footer with
+  placeholder contact rows (`—`, Ardabil), `#` social placeholders, two
+  smoked-glass hands and a cropped `ARTA CODE` wordmark. The form is a client
+  component (`src/components/contact-form.tsx`) with name / email / message,
+  inline validation and a `mailto:` handoff to `team.contact.email`; there is no
+  server-side mail provider. `public/images/hands-left-prism.png` and
   `hands-right-prism.png` are relit, transparent derivatives of the reference
   cutouts (neutral glass body, white speculars, amber rim). Keep them at the
   left/right edges; do not hotlink the raw reference assets.
@@ -62,9 +66,11 @@ smoked-glass hands, giant closing wordmark.
 
 - Real roster, roles, portfolios and socials come from
   `team-site-mu.vercel.app`. Keep portfolio links real.
-- Contact is intentionally incomplete: phone/Telegram/hours are `—`; only the
-  location (Ardabil) is filled. The CTA scrolls to `#contact-info`; do not invent
-  numbers or handles. Social icons are `#` placeholders with `preventDefault`.
+- Footer contact is intentionally incomplete: phone/Telegram/hours are `—`;
+  only the location (Ardabil) is filled. Do not invent numbers or handles.
+  Social icons are `#` placeholders with `preventDefault`. The contact form is
+  the live path: it opens a `mailto:` to the published `team.contact.email`
+  rather than posting to a server.
 - Six projects; AndisheArta has no public URL (`href: null`), so its card is
   not clickable and says “coming soon”. The coffee menu is attributed to the
   whole team.
