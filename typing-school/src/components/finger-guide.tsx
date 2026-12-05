@@ -26,15 +26,20 @@ export function FingerGuide({
   locale,
   t,
   defaultOpen = false,
+  layout,
 }: {
   locale: Locale;
   t: Record<DictKey, string>;
   defaultOpen?: boolean;
+  /** Keyboard being taught: the lesson's course, not the UI language. */
+  layout?: "fa" | "en";
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const [active, setActive] = useState<Finger | null>(null);
 
-  const isFa = locale === "fa";
+  const isFa = (layout ?? locale) === "fa";
+  // Finger names stay Persian: the UI is Persian even when the lesson is English.
+  const labels = FINGER_LABEL_FA;
   const rows = isFa ? KEY_ROWS_FA : KEY_ROWS;
   const home = rows[2].filter((key) => !key.wide && key.label.length === 1);
   const above = rows[1].filter((key) => !key.wide).slice(0, 11);
@@ -176,7 +181,7 @@ export function FingerGuide({
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: FINGER_COLOR[finger] }}
                     />
-                    {FINGER_LABEL_FA[finger]}
+                    {labels[finger]}
                   </button>
                 </li>
               ))}
@@ -184,7 +189,7 @@ export function FingerGuide({
           </div>
 
           <ol className="space-y-3 text-sm">
-            {[t.guideStep1, t.guideStep2, t.guideStep3].map((step, index) => (
+            {[t.guideStep1, isFa ? t.guideStep2Fa : t.guideStep2En, t.guideStep3].map((step, index) => (
               <li key={index} className="flex gap-3">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-teal-soft font-mono text-[11px] font-semibold text-teal-dark">
                   {num(index + 1, locale)}

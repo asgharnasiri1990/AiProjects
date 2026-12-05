@@ -56,6 +56,10 @@ v1 shipped in English; the Persian course and UI are in.
 - The English course is kept; the site is monolingual Persian, but the learner
   picks the course. Home shows two cards, the lessons page lists both, and the
   speed test has a فارسی/English switch for its texts.
+- The header has a فارسی/EN course switch that keeps your place: same lesson
+  number in the other course, a scroll on `/lessons`, first lesson elsewhere.
+- Fixed: the hand guide used the UI language instead of the lesson's course, so
+  English lessons showed Persian letters. It now takes `layout` from the course.
 
 ### Locked input
 

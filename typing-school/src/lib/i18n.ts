@@ -63,6 +63,7 @@ const en = {
   lessonsEnNote: "For English typing practice; the site stays in Persian.",
   coursesTitle: "Two courses",
   coursesSub: "Practise whichever you like — Persian or English.",
+  courseSwitchLabel: "Choose a course",
   courseFaDesc: "From ش and س to the Persian number row — 20 lessons.",
   courseEnDesc: "From j and f to the English number row — 25 lessons.",
   courseStart: "Start the course",
@@ -137,8 +138,10 @@ const en = {
   sessionChart: "Progress chart",
   guideTitle: "Before you start: where the hands go",
   guideStep1: "Rest your fingers on the home row — the eight keys in the middle of the keyboard.",
-  guideStep2:
-    "Find the two raised bumps with your index fingers. They mark F and J, so you can find home without looking.",
+  guideStep2En:
+    "با دو انگشت اشاره، دو برجستگی روی F و J را پیدا کن؛ همان‌ها کمک می‌کنند بدون نگاه‌کردن، جای دست را پیدا کنی.",
+  guideStep2Fa:
+    "با دو انگشت اشاره، دو برجستگی کوچک را پیدا کن؛ همان دو کلیدی که با آن‌ها ب و ت را می‌زنی. برجستگی‌ها کمک می‌کنند بدون نگاه‌کردن، جای دست را پیدا کنی.",
   guideStep3: "Your thumbs rest on the space bar and do nothing else.",
   guideLeft: "Left hand",
   guideRight: "Right hand",
@@ -221,6 +224,7 @@ const fa: Record<DictKey, string> = {
   lessonsEnNote: "برای تمرین تایپ انگلیسی؛ رابط سایت فارسی می‌ماند.",
   coursesTitle: "دو دوره",
   coursesSub: "هر کدام را خواستی تمرین کن — فارسی یا انگلیسی.",
+  courseSwitchLabel: "انتخاب دوره",
   courseFaDesc: "از ش و س تا ردیف اعداد فارسی — ۲۰ درس.",
   courseEnDesc: "از j و f تا ردیف اعداد انگلیسی — ۲۵ درس.",
   courseStart: "شروع دوره",
@@ -295,7 +299,9 @@ const fa: Record<DictKey, string> = {
   sessionChart: "نمودار پیشرفت",
   guideTitle: "قبل از شروع: جای دست‌ها",
   guideStep1: "انگشت‌ها را روی ردیف خانه بگذار — همان هشت کلید وسط صفحه‌کلید.",
-  guideStep2:
+  guideStep2En:
+    "با دو انگشت اشاره، دو برجستگی روی F و J را پیدا کن؛ همان‌ها کمک می‌کنند بدون نگاه‌کردن، جای دست را پیدا کنی.",
+  guideStep2Fa:
     "با دو انگشت اشاره، دو برجستگی کوچک را پیدا کن؛ همان دو کلیدی که با آن‌ها ب و ت را می‌زنی. برجستگی‌ها کمک می‌کنند بدون نگاه‌کردن، جای دست را پیدا کنی.",
   guideStep3: "شست‌ها روی دکمهٔ فاصله می‌مانند و کار دیگری نمی‌کنند.",
   guideLeft: "دست چپ",

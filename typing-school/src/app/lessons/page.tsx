@@ -22,7 +22,7 @@ export default async function LessonsPage() {
       <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{t.lessonsTitle}</h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.lessonsIntro}</p>
 
-      <section className="mt-10">
+      <section id="fa-course" className="mt-10 scroll-mt-24">
         <h2 className="text-xl font-semibold">{t.lessonsFaTitle}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {LESSONS_FA.map((lesson) => (
@@ -31,7 +31,7 @@ export default async function LessonsPage() {
         </div>
       </section>
 
-      <section className="mt-12 border-t border-line pt-10">
+      <section id="en-course" className="mt-12 scroll-mt-24 border-t border-line pt-10">
         <h2 className="text-xl font-semibold">{t.lessonsEnTitle}</h2>
         <p className="mt-1 text-sm">{t.lessonsEnNote}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
