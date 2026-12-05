@@ -1,0 +1,74 @@
+# typing-school — progress
+
+## Status
+
+v1 shipped in English; the Persian course and UI are in.
+
+## Done
+
+- Next 16.4 / React 19.3 / TS / Tailwind v4 scaffold matching the other apps
+  (turbopack CSS loader, no postcss/tailwind config).
+- Design tokens in `globals.css`: light surface, grey copy, teal accent,
+  eight finger colours.
+- Keyboard model (`src/data/keyboard.ts`) with finger mapping and
+  `hintFor(char)` for the next-key hint.
+- 25-lesson curriculum (`src/data/lessons.ts`), utype's key-pair order, drills
+  restricted to unlocked keys.
+- Player (`typing-session.tsx`): window-level key capture, per-character
+  correct/wrong/current states, live WPM + accuracy, backspace correction,
+  restart, result panel with pass/fail and next-lesson link.
+- Screens: home, lessons index, lesson player, practice (custom text),
+  60-second speed test (seeded first render), progress dashboard.
+- Progress store on `localStorage` via `useSyncExternalStore`.
+- Placeholder photography with credits.
+
+### Parity pass against utype.ir
+
+- Compared the live practice screen: utype runs a **stopwatch** (counts up from
+  00:00), a **pause** control that freezes the session, and an **on-screen
+  keyboard hidden by default**, opened from a small button at the bottom.
+  Its results screen reports time, speed, accuracy and errors.
+- Added all of those: `mm:ss` clock, pause/resume overlay, keyboard toggle,
+  elapsed time in the results, and a most-missed-keys list.
+- Added a real **progress chart** (`progress-chart.tsx`): best WPM per lesson as
+  hand-drawn SVG bars, the course's average target as a dashed baseline, mirrored
+  right-to-left for Persian. Linked from the player ("نمودار پیشرفت") and shown on
+  `/progress` above the table. No chart library.
+- Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
+  summer/yalda).
+
+### Locked input
+
+- Confirmed on utype: a wrong key does not move the caret — the same character
+  is asked for until it is typed correctly. Replaced the Monkeytype-style
+  "advance and mark red" model with that: wrong keys are counted, flash the
+  current character, and leave `typed` unchanged. Backspace is still allowed
+  (utype's own keyboard has one); it only undoes correct progress.
+
+### Persian
+
+- `ts-locale` cookie + header switch; the root layout sets `dir="rtl"`, loads
+  Vazirmatn, and every page reads its copy from `src/lib/i18n.ts`.
+- Persian keyboard (`keyboard-fa.ts`): standard fa-IR layout, آ on Shift+h,
+  Persian digits, finger labels.
+- 20 Persian lessons (`lessons-fa.ts`): the 32 letters in keyboard-row order,
+  then digits — each drill restricted to letters already taught.
+- Player accepts `dir`, `rows`, `labels`, `locale`; RTL stream with Vazirmatn,
+  Persian numerals throughout the UI.
+- Persian speed-test word list.
+
+## Decisions log (from the grilling session)
+
+- Product is both languages; **v1 shipped English first**, Persian followed.
+- Scope: home, lessons, player, result, practice, speed test, progress.
+- No accounts, no payments, no paywall; progress is local.
+- Visual direction: *closer to the reference site* — white, grey text, teal,
+  photographic course cards, short nav.
+- Placement: this repo, `feat/typing-school`, folder `typing-school/`.
+
+## Next
+
+- Verify in the browser at 1440 and 390 widths; check the stream does not jump.
+- Self-host the fonts and replace the placeholder photos.
+- Persian course: new layout data, RTL stream, Persian numerals, CPM speed.
+- Focus mode and keystroke sound (optional, off by default).
