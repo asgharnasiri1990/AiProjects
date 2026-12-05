@@ -24,6 +24,8 @@
   field, very transparent body, white specular highlights and a thin warm rim.
   Assets: `public/images/hands-left-prism.png`, `hands-right-prism.png`.
 - Removed `hands-custom.png` and the old reference assets from the app.
+- Tightened the closing scene: less column padding, a shorter scene on mobile
+  and slightly larger hands, so the glass sits closer to the footer text.
 
 ## 2026-12-04 — real content
 

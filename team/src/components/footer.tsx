@@ -23,7 +23,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       id="contact-info"
       className="relative scroll-mt-24 overflow-hidden border-t border-line/60 bg-[#0a0a0a]"
     >
-      <div className={`${shell} grid gap-10 py-12 md:py-14 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr]`}>
+      <div className={`${shell} grid gap-10 pb-0 pt-12 md:pb-8 md:pt-14 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr]`}>
         <div className="flex flex-col items-start">
           <Link
             href={`/${locale}`}
@@ -108,7 +108,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden md:min-h-[390px]">
+      <div className="relative flex min-h-[220px] flex-col justify-end overflow-hidden md:min-h-[370px]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-6 h-[230px] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] md:bottom-10 md:h-[340px]"
@@ -119,14 +119,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             alt=""
             width={582}
             height={290}
-            className="absolute bottom-0 left-[1%] w-[50%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)]"
+            className="absolute bottom-0 left-[1%] w-[58%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:w-[50%]"
           />
           <Image
             src="/images/hands-right-prism.png"
             alt=""
             width={558}
             height={328}
-            className="absolute bottom-1 right-[1%] w-[50%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:bottom-2"
+            className="absolute bottom-1 right-[1%] w-[58%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:bottom-2 md:w-[50%]"
           />
         </div>
 
