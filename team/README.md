@@ -67,11 +67,10 @@ attributed to the whole team.
 
 ### Design assets
 
-- `public/images/hands-left-prism.png` and `hands-right-prism.png` are the
-  closing-scene glass hands. They are relit derivatives of the original
-  reference cutouts: a smoothed height field, neutral smoked-glass body, white
-  speculars and a warm amber rim. Keep the two-hand, side-anchored composition
-  and transparent background.
+- `public/images/hands-left-amber.png` and `hands-right-amber.png` are the
+  closing-scene hands: AI-generated smoked amber glass renders (Gemini), cropped
+  to the hand and alpha-masked. Keep the two-hand, side-anchored composition and
+  transparent background.
 - The giant closing wordmark is Latin `ARTA CODE`; the Persian brand appears in
   the header/footer. It is intentionally cropped at the bottom.
 - The four old layout mockups live in `../mockups/team/`; the chosen direction

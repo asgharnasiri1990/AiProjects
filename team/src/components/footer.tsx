@@ -115,17 +115,17 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         >
           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(ellipse_at_center,rgba(240,162,76,0.10),transparent_68%)]" />
           <Image
-            src="/images/hands-left-prism.png"
+            src="/images/hands-left-amber.png"
             alt=""
-            width={582}
-            height={290}
+            width={1146}
+            height={584}
             className="absolute bottom-0 left-[1%] w-[58%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:w-[50%]"
           />
           <Image
-            src="/images/hands-right-prism.png"
+            src="/images/hands-right-amber.png"
             alt=""
-            width={558}
-            height={328}
+            width={865}
+            height={499}
             className="absolute bottom-1 right-[1%] w-[58%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:bottom-2 md:w-[50%]"
           />
         </div>

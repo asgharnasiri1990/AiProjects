@@ -27,6 +27,14 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-05 — AI glass hands
+
+- Replaced the processed reference cutouts with AI-generated smoked amber glass
+  renders (Gemini), cropped to the hand and alpha-masked:
+  `public/images/hands-left-amber.png`, `hands-right-amber.png`.
+- The new renders keep the two-hand edge composition and read as real glass
+  instead of stone.
+
 ## 2026-12-05 — contact form
 
 - Shrank the section 05 heading from `clamp(3.4rem,7.4vw,7.4rem)` to

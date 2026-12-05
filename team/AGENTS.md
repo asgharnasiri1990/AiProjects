@@ -57,10 +57,9 @@ smoked-glass hands, giant closing wordmark.
   smoked-glass hands and a cropped `ARTA CODE` wordmark. The form is a client
   component (`src/components/contact-form.tsx`) with name / email / message,
   inline validation and a `mailto:` handoff to `team.contact.email`; there is no
-  server-side mail provider. `public/images/hands-left-prism.png` and
-  `hands-right-prism.png` are relit, transparent derivatives of the reference
-  cutouts (neutral glass body, white speculars, amber rim). Keep them at the
-  left/right edges; do not hotlink the raw reference assets.
+  server-side mail provider. `public/images/hands-left-amber.png` and
+  `hands-right-amber.png` are AI-generated smoked amber glass renders, cropped
+  and alpha-masked to a transparent PNG. Keep them at the left/right edges.
 - Motion is restrained: entrance rise, editor tilt, hover glows; reduced motion
   is respected. No scroll-jacking.
 
