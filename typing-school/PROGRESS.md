@@ -51,7 +51,12 @@ v1 shipped in English; the Persian course and UI are in.
   Hovering or focusing a finger chip lights that finger's home keys and dims the
   rest.
 
-### Both courses stay
+### Lesson cards
+
+- Cards follow the reference site's shape: **درس یک** in large type and
+  **حروف تمرینی: ش، س** in medium type, one letter separator (،). Status badges,
+  focus copy, key chips, targets and best scores were removed — progress lives on
+  `/progress`.
 
 - The English course is kept; the site is monolingual Persian, but the learner
   picks the course. Home shows two cards, the lessons page lists both, and the

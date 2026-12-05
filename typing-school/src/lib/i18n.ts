@@ -68,6 +68,7 @@ const en = {
   courseEnDesc: "From j and f to the English number row — 25 lessons.",
   courseStart: "Start the course",
   lessonWord: "lessons",
+  lessonKeys: "Practice keys",
 
   lessonBreadcrumb: "Lessons",
 
@@ -229,6 +230,7 @@ const fa: Record<DictKey, string> = {
   courseEnDesc: "از j و f تا ردیف اعداد انگلیسی — ۲۵ درس.",
   courseStart: "شروع دوره",
   lessonWord: "درس",
+  lessonKeys: "حروف تمرینی",
 
   lessonBreadcrumb: "درس‌ها",
 
