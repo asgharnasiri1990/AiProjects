@@ -4,11 +4,14 @@ import { useState } from "react";
 import { TypingSession } from "@/components/typing-session";
 import { FINGER_LABEL, KEY_ROWS } from "@/data/keyboard";
 import { FINGER_LABEL_FA, KEY_ROWS_FA } from "@/data/keyboard-fa";
+import { TEXTS_EN, TEXTS_FA, type SpeedText } from "@/data/texts";
 import { WORDS } from "@/data/words";
 import { WORDS_FA } from "@/data/words-fa";
 import { randomWords, seededWords } from "@/data/words";
 import { useProgress } from "@/lib/progress";
-import type { DictKey, Locale } from "@/lib/i18n";
+import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
+
+type Choice = { kind: "random" } | { kind: "text"; text: SpeedText } | null;
 
 export function SpeedTestClient({
   locale,
@@ -19,64 +22,106 @@ export function SpeedTestClient({
 }) {
   const isFa = locale === "fa";
   const list = isFa ? WORDS_FA : WORDS;
-  // Rendered on the server too, so it must be deterministic.
-  const [initial] = useState(() => seededWords(20261204, 120, list));
-  const [running, setRunning] = useState(false);
+  const texts = isFa ? TEXTS_FA : TEXTS_EN;
   const progress = useProgress();
+  const [choice, setChoice] = useState<Choice>(null);
+
   const best = progress.speedTest?.bestWpm ?? 0;
   const attempts = progress.speedTest?.attempts ?? 0;
 
-  if (running) {
+  if (choice) {
+    const text = choice.kind === "random" ? seededWords(20261204, 120, list) : choice.text.body;
+
     return (
-      <TypingSession
-        mode="test"
-        title={t.navSpeed}
-        subtitle={t.testSessionSub}
-        text={initial}
-        timeLimit={60}
-        makeText={() => randomWords(120, list)}
-        dir={isFa ? "rtl" : "ltr"}
-        rows={isFa ? KEY_ROWS_FA : KEY_ROWS}
-        labels={isFa ? FINGER_LABEL_FA : FINGER_LABEL}
-        locale={locale}
-        t={t}
-      />
+      <div className="space-y-4">
+        <button
+          type="button"
+          onClick={() => setChoice(null)}
+          className="text-sm text-body underline-offset-4 hover:text-teal-dark hover:underline"
+        >
+          ← {t.testChooseTitle}
+        </button>
+
+        <TypingSession
+          mode="test"
+          title={choice.kind === "random" ? t.testRandom : choice.text.title}
+          subtitle={t.testSessionSub}
+          text={text}
+          timeLimit={60}
+          makeText={choice.kind === "random" ? () => randomWords(120, list) : undefined}
+          dir={isFa ? "rtl" : "ltr"}
+          rows={isFa ? KEY_ROWS_FA : KEY_ROWS}
+          labels={isFa ? FINGER_LABEL_FA : FINGER_LABEL}
+          locale={locale}
+          onExit={() => setChoice(null)}
+          t={t}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-line bg-white p-6 sm:p-8">
-      <div className="flex flex-wrap items-start justify-between gap-6">
-        <div className="max-w-md">
-          <h2 className="text-xl font-semibold">{t.testReadyTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed">{t.testReadyBody}</p>
-        </div>
+    <>
+      <div className="rounded-xl border border-line bg-white p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-semibold">{t.testChooseTitle}</h2>
+            <p className="mt-1 max-w-xl text-sm leading-relaxed">{t.testChooseBody}</p>
+          </div>
 
-        <dl className="flex gap-2">
-          <div className="min-w-[96px] rounded-lg border border-line bg-surface px-4 py-3 text-center">
-            <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-              {t.testBest}
-            </dt>
-            <dd className="font-mono text-2xl font-semibold text-ink">{best}</dd>
-            <dd className="text-[10px] text-muted">WPM</dd>
-          </div>
-          <div className="min-w-[96px] rounded-lg border border-line bg-surface px-4 py-3 text-center">
-            <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
-              {t.testTaken}
-            </dt>
-            <dd className="font-mono text-2xl font-semibold text-ink">{attempts}</dd>
-            <dd className="text-[10px] text-muted">{isFa ? "بار" : "times"}</dd>
-          </div>
-        </dl>
+          <dl className="flex gap-2">
+            <div className="min-w-[88px] rounded-lg border border-line bg-surface px-3 py-2 text-center">
+              <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+                {t.testBest}
+              </dt>
+              <dd className="font-mono text-xl font-semibold text-ink">{num(best, locale)}</dd>
+              <dd className="text-[10px] text-muted">WPM</dd>
+            </div>
+            <div className="min-w-[88px] rounded-lg border border-line bg-surface px-3 py-2 text-center">
+              <dt className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted">
+                {t.testTaken}
+              </dt>
+              <dd className="font-mono text-xl font-semibold text-ink">{num(attempts, locale)}</dd>
+              <dd className="text-[10px] text-muted">{isFa ? "بار" : "times"}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setRunning(true)}
-        className="mt-6 rounded-md bg-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
-      >
-        {t.testStart}
-      </button>
-    </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setChoice({ kind: "random" })}
+          className="group flex flex-col rounded-xl border border-dashed border-line-strong bg-surface p-4 text-start transition-colors hover:border-teal hover:bg-white"
+        >
+          <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-teal-dark">
+            {t.testRandom}
+          </span>
+          <span className="mt-1 text-sm">{t.testRandomBody}</span>
+          <span className="mt-auto pt-3 text-[11px] text-muted">
+            {isFa ? "بی‌نهایت ترکیب" : "Infinite combinations"}
+          </span>
+        </button>
+
+        {texts.map((text) => (
+          <button
+            key={text.id}
+            type="button"
+            onClick={() => setChoice({ kind: "text", text })}
+            className="group flex flex-col rounded-xl border border-line bg-white p-4 text-start transition-colors hover:border-teal/60 hover:bg-surface"
+          >
+            <span className="text-[15px] font-semibold text-ink group-hover:text-teal-dark">
+              {text.title}
+            </span>
+            <span className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-body">
+              {text.body}
+            </span>
+            <span className="mt-auto pt-3 text-[11px] text-muted">
+              {fill(t.testChars, { n: num(text.body.length, locale) })}
+            </span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

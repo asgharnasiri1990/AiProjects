@@ -77,7 +77,7 @@ const en = {
   testEyebrow: "Speed test",
   testTitle: "Sixty seconds, no hints",
   testIntro:
-    "Common English words, one minute on the clock. The test ends when the time runs out, not when the text does — so keep typing until the timer stops.",
+    "Pick a passage or the random word list, then type for one minute. The test ends when the time runs out, not when the text does — so keep typing until the timer stops.",
   testReadyTitle: "Ready when you are",
   testReadyBody:
     "The clock starts on your first keystroke. Backspace is allowed, but every wrong key still counts against your accuracy.",
@@ -85,6 +85,12 @@ const en = {
   testTaken: "Taken",
   testStart: "Start the 60-second test",
   testSessionSub: "Sixty seconds on the clock.",
+  testChooseTitle: "Pick a text",
+  testChooseBody:
+    "Each one is a minute-long run. Or take the random word list if you only want raw speed.",
+  testRandom: "Random words",
+  testRandomBody: "Common words, endless combinations.",
+  testChars: "{n} characters",
 
   progressEyebrow: "Progress",
   progressTitle: "Where you are",
@@ -213,7 +219,7 @@ const fa: Record<DictKey, string> = {
   testEyebrow: "تست سرعت",
   testTitle: "شصت ثانیه، بدون راهنما",
   testIntro:
-    "واژه‌های رایج فارسی، یک دقیقه زمان. آزمون با تمام‌شدن زمان تمام می‌شود، نه با تمام‌شدن متن؛ پس تا ایست‌کردن ساعت ادامه بده.",
+    "یک متن یا فهرست واژه‌های تصادفی را انتخاب کن و یک دقیقه تایپ کن. آزمون با تمام‌شدن زمان تمام می‌شود، نه با تمام‌شدن متن؛ پس تا ایست‌کردن ساعت ادامه بده.",
   testReadyTitle: "هر وقت آماده‌ای",
   testReadyBody:
     "ساعت با اولین ضربه شروع می‌شود. Backspace مجاز است، اما هر کلید اشتباه در دقت حساب می‌شود.",
@@ -221,6 +227,12 @@ const fa: Record<DictKey, string> = {
   testTaken: "تعداد",
   testStart: "شروع تست ۶۰ ثانیه‌ای",
   testSessionSub: "شصت ثانیه روی ساعت.",
+  testChooseTitle: "یک متن انتخاب کن",
+  testChooseBody:
+    "هر متن یک تمرین یک‌دقیقه‌ای است. اگر فقط سرعت خالص می‌خواهی، فهرست واژه‌های تصادفی را انتخاب کن.",
+  testRandom: "واژه‌های تصادفی",
+  testRandomBody: "واژه‌های رایج، ترکیب‌های بی‌پایان.",
+  testChars: "{n} نویسه",
 
   progressEyebrow: "پیشرفت",
   progressTitle: "کجای مسیری",

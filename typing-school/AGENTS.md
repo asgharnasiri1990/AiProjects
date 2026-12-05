@@ -44,6 +44,7 @@ src/data/lessons-fa.ts      20 Persian lessons (حروف + اعداد)
 src/data/course.ts          courseFor(locale), findLesson(), nextLessonIn()
 src/data/words.ts           English word list, seeded + random runs
 src/data/words-fa.ts        Persian word list
+src/data/texts.ts           curated speed-test passages (en + fa)
 src/lib/i18n.ts             en/fa dictionary, fill(), num() numerals
 src/lib/locale.ts           getLocale() from the ts-locale cookie
 src/lib/stats.ts            WPM / accuracy maths (pure)

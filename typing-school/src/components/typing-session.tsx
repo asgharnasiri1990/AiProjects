@@ -30,6 +30,8 @@ type SessionProps = {
   labels?: Record<string, string>;
   /** UI language, for numerals. Defaults to English. */
   locale?: Locale;
+  /** Called instead of the "home" link (test mode with its own picker). */
+  onExit?: () => void;
   t: Record<DictKey, string>;
 };
 
@@ -156,6 +158,7 @@ export function TypingSession({
   rows = KEY_ROWS,
   labels = FINGER_LABEL,
   locale = "en",
+  onExit,
   t,
 }: SessionProps) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
@@ -480,16 +483,26 @@ export function TypingSession({
                   {t.sessionNextLesson}
                 </Link>
               )}
-              <Link
-                href={mode === "practice" ? "/practice" : mode === "test" ? "/speed-test" : "/lessons"}
-                className="rounded-md px-4 py-2 text-sm text-body transition-colors hover:text-teal-dark"
-              >
-                {mode === "practice"
-                  ? t.sessionChangeText
-                  : mode === "test"
-                    ? t.sessionSpeedHome
-                    : t.sessionAllLessons}
-              </Link>
+              {mode === "test" && onExit ? (
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="rounded-md px-4 py-2 text-sm text-body transition-colors hover:text-teal-dark"
+                >
+                  {t.sessionSpeedHome}
+                </button>
+              ) : (
+                <Link
+                  href={mode === "practice" ? "/practice" : mode === "test" ? "/speed-test" : "/lessons"}
+                  className="rounded-md px-4 py-2 text-sm text-body transition-colors hover:text-teal-dark"
+                >
+                  {mode === "practice"
+                    ? t.sessionChangeText
+                    : mode === "test"
+                      ? t.sessionSpeedHome
+                      : t.sessionAllLessons}
+                </Link>
+              )}
             </div>
           </div>
         </div>

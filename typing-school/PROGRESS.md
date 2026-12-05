@@ -34,8 +34,11 @@ v1 shipped in English; the Persian course and UI are in.
   hand-drawn SVG bars, the course's average target as a dashed baseline, mirrored
   right-to-left for Persian. Linked from the player ("نمودار پیشرفت") and shown on
   `/progress` above the table. No chart library.
+- Added a **text picker** to the speed test, matching the reference site's grid of
+  topical passages (it ships twelve; we wrote six per language in `texts.ts`),
+  with the random word list kept as a seventh card.
 - Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
-  summer/yalda).
+  summer/yalda) — they are set per lesson on the server, not a user option.
 
 ### Locked input
 
