@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TypingSession } from "@/components/typing-session";
+import { FingerGuide } from "@/components/finger-guide";
 import { courseFor, findLesson, localeOfLesson } from "@/data/course";
 import { FINGER_LABEL, KEY_ROWS } from "@/data/keyboard";
 import { FINGER_LABEL_FA, KEY_ROWS_FA } from "@/data/keyboard-fa";
@@ -41,6 +42,8 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
           {num(lesson.number, locale)} · {lesson.title}
         </span>
       </nav>
+
+      {lesson.number === 1 && <FingerGuide locale={locale} t={t} />}
 
       <TypingSession
         mode="lesson"

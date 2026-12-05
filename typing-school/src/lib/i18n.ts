@@ -126,6 +126,13 @@ const en = {
   sessionHideKeyboard: "Hide keyboard",
   sessionMissed: "Most missed keys",
   sessionChart: "Progress chart",
+  guideTitle: "Before you start: where the hands go",
+  guideStep1: "Rest your fingers on the home row — the eight keys in the middle of the keyboard.",
+  guideStep2:
+    "Find the two raised bumps with your index fingers. They mark F and J, so you can find home without looking.",
+  guideStep3: "Your thumbs rest on the space bar and do nothing else.",
+  guideLeft: "Left hand",
+  guideRight: "Right hand",
   chartTitle: "Best speed per lesson",
   chartCaption:
     "Each bar is the best WPM recorded for that lesson. The dashed line is the course's average target.",
@@ -268,6 +275,13 @@ const fa: Record<DictKey, string> = {
   sessionHideKeyboard: "پنهان‌کردن صفحه‌کلید",
   sessionMissed: "بیشترین اشتباه",
   sessionChart: "نمودار پیشرفت",
+  guideTitle: "قبل از شروع: جای دست‌ها",
+  guideStep1: "انگشت‌ها را روی ردیف خانه بگذار — همان هشت کلید وسط صفحه‌کلید.",
+  guideStep2:
+    "با دو انگشت اشاره، دو برجستگی کوچک را پیدا کن؛ همان دو کلیدی که با آن‌ها ب و ت را می‌زنی. برجستگی‌ها کمک می‌کنند بدون نگاه‌کردن، جای دست را پیدا کنی.",
+  guideStep3: "شست‌ها روی دکمهٔ فاصله می‌مانند و کار دیگری نمی‌کنند.",
+  guideLeft: "دست چپ",
+  guideRight: "دست راست",
   chartTitle: "بهترین سرعت در هر درس",
   chartCaption:
     "هر میله بهترین سرعت ثبت‌شده برای آن درس است. خط‌چین، میانگین هدف دوره است.",

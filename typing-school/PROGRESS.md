@@ -40,6 +40,15 @@ v1 shipped in English; the Persian course and UI are in.
 - Not copied: the seven `lesson-theme-*` skins (autumn/battle/beach/cafe/dark/
   summer/yalda) — they are set per lesson on the server, not a user option.
 
+### Hand-position guide
+
+- The reference site opens lesson one with an F/J hand diagram
+  (`touchtype-e-fj.svg`). Its artwork is theirs, so it is not copied; instead
+  `finger-guide.tsx` draws our own keyboard: the eight home keys coloured by
+  finger, G/H/' left faint because they are index reaches, and the two bumps
+  marked on F and J.
+- Shown only when `lesson.number === 1`, in both languages.
+
 ### Locked input
 
 - Confirmed on utype: a wrong key does not move the caret — the same character
