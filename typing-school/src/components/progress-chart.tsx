@@ -9,6 +9,8 @@ type ChartProps = {
   records: Record<string, LessonRecord>;
   locale: Locale;
   t: Record<DictKey, string>;
+  /** Overrides the default heading (used when two courses are shown). */
+  title?: string;
 };
 
 const W = 720;
@@ -20,7 +22,7 @@ const PAD = { top: 16, right: 12, bottom: 34, left: 44 };
  * a dashed baseline. Drawn by hand so the app stays dependency-free, and mirrored
  * for Persian so lesson one sits on the right where the reader starts.
  */
-export function ProgressChart({ course, records, locale, t }: ChartProps) {
+export function ProgressChart({ course, records, locale, t, title }: ChartProps) {
   const isFa = locale === "fa";
   const values = course.map((lesson) => records[lesson.id]?.bestWpm ?? 0);
   const attempted = values.filter((value) => value > 0);
@@ -52,7 +54,7 @@ export function ProgressChart({ course, records, locale, t }: ChartProps) {
   return (
     <section className="mt-8 rounded-xl border border-line bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold">{t.chartTitle}</h2>
+        <h2 className="text-lg font-semibold">{title ?? t.chartTitle}</h2>
         <p className="text-xs text-muted">{t.chartCaption}</p>
       </div>
 

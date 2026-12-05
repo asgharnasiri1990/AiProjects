@@ -43,7 +43,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
         </span>
       </nav>
 
-      {lesson.number === 1 && <FingerGuide locale={locale} t={t} />}
+      <FingerGuide locale={locale} t={t} defaultOpen={lesson.number === 1} />
 
       <TypingSession
         mode="lesson"

@@ -7,15 +7,15 @@ import { getDict } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: {
-    default: "typing-school — learn touch typing, one lesson at a time",
+    default: "typing-school — آموزش تایپ ده‌انگشتی",
     template: "%s · typing-school",
   },
   description:
-    "A touch-typing course in English and Persian. Learn two keys per lesson, drill real words, and watch your speed and accuracy grow.",
+    "دورهٔ تایپ ده‌انگشتی فارسی و انگلیسی؛ هر درس دو حرف تازه، تمرین با واژه‌های واقعی و نمایش انگشت درست روی صفحه‌کلید.",
   applicationName: "typing-school",
   openGraph: {
-    title: "typing-school — learn touch typing",
-    description: "Short lessons, two keys at a time. Free, no signup, progress saved locally.",
+    title: "typing-school — آموزش تایپ ده‌انگشتی",
+    description: "درس‌های کوتاه، هر بار دو حرف. بدون ثبت‌نام؛ پیشرفت در همین مرورگر می‌ماند.",
     type: "website",
   },
 };
@@ -29,23 +29,21 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const t = getDict(locale);
 
   return (
-    <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+    <html lang="fa" dir="rtl">
       <head>
         {/* Fonts are loaded from a CDN while the app is front-end only.
-            TODO before launch: self-host Inter, JetBrains Mono and Vazirmatn. */}
+            TODO before launch: self-host Vazirmatn and JetBrains Mono. */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
         />
-        {locale === "fa" && (
-          <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
-          />
-        )}
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+        />
       </head>
       <body className="flex min-h-screen flex-col">
         <SiteHeader locale={locale} t={t} />

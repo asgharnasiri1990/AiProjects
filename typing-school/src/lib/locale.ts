@@ -1,10 +1,12 @@
-import { cookies } from "next/headers";
-import { LOCALE_COOKIE, type Locale } from "./i18n";
+import type { Locale } from "./i18n";
 
-/** Reads the locale cookie on the server. Defaults to English. */
+/**
+ * The site is Persian-only. This stays a function (not a constant) so the
+ * layout can await it and the call sites keep their shape if a second language
+ * is ever reintroduced.
+ */
 export async function getLocale(): Promise<Locale> {
-  const store = await cookies();
-  return store.get(LOCALE_COOKIE)?.value === "fa" ? "fa" : "en";
+  return "fa";
 }
 
 export function otherLocale(locale: Locale): Locale {

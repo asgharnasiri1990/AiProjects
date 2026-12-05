@@ -58,6 +58,9 @@ const en = {
   lessonsTitle: "Twenty-five lessons",
   lessonsIntro:
     "Work through them in order. Each lesson introduces two keys, drills them in short lines, and passes at 90% accuracy or better — so mistakes get fixed before speed arrives.",
+  lessonsFaTitle: "Persian course",
+  lessonsEnTitle: "English course",
+  lessonsEnNote: "For English typing practice; the site stays in Persian.",
 
   lessonBreadcrumb: "Lessons",
 
@@ -207,6 +210,9 @@ const fa: Record<DictKey, string> = {
   lessonsTitle: "بیست درس فارسی",
   lessonsIntro:
     "به ترتیب پیش برو. هر درس دو حرف تازه می‌آورد، در چند خط کوتاه تمرین می‌دهد و با دقت ۹۰٪ قبول می‌شود تا اشتباه‌ها قبل از سرعت اصلاح شوند.",
+  lessonsFaTitle: "دورهٔ فارسی",
+  lessonsEnTitle: "دورهٔ انگلیسی",
+  lessonsEnNote: "برای تمرین تایپ انگلیسی؛ رابط سایت فارسی می‌ماند.",
 
   lessonBreadcrumb: "درس‌ها",
 

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LocaleSwitcher } from "@/components/locale-switcher";
 import type { DictKey, Locale } from "@/lib/i18n";
 
 type HeaderProps = {
@@ -54,7 +53,6 @@ export function SiteHeader({ locale, t }: HeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LocaleSwitcher locale={locale} label={t.switchLocale} />
           <Link
             href={startHref}
             className="hidden rounded-md bg-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-dark sm:block"

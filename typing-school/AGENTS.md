@@ -56,15 +56,14 @@ src/app/lessons/[slug]      one lesson, driven by the player
 
 ## Language
 
-- The whole app switches with the header button, which writes `ts-locale` and
-  calls `router.refresh()`. `getLocale()` reads that cookie in the root layout,
-  so `<html dir>` flips to `rtl` and the Vazirmatn stylesheet is added.
-- **Reading cookies makes every route dynamic** (`ƒ` in the build output). That
-  is the cost of one cookie; a `[locale]` route segment is the alternative if
-  static pages ever matter again.
-- Course ids encode the language: `lesson-1`…`lesson-25` (English) and `fa-1`…
-  `fa-20` (Persian). `findLesson()` searches both; `localeOfLesson()` tells you
-  which course an id belongs to.
+- **The site is Persian-only.** `getLocale()` returns `"fa"`; there is no
+  language switcher and `<html>` is always `lang="fa" dir="rtl"`. The English
+  dictionary and the `ts-locale` cookie stay in `i18n.ts` as unused scaffolding —
+  do not add a switcher back unless the owner asks.
+- **Two courses share one Persian UI.** Persian ids are `fa-1`…`fa-20`, English
+  ids `lesson-1`…`lesson-25`; the lessons page lists both, and each lesson renders
+  its own direction and keyboard (English lessons stay LTR inside the Persian
+  page).
 - Persian UI uses **Persian numerals** via `num(value, locale)`. Do not call
   `toLocaleString` — output must be identical everywhere.
 - **The player takes `dir`, `rows`, `labels` and `locale`**; it never assumes a

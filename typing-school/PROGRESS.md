@@ -47,7 +47,9 @@ v1 shipped in English; the Persian course and UI are in.
   `finger-guide.tsx` draws our own keyboard: the eight home keys coloured by
   finger, G/H/' left faint because they are index reaches, and the two bumps
   marked on F and J.
-- Shown only when `lesson.number === 1`, in both languages.
+- Shown on **every** lesson as a collapsible panel, open by default on lesson one.
+  Hovering or focusing a finger chip lights that finger's home keys and dims the
+  rest.
 
 ### Locked input
 
