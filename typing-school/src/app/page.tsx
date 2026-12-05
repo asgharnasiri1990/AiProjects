@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { KeyboardPreview } from "@/components/virtual-keyboard";
-import { LessonCard } from "@/components/lesson-card";
 import { KEY_ROWS_FA } from "@/data/keyboard-fa";
-import { courseFor } from "@/data/course";
+import { LESSONS } from "@/data/lessons";
+import { LESSONS_FA } from "@/data/lessons-fa";
 import { getLocale } from "@/lib/locale";
-import { getDict } from "@/lib/i18n";
+import { getDict, num } from "@/lib/i18n";
 
 export default async function HomePage() {
   const locale = await getLocale();
   const t = getDict(locale);
   const isFa = locale === "fa";
-  const course = courseFor(locale);
   const startHref = isFa ? "/lessons/fa-1" : "/lessons/lesson-1";
 
   return (
@@ -70,23 +69,34 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* First lessons ------------------------------------------------------- */}
+      {/* Courses ------------------------------------------------------------- */}
       <section className="border-y border-line bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-semibold">{t.homeFirstTitle}</h2>
-              <p className="mt-1 text-sm">{t.homeFirstSub}</p>
+              <h2 className="text-2xl font-semibold">{t.coursesTitle}</h2>
+              <p className="mt-1 text-sm">{t.coursesSub}</p>
             </div>
             <Link href="/lessons" className="text-sm font-medium text-teal-dark hover:underline">
               {t.homeAllLessons}
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {course.slice(0, 6).map((lesson) => (
-              <LessonCard key={lesson.id} lesson={lesson} locale={locale} />
-            ))}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <CourseCard
+              href="/lessons/fa-1"
+              title={t.lessonsFaTitle}
+              desc={t.courseFaDesc}
+              meta={`${num(LESSONS_FA.length, locale)} ${t.lessonWord}`}
+              cta={t.courseStart}
+            />
+            <CourseCard
+              href="/lessons/lesson-1"
+              title={t.lessonsEnTitle}
+              desc={t.courseEnDesc}
+              meta={`${num(LESSONS.length, locale)} ${t.lessonWord}`}
+              cta={t.courseStart}
+            />
           </div>
         </div>
       </section>
@@ -149,6 +159,36 @@ function Feature({ title, body, icon }: { title: string; body: string; icon: str
       </span>
       <h3 className="mt-4 text-[15px] font-semibold">{title}</h3>
       <p className="mt-1.5 text-sm leading-relaxed">{body}</p>
+    </div>
+  );
+}
+
+function CourseCard({
+  href,
+  title,
+  desc,
+  meta,
+  cta,
+}: {
+  href: string;
+  title: string;
+  desc: string;
+  meta: string;
+  cta: string;
+}) {
+  return (
+    <div className="flex flex-col rounded-xl border border-line bg-white p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <span className="text-xs text-muted">{meta}</span>
+      </div>
+      <p className="mt-2 text-sm leading-relaxed">{desc}</p>
+      <Link
+        href={href}
+        className="mt-5 inline-block self-start rounded-md bg-teal px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
+      >
+        {cta}
+      </Link>
     </div>
   );
 }

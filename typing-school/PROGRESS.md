@@ -51,6 +51,12 @@ v1 shipped in English; the Persian course and UI are in.
   Hovering or focusing a finger chip lights that finger's home keys and dims the
   rest.
 
+### Both courses stay
+
+- The English course is kept; the site is monolingual Persian, but the learner
+  picks the course. Home shows two cards, the lessons page lists both, and the
+  speed test has a فارسی/English switch for its texts.
+
 ### Locked input
 
 - Confirmed on utype: a wrong key does not move the caret — the same character

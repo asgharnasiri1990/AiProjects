@@ -61,6 +61,12 @@ const en = {
   lessonsFaTitle: "Persian course",
   lessonsEnTitle: "English course",
   lessonsEnNote: "For English typing practice; the site stays in Persian.",
+  coursesTitle: "Two courses",
+  coursesSub: "Practise whichever you like — Persian or English.",
+  courseFaDesc: "From ش and س to the Persian number row — 20 lessons.",
+  courseEnDesc: "From j and f to the English number row — 25 lessons.",
+  courseStart: "Start the course",
+  lessonWord: "lessons",
 
   lessonBreadcrumb: "Lessons",
 
@@ -213,6 +219,12 @@ const fa: Record<DictKey, string> = {
   lessonsFaTitle: "دورهٔ فارسی",
   lessonsEnTitle: "دورهٔ انگلیسی",
   lessonsEnNote: "برای تمرین تایپ انگلیسی؛ رابط سایت فارسی می‌ماند.",
+  coursesTitle: "دو دوره",
+  coursesSub: "هر کدام را خواستی تمرین کن — فارسی یا انگلیسی.",
+  courseFaDesc: "از ش و س تا ردیف اعداد فارسی — ۲۰ درس.",
+  courseEnDesc: "از j و f تا ردیف اعداد انگلیسی — ۲۵ درس.",
+  courseStart: "شروع دوره",
+  lessonWord: "درس",
 
   lessonBreadcrumb: "درس‌ها",
 

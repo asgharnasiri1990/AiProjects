@@ -66,6 +66,8 @@ src/app/lessons/[slug]      one lesson, driven by the player
   page).
 - Persian UI uses **Persian numerals** via `num(value, locale)`. Do not call
   `toLocaleString` — output must be identical everywhere.
+- The home page offers both courses as cards, and the speed test has its own
+  فارسی/English switch: the course choice is per page, not a site language.
 - **The player takes `dir`, `rows`, `labels` and `locale`**; it never assumes a
   language.
 - **Practice parity with the reference site** (utype.ir): a stopwatch (`mm:ss`),
