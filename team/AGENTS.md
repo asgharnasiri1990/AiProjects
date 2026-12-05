@@ -47,8 +47,10 @@ smoked-glass hands, giant closing wordmark.
 - **Header** is sticky glass; brand is the custom `BrandMark` A + `team.name`.
   Nav order is services → work → team → contact.
 - **Hero** is a two-column layout: copy/CTA/stats beside a tilted `EditorPanel`
-  (`arta-editor*` classes). It deliberately shows en-only code to avoid RTL
-  bidi issues; the page itself stays Persian.
+  (`arta-editor*` classes). A seven-avatar team badge sits above the panel, using
+  real portraits where available and monograms for Nima/Behnaz. It is hidden
+  below 760px. The panel deliberately shows en-only code to avoid RTL bidi
+  issues; the page itself stays Persian.
 - **Contact/footer:** section 05 is a two-column contact block — a smaller
   heading, proof stats and a glass contact form — followed by the footer with
   placeholder contact rows (`—`, Ardabil), `#` social placeholders, two

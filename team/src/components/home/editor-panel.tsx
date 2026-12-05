@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { initials, members } from "@/content/team";
 
 const styles = {
@@ -34,6 +35,29 @@ const styles = {
 export function EditorPanel() {
   return (
     <div className={styles.wrap} aria-hidden="true">
+      <div className={styles.badge}>
+        <span className={styles.avs}>
+          {members.map((member) => (
+            <span key={member.slug}>
+              {member.photo ? (
+                <Image
+                  src={member.photo}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                initials(member)
+              )}
+            </span>
+          ))}
+        </span>
+        <span>
+          <b>07</b> members / Ardabil
+        </span>
+      </div>
+
       <div className={styles.editor}>
         <div className={styles.bar}>
           <span className={styles.dots}>
@@ -203,16 +227,6 @@ export function EditorPanel() {
         </div>
       </div>
 
-      <div className={styles.badge}>
-        <span className={styles.avs}>
-          {members.map((member) => (
-            <span key={member.slug}>{initials(member)}</span>
-          ))}
-        </span>
-        <span>
-          <b>07</b> members / Ardabil
-        </span>
-      </div>
     </div>
   );
 }

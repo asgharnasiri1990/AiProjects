@@ -486,22 +486,23 @@
 .arta-statusRight { margin-inline-start: auto; display: flex; gap: 14px; }
 
 .arta-badge {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: -18px;
-  inset-inline-start: -18px;
   display: flex;
+  width: fit-content;
   align-items: center;
-  gap: 9px;
-  padding: 9px 13px;
+  gap: 18px;
+  margin-block-end: 18px;
+  margin-inline-start: -36px;
+  padding: 18px 26px;
   background: rgba(20, 16, 12, 0.86);
-  border: 1px solid rgba(240, 162, 76, 0.22);
+  border: 2px solid rgba(240, 162, 76, 0.22);
   border-radius: 999px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(240, 162, 76, 0.08);
   backdrop-filter: blur(10px);
   direction: ltr;
   font-family: var(--font-en);
-  font-size: 9px;
+  font-size: 18px;
   letter-spacing: 0.04em;
   color: var(--muted);
 }
@@ -511,16 +512,17 @@
 .arta-avs { display: flex; }
 
 .arta-avs span {
-  width: 20px;
-  height: 20px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  margin-inline-start: -6px;
-  border: 1px solid #1a140e;
+  overflow: hidden;
+  margin-inline-start: -12px;
+  border: 2px solid #1a140e;
   background: linear-gradient(135deg, #f0a24c, #8d4e21);
   color: #1a0f06;
-  font-size: 6px;
+  font-size: 12px;
   font-weight: 700;
 }
 

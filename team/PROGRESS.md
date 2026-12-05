@@ -36,6 +36,14 @@
 - Submission is a `mailto:` handoff to `team.contact.email` (the team lead's
   published address). No backend or email provider is wired yet.
 
+## 2026-12-05 — hero team badge
+
+- Doubled the team badge above the hero editor and replaced the initial circles
+  with the real profile photos; Nima and Behnaz keep monograms because there is
+  no source portrait.
+- The badge is now in normal flow above the editor instead of floating over its
+  corner, so it never covers the title bar.
+
 ## 2026-12-04 — real content
 
 - Replaced the MADAR placeholder roster with the real **ARTA CODE** team:
