@@ -5,7 +5,7 @@
 - Ported the chosen prototype (`mockups/team/v2/index.html`) into the app:
   near-black/amber palette, fixed glass header, two-column hero with a tilted
   code editor, services → work → team → process order, closing CTA with proof
-  stats, and a footer with marble hands + giant `ARTA CODE` wordmark.
+  stats, and a footer with glass hands + giant `ARTA CODE` wordmark.
 - Removed the four-palette switcher; one art direction only.
 - Added the coffee-menu project (six projects total); work is a two-column grid
   with no separate case-study pages. Stats are 7 / 9 / 6 / 4.
@@ -16,9 +16,14 @@
   prototype styles were moved to global `src/app/arta.css` with `arta-` classes.
 - Clean `tsc`, `lint`, `build` (build prints the Next 16.4.3 security advisory).
 
-Hands: `public/images/hands-custom.png` is a custom AI-generated marble-hands
-render, cut out with rembg and cropped/warm-graded for the footer. No reference
-assets are used by the app.
+## 2026-12-05 — glass hands
+
+- Restored the original two-hand composition at the footer edges; the centered
+  AI render was not the right direction.
+- Relit the reference hand cutouts as neutral smoked glass: smoothed height
+  field, very transparent body, white specular highlights and a thin warm rim.
+  Assets: `public/images/hands-left-prism.png`, `hands-right-prism.png`.
+- Removed `hands-custom.png` and the old reference assets from the app.
 
 ## 2026-12-04 — real content
 

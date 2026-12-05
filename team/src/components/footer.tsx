@@ -111,19 +111,26 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="relative flex min-h-[300px] flex-col justify-end overflow-hidden md:min-h-[390px]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[250px] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] md:h-[360px]"
+          className="pointer-events-none absolute inset-x-0 bottom-6 h-[230px] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] md:bottom-10 md:h-[340px]"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(240,162,76,0.14),transparent_62%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-[radial-gradient(ellipse_at_center,rgba(240,162,76,0.10),transparent_68%)]" />
           <Image
-            src="/images/hands-custom.png"
+            src="/images/hands-left-prism.png"
             alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[center_42%] opacity-90"
+            width={582}
+            height={290}
+            className="absolute bottom-0 left-[1%] w-[50%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)]"
+          />
+          <Image
+            src="/images/hands-right-prism.png"
+            alt=""
+            width={558}
+            height={328}
+            className="absolute bottom-1 right-[1%] w-[50%] max-w-[600px] opacity-90 drop-shadow-[0_0_22px_rgba(240,162,76,0.18)] md:bottom-2"
           />
         </div>
 
-        <p className="relative z-10 mx-auto mb-9 w-fit rounded-full border border-line/50 bg-[#0a0a0a]/70 px-3.5 py-1.5 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
+        <p className="relative z-10 mb-9 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
           © {year} <span className="text-accent">/</span> {team.name[locale]}{" "}
           <span className="text-accent">/</span>{" "}
           {locale === "fa" ? "ساخته‌شده در اردبیل" : "Made in Ardabil"}

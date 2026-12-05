@@ -13,8 +13,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 A bilingual, Persian-first site for **آرتا کد / ARTA CODE**, a seven-person web
 team in Ardabil. One page (hero, services, work, team, process, closing CTA) and
 one profile per member. The design direction is the dark amber
-`mockups/team/v2/index.html` prototype: tilted code editor, glass CTA, marble
-hands, giant closing wordmark.
+`mockups/team/v2/index.html` prototype: tilted code editor, glass CTA,
+smoked-glass hands, giant closing wordmark.
 
 ### Architecture
 
@@ -50,9 +50,11 @@ hands, giant closing wordmark.
   (`arta-editor*` classes). It deliberately shows en-only code to avoid RTL
   bidi issues; the page itself stays Persian.
 - **Closing/footer:** amber CTA with proof stats, four-part footer, placeholder
-  contact rows (`—`, Ardabil), `#` social placeholders, custom marble hands and
-  a cropped `ARTA CODE` wordmark. `public/images/hands-custom.png` is the
-  transparent AI-generated hand render; do not hotlink the reference assets.
+  contact rows (`—`, Ardabil), `#` social placeholders, two smoked-glass hands
+  and a cropped `ARTA CODE` wordmark. `public/images/hands-left-prism.png` and
+  `hands-right-prism.png` are relit, transparent derivatives of the reference
+  cutouts (neutral glass body, white speculars, amber rim). Keep them at the
+  left/right edges; do not hotlink the raw reference assets.
 - Motion is restrained: entrance rise, editor tilt, hover glows; reduced motion
   is respected. No scroll-jacking.
 
