@@ -8,7 +8,7 @@ import { FINGER_LABEL, KEY_ROWS } from "@/data/keyboard";
 import { FINGER_LABEL_FA, KEY_ROWS_FA } from "@/data/keyboard-fa";
 import { lessonText } from "@/data/lessons";
 import { getLocale } from "@/lib/locale";
-import { getDict, num } from "@/lib/i18n";
+import { getDict, faWord } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -38,9 +38,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
           {t.lessonBreadcrumb}
         </Link>
         <span aria-hidden>/</span>
-        <span className="text-ink">
-          {num(lesson.number, locale)} · {lesson.title}
-        </span>
+        <span className="text-ink">{`${t.lessonWord} ${faWord(lesson.number)}`}</span>
       </nav>
 
       <FingerGuide
@@ -53,7 +51,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
       <TypingSession
         mode="lesson"
         lessonId={lesson.id}
-        title={`${num(lesson.number, locale)}. ${lesson.title}`}
+        title={`${t.lessonWord} ${faWord(lesson.number)} — ${lesson.title}`}
         subtitle={lesson.focus}
         text={lessonText(lesson)}
         targetWpm={lesson.targetWpm}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { getDict, num, type Locale } from "@/lib/i18n";
+import { faWord, getDict, num, type Locale } from "@/lib/i18n";
 import { useProgress } from "@/lib/progress";
 import type { Lesson } from "@/data/lessons";
 
@@ -15,11 +15,11 @@ export function LessonCard({ lesson, locale }: { lesson: Lesson; locale: Locale 
   return (
     <Link
       href={`/lessons/${lesson.id}`}
-      className="group flex flex-col rounded-xl border border-line bg-white p-4 transition-colors hover:border-teal/60 hover:bg-surface"
+      className="group flex flex-col rounded-xl border border-line bg-surface p-4 transition-colors hover:border-teal/60 hover:bg-white"
     >
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
-          {isFa ? `درس ${num(lesson.number, locale)}` : `Lesson ${lesson.number}`}
+          {`${t.lessonWord} ${faWord(lesson.number)}`}
         </span>
         {done ? (
           <span className="rounded-full bg-teal-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-teal-dark">

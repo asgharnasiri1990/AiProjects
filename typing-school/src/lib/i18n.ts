@@ -346,3 +346,29 @@ export function num(value: string | number, locale: Locale): string {
   if (locale !== "fa") return text;
   return text.replace(/[0-9]/g, (digit) => FA_DIGITS[Number(digit)]);
 }
+
+const WORD_ONES = ["", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"];
+const WORD_TEENS = [
+  "ده",
+  "یازده",
+  "دوازده",
+  "سیزده",
+  "چهارده",
+  "پانزده",
+  "شانزده",
+  "هفده",
+  "هجده",
+  "نوزده",
+];
+const WORD_TENS = ["", "", "بیست", "سی", "چهل", "پنجاه", "شصت", "هفتاد", "هشتاد", "نود"];
+
+/** Persian number word, 0–99: 1 → یک, 21 → بیست و یک. */
+export function faWord(value: number): string {
+  if (value === 0) return "صفر";
+  if (value < 10) return WORD_ONES[value];
+  if (value < 20) return WORD_TEENS[value - 10];
+
+  const tens = Math.floor(value / 10);
+  const rest = value % 10;
+  return rest === 0 ? WORD_TENS[tens] : `${WORD_TENS[tens]} و ${WORD_ONES[rest]}`;
+}
