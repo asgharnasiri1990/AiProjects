@@ -53,6 +53,16 @@ v1 shipped in English; the Persian course and UI are in.
 
 ### Lesson cards
 
+- Cards replicate the reference site's measurements: **368×192**, `rounded-xl`
+  (12px), `48px 16px 28px` padding, dark `linear-gradient(0deg, rgba(0,0,0,.85),
+  rgba(0,0,0,.4))` over a charcoal base, title **32px bold `#00ffe7`**, drill
+  letters **22px white** with an 18px `white/65` label.
+- The lessons grid is `max-w-[1192px]` with `gap-6` so the three columns resolve
+  to exactly 368px. Do not "tidy" it back to `max-w-6xl` or the cards shrink.
+- The reference uses photos behind the gradient; ours uses a faint oversized
+  first key as the watermark, because its photographs are not ours to use.
+- A finished lesson keeps one quiet check at `neon/50`; nothing else was added.
+
 - Cards follow the reference site's shape: **درس یک** in large type and
   **حروف تمرینی: ش، س** in medium type, one letter separator (،). Status badges,
   focus copy, key chips, targets and best scores were removed — progress lives on

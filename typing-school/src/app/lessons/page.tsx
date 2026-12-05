@@ -15,7 +15,7 @@ export default async function LessonsPage() {
   const t = getDict(locale);
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
+    <div className="mx-auto max-w-[1192px] px-5 py-12">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-dark">
         {t.lessonsEyebrow}
       </p>
@@ -24,7 +24,7 @@ export default async function LessonsPage() {
 
       <section id="fa-course" className="mt-10 scroll-mt-24">
         <h2 className="text-xl font-semibold">{t.lessonsFaTitle}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {LESSONS_FA.map((lesson) => (
             <LessonCard key={lesson.id} lesson={lesson} locale={locale} />
           ))}
@@ -34,7 +34,7 @@ export default async function LessonsPage() {
       <section id="en-course" className="mt-12 scroll-mt-24 border-t border-line pt-10">
         <h2 className="text-xl font-semibold">{t.lessonsEnTitle}</h2>
         <p className="mt-1 text-sm">{t.lessonsEnNote}</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {LESSONS.map((lesson) => (
             <LessonCard key={lesson.id} lesson={lesson} locale={locale} />
           ))}
