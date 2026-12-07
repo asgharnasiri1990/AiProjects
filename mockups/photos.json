@@ -1,0 +1,49 @@
+{
+  "coffee": [
+    "photos/coffee-1.jpg",
+    "photos/coffee-2.jpg",
+    "photos/coffee-3.jpg",
+    "photos/coffee-4.jpg"
+  ],
+  "tea": [
+    "photos/tea-1.jpg",
+    "photos/tea-2.jpg",
+    "photos/tea-3.jpg"
+  ],
+  "juice": [
+    "photos/juice-1.jpg",
+    "photos/juice-2.jpg",
+    "photos/juice-3.jpg"
+  ],
+  "smoothie": [
+    "photos/smoothie-1.jpg",
+    "photos/smoothie-2.jpg",
+    "photos/smoothie-3.jpg"
+  ],
+  "dessert": [
+    "photos/dessert-1.jpg",
+    "photos/dessert-2.jpg",
+    "photos/dessert-3.jpg",
+    "photos/dessert-4.jpg",
+    "photos/dessert-5.jpg"
+  ],
+  "breakfast": [
+    "photos/breakfast-1.jpg",
+    "photos/breakfast-2.jpg",
+    "photos/breakfast-3.jpg"
+  ],
+  "hero": [
+    "photos/hero-1.jpg"
+  ],
+  "iced": [
+    "photos/iced-1.jpg",
+    "photos/iced-2.jpg",
+    "photos/iced-3.jpg"
+  ],
+  "salad": [
+    "photos/salad-1.jpg",
+    "photos/salad-2.jpg",
+    "photos/sandwich-1.jpg",
+    "photos/sandwich-2.jpg"
+  ]
+}

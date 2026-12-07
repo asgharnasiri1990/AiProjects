@@ -27,6 +27,7 @@ interface Tile {
   lat: number;
   lon: number;
   item: number;
+  image: string;
 }
 
 export function WorkSphere({ locale }: { locale: Locale }) {
@@ -42,7 +43,22 @@ export function WorkSphere({ locale }: { locale: Locale }) {
   const [active, setActive] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
-  /** Latitude/longitude slots; photos cycle through the project list. */
+  /**
+   * Every project contributes four different framings (hero + three crops), so
+   * no two tiles on the globe show the same picture.
+   */
+  const pool = useMemo(
+    () =>
+      items.flatMap((item) => [
+        item.image,
+        item.image.replace(/\.webp$/, "-b.webp"),
+        item.image.replace(/\.webp$/, "-c.webp"),
+        item.image.replace(/\.webp$/, "-d.webp"),
+      ]),
+    [items],
+  );
+
+  /** Latitude/longitude slots; each one takes the next unused picture. */
   const tiles = useMemo<Tile[]>(() => {
     const out: Tile[] = [];
     let n = 0;
@@ -57,12 +73,13 @@ export function WorkSphere({ locale }: { locale: Locale }) {
           lat,
           lon: col * step + offset,
           item: (n * 5) % items.length,
+          image: pool[n % pool.length],
         });
         n += 1;
       }
     }
     return out;
-  }, [items.length]);
+  }, [items.length, pool]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -279,7 +296,7 @@ export function WorkSphere({ locale }: { locale: Locale }) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={item.image}
+                  src={tile.image}
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover object-top"

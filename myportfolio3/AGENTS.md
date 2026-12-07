@@ -94,7 +94,7 @@ module-not-found error. The fonts are bundled; the site builds offline.
   15 columns at the equator, fewer towards the poles) laid on the sphere with
   `rotateY(lon) rotateX(-lat) translateZ(R)`, small paper-coloured gaps between
   them, `backface-visibility: hidden` so the far side reads as a solid ball. The
-  12 project screenshots cycle across the tiles. The heading sits above the globe,
+  project screenshots cycle across the tiles. The heading sits above the globe,
   not on top of it. It spins on its own (~9°/s), the section's travel through the
   viewport adds up to 120° of yaw, dragging adds yaw/pitch with momentum, and a
   wheel gesture **inside the globe** spins it faster instead of scrolling the
