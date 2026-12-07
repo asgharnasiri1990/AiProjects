@@ -36,6 +36,9 @@
   1024px the rail becomes horizontal; below 768px the code pane is hidden.
 - Added a localized `kind` to each project and previous/next copy for the
   controls.
+- The card now carries the “پیاده سازی و توسعه” heading and the provided
+  implementation copy; the large section header was removed and only the
+  `02 — Work` eyebrow remains above the card.
 
 ## 2026-12-05 — team orbit
 

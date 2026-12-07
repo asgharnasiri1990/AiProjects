@@ -96,8 +96,9 @@ export const copy = {
     },
     work: {
       eyebrow: "۰۲ — نمونه‌کارها",
-      title: "کار هر عضو را جدا هم می‌توانید ببینید.",
-      lede: "چند پروژهٔ واقعی که اعضای تیم ساخته‌اند؛ بین پروژه‌ها جابه‌جا شوید و سایت یا سورس هر کدام را ببینید.",
+      showcaseTitle: "پیاده سازی و توسعه",
+      showcaseBody:
+        "در آرتا کد، ایده و طراحی شما را به یک وب‌سایت یا اپلیکیشن واقعی و کاملاً کاربردی تبدیل می‌کنیم. با استفاده از تکنولوژی‌های به‌روز، کدنویسی استاندارد و رعایت اصول بهینه‌سازی، وب‌سایتی می‌سازیم که سریع، امن و سازگار با همه دستگاه‌ها باشد.",
       previous: "پروژهٔ قبلی",
       next: "پروژهٔ بعدی",
       projectsLabel: "پروژه‌ها",
@@ -295,8 +296,9 @@ export const copy = {
     },
     work: {
       eyebrow: "02 — Work",
-      title: "You can also see each member's work on its own.",
-      lede: "Six real projects the team has built. Move between them and open the site or the source.",
+      showcaseTitle: "Implementation & development",
+      showcaseBody:
+        "At ARTA CODE, we turn your idea and design into a real, fully functional website or application. Using current technologies, standard code and performance best practices, we build a site that is fast, secure and compatible with every device.",
       previous: "Previous project",
       next: "Next project",
       projectsLabel: "Projects",

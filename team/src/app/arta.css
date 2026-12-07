@@ -889,6 +889,51 @@
   overflow: hidden;
 }
 
+.arta-work-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.arta-work-intro-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(240, 162, 76, 0.28);
+  border-radius: 12px;
+  background: rgba(240, 162, 76, 0.08);
+  color: var(--accent);
+}
+
+.arta-work-intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.arta-work-intro-body {
+  max-width: 52rem;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+
+.arta-work-projectline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
 .arta-work-slide {
   animation: arta-work-in 0.45s ease both;
 }
@@ -896,7 +941,7 @@
 .arta-work-frame {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
-  margin-top: 20px;
+  margin-top: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
   overflow: hidden;

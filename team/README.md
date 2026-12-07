@@ -67,7 +67,8 @@ npm run dev
 Six projects are in `src/content/work.ts`, with local screenshots in
 `public/images/work/`. Section 02 renders them in a showcase carousel
 (`src/components/home/work-showcase.tsx`): a vertical project rail, a code and
-browser preview, arrows, dots and automatic rotation. Each project has a
+browser preview, arrows, dots and automatic rotation. The card intro copy lives
+in `copy.ts` as `work.showcaseTitle` / `work.showcaseBody`. Each project has a
 localized `kind`; add one for every new project. AndisheArta has no public URL
 yet (`href: null`), so its preview is marked “coming soon”. The coffee menu
 (`coffee-rest.vercel.app`) is attributed to the whole team.

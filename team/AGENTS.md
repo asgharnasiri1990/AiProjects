@@ -62,7 +62,9 @@ smoked-glass hands, giant closing wordmark.
   below 1024px and the code pane is hidden below 768px. Hover or keyboard focus
   pauses rotation; reduced motion disables it. Projects and their `kind` live in
   `src/content/work.ts`; the component is
-  `src/components/home/work-showcase.tsx`.
+  `src/components/home/work-showcase.tsx`. The card intro uses
+  `work.showcaseTitle` / `work.showcaseBody`; the section itself only renders the
+  `02 — Work` eyebrow, because the card heading is the section heading.
 - **Contact/footer:** section 05 is a two-column contact block — a smaller
   heading, proof stats and a glass contact form — followed by the footer with
   placeholder contact rows (`—`, Ardabil), `#` social placeholders, two

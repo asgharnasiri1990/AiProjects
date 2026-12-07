@@ -117,24 +117,47 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
         className="arta-work-main"
         dir={locale === "fa" ? "rtl" : "ltr"}
         role="region"
-        aria-label={project.title[locale]}
+        aria-labelledby="work-title"
       >
+        <div className="arta-work-intro">
+          <span className="arta-work-intro-icon" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9 7 4 12l5 5M15 7l5 5-5 5" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="work-title" className="arta-work-intro-title">
+              {text.work.showcaseTitle}
+            </h2>
+            <p className="arta-work-intro-body">{text.work.showcaseBody}</p>
+          </div>
+        </div>
+
         <div key={project.slug} className="arta-work-slide">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
-                {index} / {total} · {project.kind[locale]}
-              </p>
+          <div className="arta-work-projectline">
+            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+              <span className="font-mono text-[9px] text-accent">
+                {index} / {total}
+              </span>
               <h3
-                className={`mt-2 font-display text-2xl font-semibold leading-tight md:text-3xl ${displayTracking(locale)}`}
+                className={`font-display text-base font-semibold leading-tight ${displayTracking(locale)}`}
               >
                 {project.title[locale]}
               </h3>
-              <p className="mt-3 max-w-xl text-[13px] leading-7 text-muted">
-                {project.description[locale]}
-              </p>
+              <span className="text-[10px] text-muted">
+                {project.kind[locale]}
+              </span>
             </div>
-            <div className="flex w-full flex-row items-center justify-between gap-3 text-[10px] text-muted sm:w-auto sm:flex-col sm:items-end">
+            <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted">
               <span className="font-mono uppercase tracking-[0.12em]">
                 {text.work.by} {owner}
               </span>
