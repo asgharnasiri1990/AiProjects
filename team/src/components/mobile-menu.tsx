@@ -20,13 +20,13 @@ export function MobileMenu({
     <details className="group relative md:hidden">
       <summary
         aria-label={labels.menu}
-        className={`grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-ink [&::-webkit-details-marker]:hidden ${focusRing}`}
+        className={`grid h-9 w-9 cursor-pointer list-none place-items-center rounded-full border border-white/10 bg-white/[0.03] text-muted transition-colors hover:border-accent/60 hover:text-ink [&::-webkit-details-marker]:hidden ${focusRing}`}
       >
         <MenuIcon className="group-open:hidden" />
         <CloseIcon className="hidden group-open:block" />
       </summary>
 
-      <div className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-canvas px-5 pb-6 pt-2">
+      <div className="fixed inset-x-3 top-[5.25rem] max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-2xl border border-line/70 bg-[rgba(13,13,13,0.92)] px-5 pb-6 pt-2 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
         <nav
           aria-label={labels.menu}
           className="border-t border-line pt-2"

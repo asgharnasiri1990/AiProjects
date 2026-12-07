@@ -36,7 +36,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
               {text.cta.eyebrow}
             </p>
             <h2
-              className={`mt-6 font-display text-[clamp(2.5rem,5.2vw,5.2rem)] font-extrabold leading-[1.04] ${displayTracking(locale)}`}
+              className={`mt-6 font-display text-[clamp(2.1rem,4.2vw,4.2rem)] font-extrabold leading-[1.04] ${displayTracking(locale)}`}
             >
               {text.cta.titleTop}
               <br />

@@ -27,6 +27,15 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-07 — floating nav & type scale
+
+- Rebuilt the header as a floating rounded glass capsule in the reference’s
+  style: glass logo tile, nav, globe language pill and an outlined CTA; the
+  mobile menu is now a floating glass panel below it.
+- Changed the team title to «متخصصین تیم آرتا کد» / “ARTA CODE specialists.”
+- Reduced the section-title scale, the contact CTA heading, profile titles and
+  the closing `ARTA CODE` wordmark; the hero keeps its larger scale.
+
 ## 2026-12-07 — work showcase
 
 - Replaced the two-column work grid with a showcase card inspired by the

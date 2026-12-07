@@ -44,8 +44,14 @@ smoked-glass hands, giant closing wordmark.
   disappear. Prototype-derived styles live in **global** `src/app/arta.css`
   with `arta-` classes; everything else uses Tailwind. This is the single most
   important gotcha in this app.
-- **Header** is sticky glass; brand is the custom `BrandMark` A + `team.name`.
-  Nav order is services → work → team → contact.
+- **Header** is a floating rounded glass capsule, not a full-width bar: the
+  custom `BrandMark` A + `team.name` sit in a glass tile at the inline start,
+  nav links follow, and a language pill + outlined CTA sit at the end. The
+  mobile menu opens as a floating glass panel below the bar. Nav order is
+  services → work → team → contact.
+- **Section titles** use `--text-section` (roughly 27–46px). The CTA heading,
+  profile title and footer wordmark were scaled down; the hero keeps its larger
+  `--text-hero` scale.
 - **Hero** is a two-column layout: copy/CTA/stats beside a tilted `EditorPanel`
   (`arta-editor*` classes). A seven-avatar team badge sits above the panel, using
   real portraits where available and monograms for Nima/Behnaz. It is hidden
