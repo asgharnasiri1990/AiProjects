@@ -11,6 +11,89 @@ import { displayTracking, focusRing } from "@/lib/styles";
 
 const AUTO_MS = 6500;
 
+const iconProps = {
+  width: 19,
+  height: 19,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+
+function WorkGlyph({ slug }: { slug: string }) {
+  switch (slug) {
+    case "fesqely":
+      return (
+        <svg {...iconProps}>
+          <path d="M6 8h12l-1 12H7L6 8Z" />
+          <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+      );
+    case "andishe-arta":
+      return (
+        <svg {...iconProps}>
+          <path d="M4 21V7l8-4 8 4v14" />
+          <path d="M9 21v-6h6v6" />
+          <path d="M8 11h.01M12 11h.01M16 11h.01" />
+        </svg>
+      );
+    case "kafeyar":
+      return (
+        <svg {...iconProps}>
+          <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" />
+          <path d="M16 9h1a3 3 0 0 1 0 6h-1" />
+          <path d="M7 3v2M10 3v2M13 3v2" />
+        </svg>
+      );
+    case "coffee-menu":
+      return (
+        <svg {...iconProps}>
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <path d="M8 9h8M8 13h8M8 17h5" />
+        </svg>
+      );
+    case "hadi-digital":
+      return (
+        <svg {...iconProps}>
+          <rect x="7" y="3" width="10" height="18" rx="2" />
+          <path d="M11 18h2" />
+        </svg>
+      );
+    case "price-compare":
+      return (
+        <svg {...iconProps}>
+          <path d="M20 12 12 20 4 12V4h8l8 8Z" />
+          <circle cx="8.5" cy="8.5" r="1.2" />
+        </svg>
+      );
+    case "nab-tesla":
+      return (
+        <svg {...iconProps}>
+          <path d="M4 15c4-7 9-10 16-11-1 7-4 12-11 16l-3-3-2-2Z" />
+          <circle cx="14" cy="9" r="1.4" />
+          <path d="M4 20c1-3 3-4 5-4" />
+        </svg>
+      );
+    case "elora-beauty":
+      return (
+        <svg {...iconProps}>
+          <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" />
+          <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...iconProps}>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M4 12h16M12 4a13 13 0 0 1 0 16M12 4a13 13 0 0 0 0 16" />
+        </svg>
+      );
+  }
+}
+
 export function WorkShowcase({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const [active, setActive] = useState(0);
@@ -92,6 +175,7 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
             key={item.slug}
             id={`work-tab-${itemIndex}`}
             type="button"
+            title={item.title[locale]}
             aria-label={`${item.title[locale]} — ${item.kind[locale]}`}
             aria-pressed={itemIndex === active}
             aria-controls="work-panel"
@@ -99,8 +183,8 @@ export function WorkShowcase({ locale }: { locale: Locale }) {
             onKeyDown={(event) => onRailKeyDown(event, itemIndex)}
             className={`arta-work-tab ${itemIndex === active ? "is-active" : ""}`}
           >
-            <span className="arta-work-tab-num">
-              {localeNumber(String(itemIndex + 1).padStart(2, "0"), locale)}
+            <span className="arta-work-tab-glyph">
+              <WorkGlyph slug={item.slug} />
             </span>
             <span
               className="arta-work-tip"

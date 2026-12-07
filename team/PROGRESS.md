@@ -30,7 +30,7 @@
 ## 2026-12-07 — work showcase
 
 - Replaced the two-column work grid with a showcase card inspired by the
-  “پیاده سازی و توسعه” panel: a vertical numbered project rail, a code/browser
+  “پیاده سازی و توسعه” panel: a vertical icon project rail, a code/browser
   split preview, previous/next arrows, dots and a 6.5s auto-rotation.
 - Hover or keyboard focus pauses rotation; reduced motion disables it. Below
   1024px the rail becomes horizontal; below 768px the code pane is hidden.
@@ -39,6 +39,8 @@
 - The card now carries the “پیاده سازی و توسعه” heading and the provided
   implementation copy; the large section header was removed and only the
   `02 — Work` eyebrow remains above the card.
+- Replaced the rail numbers with distinct project icons and added two live
+  samples (Nab Tesla, Elora Beauty); the project stat is now 8.
 
 ## 2026-12-05 — team orbit
 

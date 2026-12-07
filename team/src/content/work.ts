@@ -92,4 +92,33 @@ export const projects: Project[] = [
     memberSlug: "asghar",
     note: { fa: "سورس در گیت‌هاب", en: "Source on GitHub" },
   },
+  {
+    slug: "nab-tesla",
+    title: { fa: "ناب تسلا", en: "Nab Tesla" },
+    description: {
+      fa: "سایت استودیوی طراحی وب و سئو در اردبیل.",
+      en: "A website for a web design and SEO studio in Ardabil.",
+    },
+    kind: { fa: "سایت آژانس", en: "Agency site" },
+    image: "/images/work/nab-tesla.webp",
+    href: "https://ardup.ir/",
+    memberSlug: "asghar",
+    note: { fa: "ardup.ir", en: "ardup.ir" },
+  },
+  {
+    slug: "elora-beauty",
+    title: { fa: "الورا بیوتی", en: "Elora Beauty" },
+    description: {
+      fa: "سالن زیبایی با خدمات، قیمت‌ها و رزرو آنلاین.",
+      en: "A salon site with services, prices and online booking.",
+    },
+    kind: { fa: "سالن زیبایی", en: "Beauty salon" },
+    image: "/images/work/elora-beauty.webp",
+    href: "https://elora-beauty-beryl.vercel.app/",
+    memberSlug: "asghar",
+    note: {
+      fa: "elora-beauty.vercel.app",
+      en: "elora-beauty.vercel.app",
+    },
+  },
 ];

@@ -137,7 +137,7 @@ export const copy = {
     stats: [
       { value: "۰۷", label: "متخصص" },
       { value: "۰۹", label: "خدمت" },
-      { value: "۰۶", label: "نمونه‌کار" },
+      { value: "۰۸", label: "نمونه‌کار" },
       { value: "۰۴", label: "صنعت مختلف" },
     ],
     cta: {
@@ -337,7 +337,7 @@ export const copy = {
     stats: [
       { value: "07", label: "Specialists" },
       { value: "09", label: "Services" },
-      { value: "06", label: "Projects" },
+      { value: "08", label: "Projects" },
       { value: "04", label: "Industries" },
     ],
     cta: {

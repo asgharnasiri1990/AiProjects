@@ -8,7 +8,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
   const text = copy[locale];
   const stats = [
     { value: "07", label: text.stats[0].label },
-    { value: "06", label: text.stats[2].label },
+    { value: "08", label: text.stats[2].label },
     { value: "09", label: text.stats[1].label },
   ];
 

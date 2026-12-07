@@ -6,7 +6,7 @@ warm-amber “Shipcraft-inspired” scene from `../mockups/team/v2/index.html`:
 a tilted code editor, glass CTAs, smoked-glass hands and a giant closing
 wordmark.
 
-Content is real: seven members with their own portfolios, nine services, six
+Content is real: seven members with their own portfolios, nine services, eight
 projects, and a Telegram/social placeholder set.
 
 ## Stack
@@ -64,8 +64,9 @@ npm run dev
 
 ### Projects
 
-Six projects are in `src/content/work.ts`, with local screenshots in
-`public/images/work/`. Section 02 renders them in a showcase carousel
+Eight projects are in `src/content/work.ts`, with local screenshots in
+`public/images/work/`. The final two (Nab Tesla, Elora Beauty) are additional
+live samples from the wider portfolio. Section 02 renders them in a showcase carousel
 (`src/components/home/work-showcase.tsx`): a vertical project rail, a code and
 browser preview, arrows, dots and automatic rotation. The card intro copy lives
 in `copy.ts` as `work.showcaseTitle` / `work.showcaseBody`. Each project has a

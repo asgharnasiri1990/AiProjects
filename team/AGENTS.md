@@ -26,7 +26,7 @@ smoked-glass hands, giant closing wordmark.
 ```
 
 - Content is data: `src/content/team.ts` (team + roster), `src/content/work.ts`
-  (six projects), `src/content/copy.ts` (UI copy, services, stats, contact
+  (eight projects), `src/content/copy.ts` (UI copy, services, stats, contact
   rows). Add a member/project there and the team orbit, hero, profile,
   next-member link and sitemap follow.
 - `src/proxy.ts` redirects locale-less URLs. Persian is the default.
@@ -86,10 +86,11 @@ smoked-glass hands, giant closing wordmark.
   Social icons are `#` placeholders with `preventDefault`. The contact form is
   the live path: it opens a `mailto:` to the published `team.contact.email`
   rather than posting to a server.
-- Six projects; AndisheArta has no public URL (`href: null`), so its card is
+- Eight projects; AndisheArta has no public URL (`href: null`), so its card is
   not clickable and says “coming soon”. The coffee menu is attributed to the
-  whole team.
-- Stats must stay truthful: 7 specialists / 9 services / 6 projects /
+  whole team; the final two (Nab Tesla, Elora Beauty) are additional live
+  samples from the wider portfolio.
+- Stats must stay truthful: 7 specialists / 9 services / 8 projects /
   4 industries.
 - External links use `target="_blank"` + `rel="noopener noreferrer"`; internal
   links keep the locale prefix.
