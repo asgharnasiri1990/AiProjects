@@ -42,7 +42,7 @@ export const copy = {
     ],
     team: {
       eyebrow: "۰۳ — تیم",
-      title: "آدم‌هایی که محصول را می‌سازند.",
+      title: "متخصصین تیم آرتا کد",
       lede: "هفت تخصص متفاوت، یک روش کار مشترک. روی هر عضو بزنید تا پروفایل کامل و لینک پورتفولیوی او را ببینید.",
       count: "۰۷ متخصص",
       core: "هستهٔ تیم",
@@ -242,7 +242,7 @@ export const copy = {
     ],
     team: {
       eyebrow: "03 — Team",
-      title: "The people behind the product.",
+      title: "ARTA CODE specialists.",
       lede: "Seven different crafts, one shared way of working. Select any member for the full profile and a direct link to their portfolio.",
       count: "07 specialists",
       core: "Team core",
