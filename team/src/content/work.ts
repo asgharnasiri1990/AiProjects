@@ -4,6 +4,7 @@ export interface Project {
   slug: string;
   title: Localized;
   description: Localized;
+  kind: Localized;
   image: string;
   /** null when there is no public URL yet. */
   href: string | null;
@@ -20,6 +21,7 @@ export const projects: Project[] = [
       fa: "فروشگاه اینترنتی عروسک‌های بافتنی دست‌ساز، با پرداخت آنلاین و پیامک سفارش.",
       en: "An online store for handmade knitted dolls, with online payment and order text messages.",
     },
+    kind: { fa: "فروشگاه اینترنتی", en: "Online store" },
     image: "/images/work/fesqely.jpg",
     href: "https://fesqely.com",
     memberSlug: "amirreza",
@@ -32,6 +34,7 @@ export const projects: Project[] = [
       fa: "سایت شرکت مهندسی تأسیسات مکانیکی در اردبیل، با استعلام قیمت آنلاین.",
       en: "A website for a mechanical installations engineering company in Ardabil, with online quote requests.",
     },
+    kind: { fa: "سایت شرکتی", en: "Company site" },
     image: "/images/work/andishearta.jpg",
     href: null,
     memberSlug: "amirreza",
@@ -44,6 +47,7 @@ export const projects: Project[] = [
       fa: "منوی آنلاین کافه، فارسی و مناسب گوشی.",
       en: "A Persian digital menu for a café, made for phones.",
     },
+    kind: { fa: "منوی دیجیتال", en: "Digital menu" },
     image: "/images/work/kafeyar.jpg",
     href: "https://menu-online-fawn.vercel.app",
     memberSlug: "hadi",
@@ -56,6 +60,7 @@ export const projects: Project[] = [
       fa: "منوی دیجیتال کافه با ۳۸ آیتم، دسته‌بندی، فیلترهای وگان و گیاهی و قیمت‌های به‌روز.",
       en: "A digital café menu with 38 items, categories, vegan and vegetarian filters, and live prices.",
     },
+    kind: { fa: "منوی دیجیتال", en: "Digital menu" },
     image: "/images/work/coffee-rest.jpg",
     href: "https://coffee-rest.vercel.app/",
     by: { fa: "تیم آرتا کد", en: "ARTA CODE" },
@@ -68,6 +73,7 @@ export const projects: Project[] = [
       fa: "فروشگاه اینترنتی کالای دیجیتال، با حساب کاربری، سبد خرید و سفارش.",
       en: "An online electronics store with accounts, a cart and orders.",
     },
+    kind: { fa: "فروشگاه اینترنتی", en: "Online store" },
     image: "/images/work/hadistore.jpg",
     href: "https://hadi-digital.ir",
     memberSlug: "hadi",
@@ -80,6 +86,7 @@ export const projects: Project[] = [
       fa: "ابزار آنلاین برای پیدا کردن ارزان‌ترین قیمت گوشی بین فروشگاه‌ها.",
       en: "An online tool that finds the cheapest price for a phone across Iranian stores.",
     },
+    kind: { fa: "ابزار وب", en: "Web tool" },
     image: "/images/work/price.jpg",
     href: "https://github.com/asgharnasiri1990/AiProjects/tree/main/price-compare",
     memberSlug: "asghar",

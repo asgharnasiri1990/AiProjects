@@ -27,6 +27,16 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-07 — work showcase
+
+- Replaced the two-column work grid with a showcase card inspired by the
+  “پیاده سازی و توسعه” panel: a vertical numbered project rail, a code/browser
+  split preview, previous/next arrows, dots and a 6.5s auto-rotation.
+- Hover or keyboard focus pauses rotation; reduced motion disables it. Below
+  1024px the rail becomes horizontal; below 768px the code pane is hidden.
+- Added a localized `kind` to each project and previous/next copy for the
+  controls.
+
 ## 2026-12-05 — team orbit
 
 - Replaced the three-column member-card grid with the hand-drawn hub-and-spoke

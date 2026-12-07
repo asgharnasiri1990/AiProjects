@@ -97,7 +97,10 @@ export const copy = {
     work: {
       eyebrow: "۰۲ — نمونه‌کارها",
       title: "کار هر عضو را جدا هم می‌توانید ببینید.",
-      lede: "چند پروژهٔ واقعی که اعضای تیم ساخته‌اند؛ روی هر کارت بزنید تا سایت یا سورس را ببینید.",
+      lede: "چند پروژهٔ واقعی که اعضای تیم ساخته‌اند؛ بین پروژه‌ها جابه‌جا شوید و سایت یا سورس هر کدام را ببینید.",
+      previous: "پروژهٔ قبلی",
+      next: "پروژهٔ بعدی",
+      projectsLabel: "پروژه‌ها",
       by: "ساخته‌شده توسط",
       soon: "به‌زودی",
       source: "سورس در گیت‌هاب",
@@ -293,7 +296,10 @@ export const copy = {
     work: {
       eyebrow: "02 — Work",
       title: "You can also see each member's work on its own.",
-      lede: "A few real projects the team has built. Open a card to see the site or the source.",
+      lede: "Six real projects the team has built. Move between them and open the site or the source.",
+      previous: "Previous project",
+      next: "Next project",
+      projectsLabel: "Projects",
       by: "Built by",
       soon: "Coming soon",
       source: "Source on GitHub",

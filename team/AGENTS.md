@@ -56,6 +56,13 @@ smoked-glass hands, giant closing wordmark.
   seven portrait nodes on spokes and a slow decorative orbit ring. Below 1024px
   it becomes a connected vertical member tree. Each node links to
   `/team/<slug>`; roster order drives the ring, and the CTA sits below the map.
+- **Work:** section 02 is a showcase carousel in the spirit of the reference
+  “implementation” panel: a vertical project rail, a code/browser split preview,
+  previous/next arrows, dots and a 6.5s auto-rotation. The rail turns horizontal
+  below 1024px and the code pane is hidden below 768px. Hover or keyboard focus
+  pauses rotation; reduced motion disables it. Projects and their `kind` live in
+  `src/content/work.ts`; the component is
+  `src/components/home/work-showcase.tsx`.
 - **Contact/footer:** section 05 is a two-column contact block — a smaller
   heading, proof stats and a glass contact form — followed by the footer with
   placeholder contact rows (`—`, Ardabil), `#` social placeholders, two
