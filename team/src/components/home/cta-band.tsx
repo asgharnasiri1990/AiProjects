@@ -38,8 +38,7 @@ export function CtaBand({ locale }: { locale: Locale }) {
             <h2
               className={`mt-6 font-display text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-[1.18] ${displayTracking(locale)}`}
             >
-              {text.cta.titleTop}
-              <br />
+              {text.cta.titleTop}{" "}
               <span className="amber-text">{text.cta.titleBottom}</span>
             </h2>
             <p className="mt-5 max-w-[34rem] text-sm leading-8 text-muted">

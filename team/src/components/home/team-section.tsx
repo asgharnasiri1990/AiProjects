@@ -16,7 +16,7 @@ export function TeamSection({ locale }: { locale: Locale }) {
             <div className="lg:col-span-8">
               <Eyebrow locale={locale}>{text.team.eyebrow}</Eyebrow>
               <h2
-                className={`mt-4 max-w-[18ch] font-display text-section font-semibold leading-[1.1] ${displayTracking(locale)}`}
+                className={`mt-4 font-display text-section font-semibold leading-[1.15] ${displayTracking(locale)}`}
               >
                 {text.team.title}
               </h2>

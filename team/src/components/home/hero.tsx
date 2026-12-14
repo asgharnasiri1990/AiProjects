@@ -12,7 +12,6 @@ const styles = {
   pill: "arta-pill",
   title: "arta-title",
   amber: "arta-amber",
-  line: "arta-line",
   lede: "arta-lede",
   actions: "arta-actions",
   primary: "arta-primary",
@@ -43,10 +42,8 @@ export function Hero({ locale }: { locale: Locale }) {
           </p>
 
           <h1 className={styles.title} data-rise="2">
-            <span className={styles.line}>{text.hero.titleTop}</span>
-            <span className={`${styles.line} ${styles.amber}`}>
-              {text.hero.titleBottom}
-            </span>
+            {text.hero.titleTop}{" "}
+            <span className={styles.amber}>{text.hero.titleBottom}</span>
           </h1>
 
           <p className={styles.lede} data-rise="3">

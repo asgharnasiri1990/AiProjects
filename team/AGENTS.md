@@ -49,11 +49,13 @@ smoked-glass hands, giant closing wordmark.
   nav links follow, and a language pill + outlined CTA sit at the end. The
   mobile menu opens as a floating glass panel below the bar. Nav order is
   services → work → team → contact.
-- **Type scale:** hero H1 ≈30–48px, profile H1 ≈28–40px, section H2 ≈23–34px,
+- **Type scale:** hero H1 ≈29–40px, profile H1 ≈28–40px, section H2 ≈23–34px,
   CTA H2 ≈26–40px, work-card heading ≈22–26px, card/step H3 18–20px, closing
   wordmark ≈42–96px. Headline emphasis is solid accent — never gradient text.
   Keep RTL headings free of letter-spacing; the slight negative tracking is for
-  Latin only.
+  Latin only. Desktop headings should run on one line: avoid `ch` max-widths and
+  forced `<br>`s; let mobile wrap naturally. The process section uses a wide
+  header + two-column steps for this reason.
 - **Hero** is a two-column layout: copy/CTA/stats beside a tilted `EditorPanel`
   (`arta-editor*` classes). A seven-avatar team badge sits above the panel, using
   real portraits where available and monograms for Nima/Behnaz. It is hidden

@@ -31,11 +31,15 @@
 
 - Removed gradient text from the hero and contact headlines; emphasis is solid
   accent now.
-- Normalized every heading: hero ≈30–48px, profile ≈28–40px, section ≈23–34px,
+- Normalized every heading: hero ≈29–40px, profile ≈28–40px, section ≈23–34px,
   CTA ≈26–40px, work card ≈22–26px, card/step H3 18–20px, closing wordmark
   ≈42–96px. Reduced the 800/100 weight extremes, fixed RTL tracking and
   restrained line-heights/max widths so the page reads like normal editorial
   type, not oversized AI display type.
+- Joined the hero and contact headings into one flow, removed the `ch`
+  max-widths that forced section titles onto two/three lines, and moved the
+  process header above its steps as a two-column grid. Desktop headings now run
+  on one line; mobile wraps only when the viewport requires it.
 
 ## 2026-12-07 — floating nav & type scale
 
