@@ -21,6 +21,14 @@ directly in a browser, or serve the folder.
 (Signal, Paper, Violet, Cobalt). It is kept separate on purpose: that was a color
 comparison, not a design-direction comparison.
 
+### Hero concepts
+
+- `hero-saa-s.html` — a centered hero mockup inspired by the SAA-S / 21st.dev
+  template: floating glass nav, announcement pill, one-line headline, amber CTA
+  and a bordered preview of the live work section. The preview asset is
+  `hero-saa-s/preview.png`. This is a standalone experiment, not wired into
+  `team/`.
+
 To turn one direction into the real app, port its layout into `team/` and keep
 the content in `team/src/content/team.ts`. Do not copy the mockup HTML wholesale;
 the app owns its bilingual copy, metadata, routing and accessibility.

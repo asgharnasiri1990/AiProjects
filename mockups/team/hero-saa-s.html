@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTA CODE — Hero concept</title>
+<link rel="stylesheet" href="../designs/fonts.css">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #12100d;
+    --ink: #f6f0e6;
+    --muted: #adadad;
+    --dim: #8a8178;
+    --amber: #f0a24c;
+    --amber-soft: #f6d3a4;
+    --brown: #5a3418;
+    --line: rgba(240, 162, 76, 0.18);
+    --line-2: rgba(255, 255, 255, 0.08);
+    --font-fa: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    --font-en: "Archivo", "Segoe UI", sans-serif;
+    --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-fa);
+    font-size: 16px;
+    line-height: 1.9;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  ::selection { background: var(--amber); color: #1a0f06; }
+
+  .page {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: -18% -10% auto 22%;
+    height: 70%;
+    background:
+      radial-gradient(closest-side, rgba(240, 162, 76, 0.17), transparent 70%),
+      radial-gradient(closest-side at 68% 38%, rgba(224, 161, 101, 0.1), transparent 70%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    background-size: 84px 84px;
+    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 55% 18%, #000 8%, transparent 72%);
+    mask-image: radial-gradient(ellipse 72% 62% at 55% 18%, #000 8%, transparent 72%);
+    pointer-events: none;
+  }
+
+  /* ---------- floating glass nav ---------- */
+  .nav-shell {
+    position: fixed;
+    z-index: 50;
+    top: 16px;
+    left: 50%;
+    width: min(1360px, calc(100% - 32px));
+    transform: translateX(-50%);
+  }
+
+  .nav {
+    position: relative;
+    display: flex;
+    height: 62px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 0 14px;
+    border: 1px solid rgba(240, 162, 76, 0.22);
+    border-radius: 22px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 42%),
+      rgba(13, 13, 13, 0.58);
+    box-shadow:
+      0 18px 60px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 40px rgba(240, 162, 76, 0.06);
+    backdrop-filter: blur(22px);
+  }
+
+  .nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(240, 162, 76, 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .brand { display: flex; flex-shrink: 0; align-items: center; gap: 10px; }
+  .brand-mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .brand-mark svg { filter: drop-shadow(0 0 12px rgba(240, 162, 76, 0.35)); }
+  .brand-name { display: block; font-size: 19px; font-weight: 650; line-height: 1; }
+  .brand-sub {
+    display: block;
+    margin-top: 4px;
+    color: var(--dim);
+    font-family: var(--font-en);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  .nav-links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    transform: translate(-50%, -50%);
+  }
+  .nav-links a {
+    color: var(--muted);
+    font-size: 12.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+  .lang {
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-family: var(--font-en);
+    font-size: 10px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .lang:hover { color: var(--ink); border-color: rgba(240, 162, 76, 0.6); }
+
+  .nav-cta {
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--ink);
+    font-size: 11.5px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .nav-cta:hover { border-color: rgba(240, 162, 76, 0.6); background: rgba(240, 162, 76, 0.1); }
+  .nav-cta svg { color: var(--amber); }
+
+  .mobile { display: none; position: relative; }
+  .mobile summary {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile[open] summary { color: var(--ink); border-color: rgba(240, 162, 76, 0.5); }
+  .mobile-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(330px, calc(100vw - 40px));
+    padding: 10px 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: rgba(13, 13, 13, 0.96);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+  }
+  .mobile-panel a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-2);
+    font-size: 14px;
+  }
+  .mobile-panel a:last-child { border-bottom: 0; }
+  .mobile-panel .num { color: var(--dim); font-family: var(--font-en); font-size: 9px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    align-items: center;
+    padding: 152px 24px 70px;
+    text-align: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(29, 21, 16, 0.7);
+    color: var(--muted);
+    font-size: 11px;
+    backdrop-filter: blur(10px);
+  }
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 4px rgba(240, 162, 76, 0.1), 0 0 14px rgba(240, 162, 76, 0.7);
+  }
+  .pill a { display: inline-flex; align-items: center; gap: 5px; color: var(--amber-soft); }
+  .pill a:hover { color: var(--ink); }
+
+  h1 {
+    max-width: 1120px;
+    margin-top: 26px;
+    color: var(--ink);
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: normal;
+  }
+  h1 .accent { color: var(--amber); }
+
+  .lede {
+    max-width: 640px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    height: 48px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 26px;
+    border: 1px solid rgba(255, 223, 184, 0.55);
+    border-radius: 999px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 42%),
+      linear-gradient(180deg, #f0a24c, #b96c2a);
+    box-shadow:
+      0 0 0 1px rgba(240, 162, 76, 0.16),
+      0 16px 38px rgba(240, 162, 76, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    color: #1a0f06;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 0 0 1px rgba(240, 162, 76, 0.3),
+      0 22px 48px rgba(240, 162, 76, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    height: 48px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 22px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 13px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: rgba(240, 162, 76, 0.45); }
+
+  .micro {
+    margin-top: 16px;
+    color: var(--dim);
+    font-size: 10px;
+  }
+
+  /* ---------- preview ---------- */
+  .preview {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1180px;
+    margin-top: 54px;
+    padding-bottom: 20px;
+  }
+
+  .preview-glow {
+    position: absolute;
+    z-index: 0;
+    inset: -18% -8% 4%;
+    background:
+      radial-gradient(closest-side, rgba(240, 162, 76, 0.24), transparent 68%),
+      radial-gradient(closest-side at 68% 56%, rgba(224, 161, 101, 0.12), transparent 68%);
+    filter: blur(46px);
+    pointer-events: none;
+  }
+
+  .frame {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 22px;
+    background: #0b0b0b;
+    box-shadow:
+      0 40px 120px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(0, 0, 0, 0.5),
+      0 0 80px rgba(240, 162, 76, 0.08);
+  }
+
+  .browser {
+    display: flex;
+    height: 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+    direction: ltr;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { display: block; width: 7px; height: 7px; border-radius: 50%; }
+  .dots i:nth-child(1) { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .url {
+    flex: 1;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--dim);
+    font-family: var(--font-en);
+    font-size: 8.5px;
+    direction: ltr;
+    text-align: center;
+  }
+
+  .frame img { display: block; width: 100%; height: auto; }
+
+  .preview-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 4px 0;
+    color: var(--dim);
+    font-family: var(--font-en);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .preview-meta span:last-child { color: var(--amber); }
+
+  /* ---------- motion ---------- */
+  .rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .rise-1 { animation-delay: 0.05s; }
+  .rise-2 { animation-delay: 0.15s; }
+  .rise-3 { animation-delay: 0.25s; }
+  .rise-4 { animation-delay: 0.35s; }
+  .rise-5 { animation-delay: 0.45s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1024px) {
+    .nav-links { display: none; }
+    .mobile { display: block; }
+    .nav-cta { display: none; }
+  }
+
+  @media (max-width: 760px) {
+    .nav-shell { top: 12px; width: calc(100% - 24px); }
+    .nav { height: 58px; padding: 0 12px; border-radius: 20px; }
+    .brand-name { font-size: 17px; }
+    .brand-mark { width: 32px; height: 32px; }
+    .hero { padding: 122px 18px 48px; }
+    .pill { font-size: 10px; padding: 7px 12px; }
+    h1 { font-size: clamp(1.7rem, 7.2vw, 2.2rem); line-height: 1.4; }
+    .lede { font-size: 13px; line-height: 1.95; }
+    .actions { width: 100%; flex-direction: column; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+    .preview { margin-top: 38px; }
+    .frame { border-radius: 16px; }
+    .browser { height: 34px; padding: 0 12px; }
+    .url { max-width: 190px; }
+    .preview-meta { font-size: 8px; letter-spacing: 0.04em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="nav-shell">
+    <div class="nav">
+      <a class="brand" href="#" aria-label="آرتا کد">
+        <span class="brand-mark">
+          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="am" x1="5" y1="35" x2="35" y2="4" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B96C2A"/>
+                <stop offset=".55" stop-color="#F0A24C"/>
+                <stop offset="1" stop-color="#F6D3A4"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 4.5 35.5 35.5H27.8L20 18.6 12.2 35.5H4.5L20 4.5Z" stroke="url(#am)" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M13.4 26.5h13.2" stroke="#F0A24C" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="20" cy="4.5" r="1.9" fill="#F0A24C"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">آرتا کد</span>
+          <span class="brand-sub">ARTA CODE</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#services">خدمات</a>
+        <a href="#work">نمونه‌کارها</a>
+        <a href="#team">تیم</a>
+        <a href="#contact">تماس</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="lang" href="#" aria-label="EN — تغییر زبان">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+          </svg>
+          EN
+        </a>
+        <a class="nav-cta" href="#contact">
+          شروع همکاری
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </a>
+        <details class="mobile">
+          <summary aria-label="منو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </summary>
+          <div class="mobile-panel">
+            <a href="#services">خدمات <span class="num">01</span></a>
+            <a href="#work">نمونه‌کارها <span class="num">02</span></a>
+            <a href="#team">تیم <span class="num">03</span></a>
+            <a href="#contact">تماس <span class="num">05</span></a>
+            <a href="#contact" style="color: var(--amber);">شروع همکاری <span class="num">↗</span></a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <aside class="pill rise rise-1">
+      <span class="pill-dot"></span>
+      نسخهٔ تازهٔ سایت آرتا کد آماده است
+      <a href="#work">ببینید
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+    </aside>
+
+    <h1 class="rise rise-2">
+      ایدهٔ بزرگ شما، سایتی که <span class="accent">شایستهٔ آن است.</span>
+    </h1>
+
+    <p class="lede rise rise-3">
+      هفت طراح و برنامه‌نویس در اردبیل؛ از ایده تا سایت، فروشگاه، منو و ربات — یک تیم، از شروع تا انتشار.
+    </p>
+
+    <div class="actions rise rise-3">
+      <a class="btn-primary" href="#contact">
+        شروع همکاری
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <a class="btn-ghost" href="#work">نمونه‌کارها</a>
+    </div>
+    <p class="micro rise rise-3">معمولاً کمتر از یک روز کاری پاسخ می‌دهیم.</p>
+
+    <div class="preview rise rise-4">
+      <div class="preview-glow" aria-hidden="true"></div>
+      <div class="frame">
+        <div class="browser">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">artacode.ir/work</span>
+        </div>
+        <img src="hero-saa-s/preview.png" alt="نمونهٔ بخش نمونه‌کارهای آرتا کد: ریل پروژه‌ها، پیش‌نمایش کد و سایت" loading="eager">
+      </div>
+      <div class="preview-meta">
+        <span>SELECTED WORK / 08 PROJECTS</span>
+        <span>ARTA CODE — ARDABIL</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
