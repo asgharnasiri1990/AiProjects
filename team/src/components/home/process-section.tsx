@@ -39,7 +39,7 @@ export function ProcessSection({ locale }: { locale: Locale }) {
                   {localeNumber(String(index + 1).padStart(2, "0"), locale)}
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-semibold md:text-2xl">
+                  <h3 className="font-display text-lg font-semibold md:text-xl">
                     {step.title}
                   </h3>
                   <p className="mt-2.5 max-w-lg text-sm leading-7 text-muted">

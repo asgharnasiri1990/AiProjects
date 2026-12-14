@@ -27,6 +27,16 @@
 - Tightened the closing scene: less column padding, a shorter scene on mobile
   and slightly larger hands, so the glass sits closer to the footer text.
 
+## 2026-12-14 — typography cleanup
+
+- Removed gradient text from the hero and contact headlines; emphasis is solid
+  accent now.
+- Normalized every heading: hero ≈30–48px, profile ≈28–40px, section ≈23–34px,
+  CTA ≈26–40px, work card ≈22–26px, card/step H3 18–20px, closing wordmark
+  ≈42–96px. Reduced the 800/100 weight extremes, fixed RTL tracking and
+  restrained line-heights/max widths so the page reads like normal editorial
+  type, not oversized AI display type.
+
 ## 2026-12-07 — floating nav & type scale
 
 - Rebuilt the header as a floating rounded glass capsule in the reference’s

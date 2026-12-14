@@ -101,7 +101,7 @@ export default async function MemberPage({
               </Eyebrow>
 
               <h1
-                className={`mt-4 font-display text-[clamp(2.1rem,4.8vw,4.4rem)] font-semibold ${
+                className={`mt-4 font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold ${
                   locale === "fa" ? "leading-[1.12]" : "leading-[0.98]"
                 } ${displayTracking(locale)}`}
               >

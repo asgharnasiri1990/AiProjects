@@ -137,7 +137,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </p>
         <span
           aria-hidden="true"
-          className="relative z-[5] block select-none text-center font-display text-[clamp(3.4rem,18vw,6.8rem)] font-thin leading-[0.72] tracking-[-0.055em] text-[#5a3418] md:text-[clamp(4.6rem,15vw,14rem)]"
+          className="relative z-[5] block select-none text-center font-display text-[clamp(2.6rem,8vw,3.8rem)] font-light leading-[0.9] tracking-[-0.04em] text-[#5a3418] md:text-[clamp(3.6rem,7vw,6rem)]"
         >
           ARTA CODE
         </span>

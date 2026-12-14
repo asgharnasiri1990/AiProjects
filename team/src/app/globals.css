@@ -8,9 +8,9 @@
   --font-mono: "JetBrains Mono Variable", "Vazirmatn Variable", ui-monospace,
     SFMono-Regular, Menlo, monospace;
 
-  --text-hero: clamp(2.9rem, 6vw, 6.4rem);
-  --text-display: clamp(2.4rem, 6vw, 5rem);
-  --text-section: clamp(1.7rem, 3.2vw, 2.85rem);
+  --text-hero: clamp(1.9rem, 3.4vw, 3rem);
+  --text-display: clamp(2rem, 3.6vw, 3rem);
+  --text-section: clamp(1.45rem, 2.6vw, 2.15rem);
 }
 
 @theme inline {
@@ -40,8 +40,6 @@
   --on-accent: #1a0f06;
   --accent-soft: rgba(240, 162, 76, 0.08);
   --grid: rgba(255, 255, 255, 0.025);
-  --display-strong: #f6f0e6;
-  --display-soft: #6b4a2a;
   --brown: #5a3418;
   color-scheme: dark;
 }
@@ -69,10 +67,7 @@
   }
 
   .amber-text {
-    color: transparent;
-    background-image: linear-gradient(92deg, #f0a24c 0%, #f6d3a4 58%, #d2873e 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
+    color: var(--accent);
   }
 }
 
@@ -120,32 +115,6 @@
       animation: none !important;
     }
   }
-}
-
-/* Big display type fades from ink to a quieter tone. */
-.display-fade {
-  background-image: linear-gradient(
-    101deg,
-    var(--display-strong) 0%,
-    var(--display-strong) 42%,
-    var(--display-soft) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[dir="rtl"] .display-fade {
-  background-image: linear-gradient(
-    259deg,
-    var(--display-strong) 0%,
-    var(--display-strong) 42%,
-    var(--display-soft) 100%
-  );
-}
-
-.display-wide {
-  font-stretch: 112%;
 }
 
 /* A faint blueprint grid; masked out before it becomes a texture. */
