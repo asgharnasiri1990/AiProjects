@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { TypingSession } from "@/components/typing-session";
 import { FingerGuide } from "@/components/finger-guide";
 import { LessonIntro } from "@/components/lesson-intro";
+import { LessonPreface } from "@/components/lesson-preface";
 import { LessonToolbar } from "@/components/lesson-toolbar";
 import { courseFor, findLesson, localeOfLesson, nextLessonIn } from "@/data/course";
 import { FINGER_LABEL, KEY_ROWS } from "@/data/keyboard";
@@ -38,14 +39,16 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
     <div className="lesson-page mx-auto max-w-4xl px-5 py-10">
       <LessonToolbar nextId={nextId} />
 
-      <LessonIntro lesson={lesson} total={total} isFa={isFa} />
+      <LessonPreface>
+        <LessonIntro lesson={lesson} total={total} isFa={isFa} />
 
-      <FingerGuide
-        locale={locale}
-        t={t}
-        defaultOpen={lesson.number === 1}
-        layout={isFa ? "fa" : "en"}
-      />
+        <FingerGuide
+          locale={locale}
+          t={t}
+          defaultOpen={lesson.number === 1}
+          layout={isFa ? "fa" : "en"}
+        />
+      </LessonPreface>
 
       <TypingSession
         mode="lesson"

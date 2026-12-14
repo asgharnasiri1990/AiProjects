@@ -136,8 +136,24 @@ html[dir="rtl"] body {
   display: none;
 }
 
-/* ---------------------------------------------------------------------------
-   Landscape phones: the player has to fit above the fold so it can be used
+/* Lesson preface: article + hand guide, folded away on the first keystroke. */
+.lesson-preface {
+  overflow: hidden;
+  max-height: 2600px;
+  opacity: 1;
+  transition:
+    max-height 0.45s ease,
+    opacity 0.3s ease,
+    margin 0.3s ease;
+}
+
+.lesson-preface-hidden {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Short landscape phones: the player has to fit above the fold so it can be used
    with the on-screen keyboard. Tighten the chrome, not the content.
    --------------------------------------------------------------------------- */
 @media (orientation: landscape) and (max-height: 560px) {

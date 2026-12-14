@@ -9,7 +9,7 @@ import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
 import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
-import { LESSON_RESTART_EVENT } from "@/lib/session-events";
+import { LESSON_RESTART_EVENT, LESSON_STARTED_EVENT } from "@/lib/session-events";
 import { starsFor, statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
@@ -260,6 +260,14 @@ export function TypingSession({
     prevErrors.current = state.errors;
     playKey(wrong ? "error" : state.lastChar === " " ? "space" : "key");
   }, [state.strokes, state.errors, state.lastChar]);
+
+  // Tell the page the drill has begun, so the preface can fold away.
+  const announcedStart = useRef(false);
+  useEffect(() => {
+    if (state.strokes === 0 || announcedStart.current) return;
+    announcedStart.current = true;
+    window.dispatchEvent(new CustomEvent(LESSON_STARTED_EVENT));
+  }, [state.strokes]);
 
   // Persist exactly once per attempt.
   useEffect(() => {
