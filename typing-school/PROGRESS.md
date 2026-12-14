@@ -149,6 +149,8 @@ v1 shipped in English; the Persian course and UI are in.
   the dismissed flag so the sheet appears again on the next finish.
 - Only lesson mode opens the sheet; practice and speed-test keep the inline panel.
 
+### Menus like utype
+
 - Header nav now mirrors the reference: گروه «دورههای آموزش تایپ» with فارسی/انگلیسی
   and «تست سرعت تایپ» with فارسی/انگلیسی, plus تمرین and پیشرفت. Hover/focus opens
   the desktop submenu; mobile gets a collapsible «منو» with the same tree.
