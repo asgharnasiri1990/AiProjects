@@ -8,9 +8,11 @@ export const metadata: Metadata = {
   description: "A sixty-second typing test over common words, with words per minute and accuracy.",
 };
 
-export default async function SpeedTestPage() {
+export default async function SpeedTestPage({ searchParams }: PageProps<"/speed-test">) {
+  const { lang } = await searchParams;
   const locale = await getLocale();
   const t = getDict(locale);
+  const initialLang = lang === "en" ? "en" : "fa";
 
   return (
     <div className="mx-auto max-w-4xl px-5 py-10">
@@ -21,7 +23,7 @@ export default async function SpeedTestPage() {
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{t.testIntro}</p>
 
       <div className="mt-8">
-        <SpeedTestClient locale={locale} t={t} />
+        <SpeedTestClient locale={locale} t={t} initialLang={initialLang} />
       </div>
     </div>
   );

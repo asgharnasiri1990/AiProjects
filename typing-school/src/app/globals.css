@@ -144,9 +144,6 @@ html[dir="rtl"] body {
   .app-header-inner {
     height: 2.5rem;
   }
-  .app-header-nav {
-    display: none;
-  }
   .lesson-page {
     padding: 0.25rem 0.75rem;
   }

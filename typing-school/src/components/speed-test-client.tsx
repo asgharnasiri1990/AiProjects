@@ -20,12 +20,14 @@ type Choice =
 export function SpeedTestClient({
   locale,
   t,
+  initialLang = "fa",
 }: {
   locale: Locale;
   t: Record<DictKey, string>;
+  initialLang?: Lang;
 }) {
   const progress = useProgress();
-  const [lang, setLang] = useState<Lang>("fa");
+  const [lang, setLang] = useState<Lang>(initialLang);
   const [choice, setChoice] = useState<Choice>(null);
 
   const best = progress.speedTest?.bestWpm ?? 0;

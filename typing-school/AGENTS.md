@@ -72,7 +72,14 @@ src/app/lessons/[slug]      one lesson, driven by the player
 - The header carries a **course switch** (`course-switcher.tsx`): on a lesson it
   opens the same lesson number in the other course, on `/lessons` it scrolls to
   that course, elsewhere it opens the first lesson. It never changes the UI
-  language.
+  language. It renders **only on `/lessons…`** because the menus now carry the
+  course choice.
+- **Navigation mirrors utype**: two groups with submenus (دورههای آموزش تایپ →
+  فارسی/انگلیسی، تست سرعت تایپ → فارسی/انگلیسی) plus تمرین and پیشرفت.
+  `site-nav.tsx` holds the copy; the speed-test deep links carry `?lang=`, and the
+  active check compares that query too (both submenu entries share a pathname).
+  It reads `useSearchParams`, so both navs are wrapped in `<Suspense>` in the
+  header — keep that boundary.
 - `FingerGuide` takes a `layout` prop from the lesson's course, not the UI
   language: an English lesson shows A S D F… with Persian instructions.
 - **The player takes `dir`, `rows`, `labels` and `locale`**; it never assumes a
