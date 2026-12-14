@@ -58,7 +58,7 @@ export function DesktopNav() {
   const params = useSearchParams();
 
   return (
-    <nav aria-label="منوی اصلی" className="hidden items-center gap-1 sm:flex">
+    <nav aria-label="منوی اصلی" className="hidden items-center gap-1 lg:flex">
       {GROUPS.map((group) => {
         const active = isActive(pathname, group.href, params);
         return (
@@ -136,7 +136,7 @@ export function MobileNav() {
   const params = useSearchParams();
 
   return (
-    <details className="border-t border-line bg-canvas sm:hidden">
+    <details className="app-header-nav border-t border-line bg-canvas lg:hidden">
       <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-medium text-ink">
         منو
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>

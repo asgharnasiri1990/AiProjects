@@ -114,6 +114,12 @@ v1 shipped in English; the Persian course and UI are in.
   preface and a clean player — the earlier window-event version kept a stale
   player instance across client-side navigation and missed the signal after the
   first lesson. Restart does not bring the preface back; a new visit does.
+- The compact landscape rules must stay scoped to **phone-sized** screens
+  (`max-width: 950px`): an earlier version keyed off height alone and stripped
+  the intro/toolbar/guide in any short desktop window (a 1360×551 browser), which
+  looked like "everything vanished". Never drop that width guard.
+- On touch (or a phone landscape screen) the player reveals the tappable
+  keyboard on the first keystroke; desktop keeps it behind the toggle.
 
 ### Knowledge base (پایگاه دانش)
 

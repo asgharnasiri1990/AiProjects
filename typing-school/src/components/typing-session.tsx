@@ -177,7 +177,9 @@ export function TypingSession({
     target: text,
   }));
   const [now, setNow] = useState(() => Date.now());
-  const [showKeyboard, setShowKeyboard] = useState(false);
+  // null = follow the default: hidden until a lesson starts, then shown like the
+  // reference's practice screen. An explicit toggle wins from then on.
+  const [keyboardOverride, setKeyboardOverride] = useState<boolean | null>(null);
   const recorded = useRef(false);
   const soundOn = useSoundEnabled();
   const prevErrors = useRef(0);
@@ -188,6 +190,7 @@ export function TypingSession({
 
   // The clock freezes while paused and stops for good when finished.
   const frozenNow = state.pausedAt ?? state.finishedAt ?? now;
+  const showKeyboard = keyboardOverride ?? false;
   const stats = statsFor(
     state.typed,
     state.target,
@@ -273,6 +276,14 @@ export function TypingSession({
   useEffect(() => {
     if (state.strokes === 0 || announcedStart.current) return;
     announcedStart.current = true;
+    // Touch devices — or a phone-sized landscape screen — have no physical
+    // keyboard to rely on: bring up the tappable one.
+    const phoneLandscape = window.innerWidth <= 950 && window.innerHeight <= 560;
+    const touch =
+      window.matchMedia("(pointer: coarse)").matches ||
+      navigator.maxTouchPoints > 0 ||
+      phoneLandscape;
+    if (touch) setKeyboardOverride(true);
     onStartRef.current?.();
   }, [state.strokes]);
 
@@ -453,7 +464,7 @@ export function TypingSession({
           </button>
           <button
             type="button"
-            onClick={() => setShowKeyboard((value) => !value)}
+            onClick={() => setKeyboardOverride(!showKeyboard)}
             className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
           >
             {showKeyboard ? t.sessionHideKeyboard : t.sessionShowKeyboard}

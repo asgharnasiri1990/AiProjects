@@ -48,7 +48,12 @@ export function LessonRunner({
         rows={isFa ? KEY_ROWS_FA : KEY_ROWS}
         labels={isFa ? FINGER_LABEL_FA : FINGER_LABEL}
         locale={locale}
-        onStart={() => setStarted(true)}
+        onStart={() => {
+          setStarted(true);
+          // The preface collapses above the player; bring the drill back under the
+          // header once the collapse has started.
+          requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "auto" }));
+        }}
         t={t}
       />
     </>

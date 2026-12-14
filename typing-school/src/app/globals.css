@@ -156,9 +156,15 @@ html[dir="rtl"] body {
 /* Short landscape phones: the player has to fit above the fold so it can be used
    with the on-screen keyboard. Tighten the chrome, not the content.
    --------------------------------------------------------------------------- */
-@media (orientation: landscape) and (max-height: 560px) {
+/* Only phone-sized landscape screens (a desktop window that happens to be short
+   keeps the normal layout — the reference site does); on touch the player has
+   to fit above the fold so it can be used with the on-screen keyboard. */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 950px) {
   .app-header-inner {
     height: 2.5rem;
+  }
+  .app-header-nav {
+    display: none;
   }
   .lesson-page {
     padding: 0.25rem 0.75rem;
