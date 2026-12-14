@@ -124,6 +124,11 @@ src/app/lessons/[slug]      one lesson, driven by the player
 - **The on-screen keyboard must stay LTR.** Its wrapper carries `dir="ltr"` on
   purpose: a physical keyboard never mirrors, even when the page is RTL. Removing
   it flips Tab to the right-hand side and puts ۰ next to the Tab key.
+- Docs live in `src/data/docs.ts` (title, excerpt, minutes, sections) and render
+  at `/docs` and `/docs/[slug]`, statically. Persian copy is written for this
+  project — do not paste text from other sites, and keep the byline-less tone.
+- Anything inside `src/data/docs.ts` needs no dict entries except the shared
+  `docMinutes` / `docsCta` labels.
 - **Stars follow TypingClub.** `starsFor()` in `src/lib/stats.ts` gives 1–5: one
   for finishing, then accuracy ≥ target, speed ≥ target, accuracy ≥ 97 and speed
   ≥ 1.3× target. The best rating is stored in the progress record and is what the

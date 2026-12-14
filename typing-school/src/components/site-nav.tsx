@@ -34,6 +34,7 @@ const GROUPS: Group[] = [
 const PLAIN: Item[] = [
   { label: "تمرین", href: "/practice" },
   { label: "پیشرفت", href: "/progress" },
+  { label: "پایگاه دانش", href: "/docs" },
 ];
 
 function isActive(pathname: string, href: string, params: URLSearchParams): boolean {

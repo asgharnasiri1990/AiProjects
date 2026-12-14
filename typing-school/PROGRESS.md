@@ -97,6 +97,27 @@ v1 shipped in English; the Persian course and UI are in.
   title/stats and progress bar collapse; the stream shrinks and the full keyboard
   fits above the fold. Verified at 740×360.
 
+### Lesson page layout (utype-style)
+
+- Each lesson opens with a toolbar (نمودار پیشرفت / از نو / فهرست درسها / درس بعدی), then an
+  article block (`lesson-intro.tsx`: course eyebrow, big title, what the drill
+  teaches, lesson N of M, target speed and accuracy), then the finger guide and
+  the player. The player itself no longer prints a title — the article owns the h1.
+- «از نو» sits in the toolbar and talks to the player through the
+  `typing-school:restart` window event (`src/lib/session-events.ts`); the inline
+  restart is hidden in lesson mode and kept for practice/test.
+- In short landscape the toolbar and intro are hidden so the keyboard still fits.
+- The article and hand guide live in `lesson-preface.tsx`: the first keystroke
+  dispatches `typing-school:started`, the preface fades to zero height and becomes
+  `inert`, leaving only practice. It returns on the next visit, not on restart.
+
+### Knowledge base (پایگاه دانش)
+
+- New `/docs` index and `/docs/[slug]` articles, statically generated from
+  `src/data/docs.ts`. Five original Persian articles: starting out, posture,
+  Persian keyboard, speed/accuracy, and building the habit.
+- Linked from the header (desktop and mobile menu) and the footer.
+
 ### Menus like utype
 
 - Header nav now mirrors the reference: گروه «دورههای آموزش تایپ» with فارسی/انگلیسی

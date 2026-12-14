@@ -25,7 +25,7 @@ export function HandGuide({
 
   return (
     <div className="hand-guide flex items-end justify-center gap-8" aria-hidden>
-      <Hand side="left" lit={(litLeft as Finger | null) ?? null} thumb={space && !shift} />
+      <Hand side="left" lit={(litLeft as Finger | null) ?? null} thumb={false} />
       <Hand side="right" lit={(litRight as Finger | null) ?? null} thumb={space && !shift} />
     </div>
   );
