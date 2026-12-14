@@ -84,14 +84,14 @@ export default async function HomePage() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <CourseCard
-              href="/lessons/fa-1"
+              href="/courses/fa"
               title={t.lessonsFaTitle}
               desc={t.courseFaDesc}
               meta={`${num(LESSONS_FA.length, locale)} ${t.lessonWord}`}
               cta={t.courseStart}
             />
             <CourseCard
-              href="/lessons/lesson-1"
+              href="/courses/en"
               title={t.lessonsEnTitle}
               desc={t.courseEnDesc}
               meta={`${num(LESSONS.length, locale)} ${t.lessonWord}`}

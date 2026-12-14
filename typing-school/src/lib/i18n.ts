@@ -66,7 +66,7 @@ const en = {
   courseSwitchLabel: "Choose a course",
   courseFaDesc: "From ش and س to the Persian number row — 20 lessons.",
   courseEnDesc: "From j and f to the English number row — 25 lessons.",
-  courseStart: "Start the course",
+  courseStart: "View the lessons",
   lessonWord: "lessons",
   lessonKeys: "Practice keys",
 
@@ -236,7 +236,7 @@ const fa: Record<DictKey, string> = {
   courseSwitchLabel: "انتخاب دوره",
   courseFaDesc: "از ش و س تا ردیف اعداد فارسی — ۲۰ درس.",
   courseEnDesc: "از j و f تا ردیف اعداد انگلیسی — ۲۵ درس.",
-  courseStart: "شروع دوره",
+  courseStart: "دیدن درس‌ها",
   lessonWord: "درس",
   lessonKeys: "حروف تمرینی",
 

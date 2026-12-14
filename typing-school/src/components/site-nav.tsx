@@ -17,8 +17,8 @@ const GROUPS: Group[] = [
     label: "دوره‌های آموزش تایپ",
     href: "/lessons",
     items: [
-      { label: "آموزش تایپ فارسی", href: "/lessons/fa-1" },
-      { label: "آموزش تایپ ده‌انگشتی انگلیسی", href: "/lessons/lesson-1" },
+      { label: "آموزش تایپ فارسی", href: "/courses/fa" },
+      { label: "آموزش تایپ ده‌انگشتی انگلیسی", href: "/courses/en" },
     ],
   },
   {
@@ -60,7 +60,9 @@ export function DesktopNav() {
   return (
     <nav aria-label="منوی اصلی" className="hidden items-center gap-1 lg:flex">
       {GROUPS.map((group) => {
-        const active = isActive(pathname, group.href, params);
+        const active =
+          isActive(pathname, group.href, params) ||
+          group.items.some((item) => isActive(pathname, item.href, params));
         return (
           <div key={group.label} className="group relative">
             <Link

@@ -121,6 +121,15 @@ v1 shipped in English; the Persian course and UI are in.
 - On touch (or a phone landscape screen) the player reveals the tappable
   keyboard on the first keystroke; desktop keeps it behind the toggle.
 
+### Course pages
+
+- Each language in the menu (and each card on the home page) opens its own
+  course page — `/courses/fa` and `/courses/en` — which lists every lesson card
+  so the learner picks where to start. `شروع از درس یک` stays as a shortcut on
+  that page; the header CTA still starts lesson 1 directly.
+- Keeping these as static `courses/[lang]` pages means `/lessons/[slug]` never
+  has to disambiguate a language from a lesson id.
+
 ### Knowledge base (پایگاه دانش)
 
 - New `/docs` index and `/docs/[slug]` articles, statically generated from
