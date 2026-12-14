@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { VirtualKeyboard } from "@/components/virtual-keyboard";
 import { HandGuide } from "@/components/hand-guide";
+import { LessonResult } from "@/components/lesson-result";
 import { FINGER_LABEL, KEY_ROWS, hintFromRows, type Finger, type KeyDef } from "@/data/keyboard";
 import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
 import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
-import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
+import { faWord, fill, num, type DictKey, type Locale } from "@/lib/i18n";
 import { LESSON_RESTART_EVENT } from "@/lib/session-events";
 import { starsFor, statsFor } from "@/lib/stats";
 
@@ -183,6 +184,7 @@ export function TypingSession({
   const recorded = useRef(false);
   const soundOn = useSoundEnabled();
   const prevErrors = useRef(0);
+  const [sheetDismissed, setSheetDismissed] = useState(false);
 
   const finished = state.finishedAt !== null;
   const paused = state.pausedAt !== null;
@@ -307,9 +309,21 @@ export function TypingSession({
   function restart() {
     recorded.current = false;
     prevErrors.current = 0;
+    setSheetDismissed(false);
     setNow(Date.now());
     dispatch({ type: "reset", target: makeText ? makeText() : text });
   }
+
+  const showSheet = mode === "lesson" && finished && !sheetDismissed;
+
+  useEffect(() => {
+    if (!showSheet) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setSheetDismissed(true);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showSheet]);
 
   /** Tap on the on-screen keyboard: sends the expected character when it fits. */
   function handleKey(key: KeyDef) {
@@ -615,6 +629,28 @@ export function TypingSession({
             </div>
           </div>
         </div>
+      )}
+
+      {showSheet && current && (
+        <LessonResult
+          title={`${t.lessonWord} ${faWord(current.number)} — ${current.title}`}
+          lessonNumber={current.number}
+          passed={passed}
+          stars={stars}
+          wpm={stats.wpm}
+          accuracy={stats.accuracy}
+          errors={state.errors}
+          typedChars={state.typed.length}
+          totalChars={state.target.length}
+          elapsedMs={elapsed}
+          targetWpm={targetWpm}
+          targetAccuracy={targetAccuracy}
+          nextHref={next ? `/lessons/${next}` : null}
+          locale={locale}
+          t={t}
+          onRestart={restart}
+          onClose={() => setSheetDismissed(true)}
+        />
       )}
     </div>
   );

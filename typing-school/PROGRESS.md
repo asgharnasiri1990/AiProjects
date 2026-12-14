@@ -137,7 +137,17 @@ v1 shipped in English; the Persian course and UI are in.
   Persian keyboard, speed/accuracy, and building the habit.
 - Linked from the header (desktop and mobile menu) and the footer.
 
-### Menus like utype
+### End-of-lesson sheet
+
+- Finishing a lesson opens `lesson-result.tsx`: a modal that slides down from
+  the top (`result-down` keyframes, disabled under reduced motion) over a faded
+  backdrop. It shows the lesson title, stars + a short recommendation, the
+  progress line (`X٪ تایپ شده (m از n نویسه)`), time and target, and the
+  reference layout's stats table — دقت / سرعت / خطا (with `هیچ!` for a clean run).
+- Actions: try again, next lesson, all lessons, close. «بستن», the backdrop and
+  Escape dismiss it, leaving the existing inline result panel; restarting resets
+  the dismissed flag so the sheet appears again on the next finish.
+- Only lesson mode opens the sheet; practice and speed-test keep the inline panel.
 
 - Header nav now mirrors the reference: گروه «دورههای آموزش تایپ» with فارسی/انگلیسی
   and «تست سرعت تایپ» with فارسی/انگلیسی, plus تمرین and پیشرفت. Hover/focus opens

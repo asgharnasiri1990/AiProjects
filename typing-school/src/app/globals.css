@@ -136,6 +136,42 @@ html[dir="rtl"] body {
   display: none;
 }
 
+/* End-of-lesson result sheet: slides down from the top like the reference. */
+@keyframes result-down {
+  from {
+    transform: translateY(-320px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.result-backdrop {
+  animation: result-fade 0.2s ease both;
+}
+
+@keyframes result-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.result-sheet {
+  animation: result-down 0.38s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-backdrop,
+  .result-sheet {
+    animation: none;
+  }
+}
+
 /* Lesson preface: article + hand guide, folded away on the first keystroke. */
 .lesson-preface {
   overflow: hidden;
