@@ -9,6 +9,7 @@ import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
 import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
+import { LESSON_RESTART_EVENT } from "@/lib/session-events";
 import { starsFor, statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
@@ -295,6 +296,17 @@ export function TypingSession({
     dispatch({ type: "char", char, at: Date.now() });
   }
 
+  // The lesson toolbar's "از نو" button lives outside the player.
+  const restartRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    restartRef.current = restart;
+  });
+  useEffect(() => {
+    const handler = () => restartRef.current();
+    window.addEventListener(LESSON_RESTART_EVENT, handler);
+    return () => window.removeEventListener(LESSON_RESTART_EVENT, handler);
+  }, []);
+
   function togglePause() {
     setNow(Date.now());
     dispatch({ type: paused ? "resume" : "pause", at: Date.now() });
@@ -439,13 +451,15 @@ export function TypingSession({
           >
             {paused ? t.sessionResume : t.sessionPause}
           </button>
-          <button
-            type="button"
-            onClick={restart}
-            className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
-          >
-            {mode === "test" ? t.sessionNewTest : t.sessionRestart}
-          </button>
+          {mode !== "lesson" && (
+            <button
+              type="button"
+              onClick={restart}
+              className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
+            >
+              {mode === "test" ? t.sessionNewTest : t.sessionRestart}
+            </button>
+          )}
           <Link
             href="/progress"
             className="rounded-md px-3 py-1.5 text-sm text-body transition-colors hover:text-teal-dark"
