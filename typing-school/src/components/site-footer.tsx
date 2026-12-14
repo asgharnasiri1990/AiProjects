@@ -23,6 +23,9 @@ export function SiteFooter({ t }: { t: Record<DictKey, string> }) {
           <Link className="py-1 hover:text-teal-dark" href="/progress">
             {t.navProgress}
           </Link>
+          <Link className="py-1 hover:text-teal-dark" href="/docs">
+            پایگاه دانش
+          </Link>
         </div>
       </div>
 

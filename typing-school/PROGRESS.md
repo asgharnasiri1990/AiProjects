@@ -97,6 +97,13 @@ v1 shipped in English; the Persian course and UI are in.
   title/stats and progress bar collapse; the stream shrinks and the full keyboard
   fits above the fold. Verified at 740×360.
 
+### Knowledge base (پایگاه دانش)
+
+- New `/docs` index and `/docs/[slug]` articles, statically generated from
+  `src/data/docs.ts`. Five original Persian articles: starting out, posture,
+  Persian keyboard, speed/accuracy, and building the habit.
+- Linked from the header (desktop and mobile menu) and the footer.
+
 ### Menus like utype
 
 - Header nav now mirrors the reference: گروه «دورههای آموزش تایپ» with فارسی/انگلیسی
