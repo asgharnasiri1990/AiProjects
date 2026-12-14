@@ -9,7 +9,7 @@ import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
 import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
-import { LESSON_RESTART_EVENT, LESSON_STARTED_EVENT } from "@/lib/session-events";
+import { LESSON_RESTART_EVENT } from "@/lib/session-events";
 import { starsFor, statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
@@ -35,6 +35,8 @@ type SessionProps = {
   locale?: Locale;
   /** Called instead of the "home" link (test mode with its own picker). */
   onExit?: () => void;
+  /** Called on the first keystroke, before any other start feedback. */
+  onStart?: () => void;
   t: Record<DictKey, string>;
 };
 
@@ -167,6 +169,7 @@ export function TypingSession({
   labels = FINGER_LABEL,
   locale = "en",
   onExit,
+  onStart,
   t,
 }: SessionProps) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
@@ -263,10 +266,14 @@ export function TypingSession({
 
   // Tell the page the drill has begun, so the preface can fold away.
   const announcedStart = useRef(false);
+  const onStartRef = useRef(onStart);
+  useEffect(() => {
+    onStartRef.current = onStart;
+  });
   useEffect(() => {
     if (state.strokes === 0 || announcedStart.current) return;
     announcedStart.current = true;
-    window.dispatchEvent(new CustomEvent(LESSON_STARTED_EVENT));
+    onStartRef.current?.();
   }, [state.strokes]);
 
   // Persist exactly once per attempt.

@@ -107,9 +107,13 @@ v1 shipped in English; the Persian course and UI are in.
   `typing-school:restart` window event (`src/lib/session-events.ts`); the inline
   restart is hidden in lesson mode and kept for practice/test.
 - In short landscape the toolbar and intro are hidden so the keyboard still fits.
-- The article and hand guide live in `lesson-preface.tsx`: the first keystroke
-  dispatches `typing-school:started`, the preface fades to zero height and becomes
-  `inert`, leaving only practice. It returns on the next visit, not on restart.
+- The article and hand guide live in `lesson-runner.tsx` (client): it owns the
+  `started` state, wraps the preface in the `.lesson-preface` collapse class and
+  passes `onStart` to `TypingSession`, which fires on the first keystroke. The
+  page keys the runner by lesson id, so «درس بعدی» remounts with a visible
+  preface and a clean player — the earlier window-event version kept a stale
+  player instance across client-side navigation and missed the signal after the
+  first lesson. Restart does not bring the preface back; a new visit does.
 
 ### Knowledge base (پایگاه دانش)
 

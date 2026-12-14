@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { TypingSession } from "@/components/typing-session";
 import { FingerGuide } from "@/components/finger-guide";
 import { LessonIntro } from "@/components/lesson-intro";
-import { LessonPreface } from "@/components/lesson-preface";
+import { LessonRunner } from "@/components/lesson-runner";
 import { LessonToolbar } from "@/components/lesson-toolbar";
 import { courseFor, findLesson, localeOfLesson, nextLessonIn } from "@/data/course";
-import { FINGER_LABEL, KEY_ROWS } from "@/data/keyboard";
-import { FINGER_LABEL_FA, KEY_ROWS_FA } from "@/data/keyboard-fa";
-import { lessonText } from "@/data/lessons";
 import { getLocale } from "@/lib/locale";
 import { getDict } from "@/lib/i18n";
 
@@ -39,7 +35,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
     <div className="lesson-page mx-auto max-w-4xl px-5 py-10">
       <LessonToolbar nextId={nextId} />
 
-      <LessonPreface>
+      <LessonRunner key={lesson.id} lesson={lesson} isFa={isFa} locale={locale} t={t}>
         <LessonIntro lesson={lesson} total={total} isFa={isFa} />
 
         <FingerGuide
@@ -48,20 +44,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
           defaultOpen={lesson.number === 1}
           layout={isFa ? "fa" : "en"}
         />
-      </LessonPreface>
-
-      <TypingSession
-        mode="lesson"
-        lessonId={lesson.id}
-        text={lessonText(lesson)}
-        targetWpm={lesson.targetWpm}
-        targetAccuracy={lesson.targetAccuracy}
-        dir={isFa ? "rtl" : "ltr"}
-        rows={isFa ? KEY_ROWS_FA : KEY_ROWS}
-        labels={isFa ? FINGER_LABEL_FA : FINGER_LABEL}
-        locale={locale}
-        t={t}
-      />
+      </LessonRunner>
     </div>
   );
 }
