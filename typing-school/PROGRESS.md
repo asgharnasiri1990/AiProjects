@@ -137,6 +137,21 @@ v1 shipped in English; the Persian course and UI are in.
   Persian keyboard, speed/accuracy, and building the habit.
 - Linked from the header (desktop and mobile menu) and the footer.
 
+### Starting a lesson and the result sheet
+
+- Lessons now begin on **Space**, like the reference: before that, letters are
+  ignored and the card shows «برای شروع، کلید [فاصله] کیبوردتان را فشار دهید» with
+  a large فاصله button (tappable on touch). The timer starts on Space; the action
+  (`start`) does not type the first character.
+- `onStart` (preface collapse, scroll-to-top, touch keyboard) now fires when
+  `startedAt` is set, not on the first stroke. Practice and speed-test still start
+  on the first character.
+- The result sheet adds the reference-style target hint: «دقت بالای X٪ و سرعت
+  بالای Y کلمه در دقیقه برای رفتن به درس بعد کافی است؛ برای پنج ستاره …».
+- Course pages (`/courses/fa`, `/courses/en`) open with a hero like the
+  reference: title, long description (`courseFaLong` / `courseEnLong`), photo,
+  start-from-lesson-one and other-course buttons, then the lesson cards.
+
 ### End-of-lesson sheet
 
 - Finishing a lesson opens `lesson-result.tsx`: a modal that slides down from

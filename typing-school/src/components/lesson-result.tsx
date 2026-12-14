@@ -163,6 +163,17 @@ export function LessonResult(props: Props) {
           </table>
         </div>
 
+        <p className="mt-5 flex items-start gap-2 rounded-lg border border-line bg-surface p-3 text-[13px] leading-relaxed text-body">
+          <span aria-hidden className="mt-0.5 text-teal-dark">
+            ⓘ
+          </span>
+          <span>
+            دقت بالای {num(targetAccuracy, locale)}٪ و سرعت بالای {num(targetWpm, locale)} کلمه در
+            دقیقه برای رفتن به درس بعد کافی است؛ برای پنج ستاره دقت ۹۷٪ و سرعت ۱٫۳ برابر هدف را
+            بگیر.
+          </span>
+        </p>
+
         <div className="mt-7 flex flex-wrap items-center gap-2">
           <button
             type="button"

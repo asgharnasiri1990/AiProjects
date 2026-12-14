@@ -38,6 +38,8 @@ type SessionProps = {
   onExit?: () => void;
   /** Called on the first keystroke, before any other start feedback. */
   onStart?: () => void;
+  /** Lessons start on Space, like the reference site, not on the first letter. */
+  startOnSpace?: boolean;
   t: Record<DictKey, string>;
 };
 
@@ -59,6 +61,7 @@ type State = {
 
 type Action =
   | { type: "char"; char: string; at: number }
+  | { type: "start"; at: number }
   | { type: "backspace" }
   | { type: "finish"; at: number }
   | { type: "pause"; at: number }
@@ -80,6 +83,11 @@ const BLANK = {
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
+    case "start": {
+      if (state.startedAt || state.finishedAt) return state;
+      return { ...state, startedAt: action.at };
+    }
+
     case "char": {
       if (state.finishedAt || state.pausedAt || state.typed.length >= state.target.length) {
         return state;
@@ -171,6 +179,7 @@ export function TypingSession({
   locale = "en",
   onExit,
   onStart,
+  startOnSpace = false,
   t,
 }: SessionProps) {
   const [state, dispatch] = useReducer(reducer, undefined, () => ({
@@ -224,8 +233,23 @@ export function TypingSession({
   useEffect(() => {
     if (paused || finished) return;
 
+    const waitingForSpace = startOnSpace && state.startedAt === null;
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+      // Lessons wait for Space before the timer starts, like the reference site.
+      if (waitingForSpace) {
+        if (event.key === " ") {
+          event.preventDefault();
+          playKey("space");
+          dispatch({ type: "start", at: Date.now() });
+        } else if (event.key.length === 1 || event.key === "Backspace") {
+          event.preventDefault();
+        }
+        return;
+      }
+
       if (event.key === "Backspace") {
         event.preventDefault();
         dispatch({ type: "backspace" });
@@ -238,7 +262,7 @@ export function TypingSession({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [paused, finished]);
+  }, [paused, finished, startOnSpace, state.startedAt]);
 
   // Live clock while a session is running.
   useEffect(() => {
@@ -276,7 +300,7 @@ export function TypingSession({
     onStartRef.current = onStart;
   });
   useEffect(() => {
-    if (state.strokes === 0 || announcedStart.current) return;
+    if (!state.startedAt || announcedStart.current) return;
     announcedStart.current = true;
     // Touch devices — or a phone-sized landscape screen — have no physical
     // keyboard to rely on: bring up the tappable one.
@@ -287,7 +311,7 @@ export function TypingSession({
       phoneLandscape;
     if (touch) setKeyboardOverride(true);
     onStartRef.current?.();
-  }, [state.strokes]);
+  }, [state.startedAt]);
 
   // Persist exactly once per attempt.
   useEffect(() => {
@@ -327,6 +351,14 @@ export function TypingSession({
 
   /** Tap on the on-screen keyboard: sends the expected character when it fits. */
   function handleKey(key: KeyDef) {
+    if (startOnSpace && state.startedAt === null) {
+      if (key.id === "Space") {
+        playKey("space");
+        dispatch({ type: "start", at: Date.now() });
+      }
+      return;
+    }
+
     if (key.wide) {
       if (key.id === "Space") dispatch({ type: "char", char: " ", at: Date.now() });
       return;
@@ -400,7 +432,7 @@ export function TypingSession({
       </div>
 
       <div className="player-card relative rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
-        {!state.startedAt && !finished && (
+        {!state.startedAt && !finished && !startOnSpace && (
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-teal-dark">
             {t.sessionStartTyping}
           </p>
@@ -426,6 +458,23 @@ export function TypingSession({
             );
           })}
         </p>
+
+        {startOnSpace && !state.startedAt && !finished && (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-body">
+            <span>{t.sessionStartSpaceBefore}</span>
+            <button
+              type="button"
+              onClick={() => {
+                playKey("space");
+                dispatch({ type: "start", at: Date.now() });
+              }}
+              className="min-w-[130px] rounded-md border-2 border-teal bg-white px-6 py-2 text-base font-semibold text-ink shadow-sm transition-colors hover:bg-teal-soft"
+            >
+              {t.sessionSpaceKey}
+            </button>
+            <span>{t.sessionStartSpaceAfter}</span>
+          </div>
+        )}
 
         {paused && (
           <div className="absolute inset-0 grid place-items-center rounded-xl bg-white/85 backdrop-blur-[2px]">

@@ -67,6 +67,10 @@ const en = {
   courseFaDesc: "From ش and س to the Persian number row — 20 lessons.",
   courseEnDesc: "From j and f to the English number row — 25 lessons.",
   courseStart: "View the lessons",
+  courseFaLong:
+    "Learn Persian touch typing step by step, from the home row to the Persian number row. Every lesson is short and its drills use only the letters you have learned so far.",
+  courseEnLong:
+    "English touch typing for anyone who works on an English keyboard: home row letters through punctuation and numbers. Twenty-five short lessons with real text and a star rating for each.",
   lessonWord: "lessons",
   lessonKeys: "Practice keys",
 
@@ -145,6 +149,9 @@ const en = {
   sessionStars: "stars",
   sessionStarsHint: "Keep practising: five stars needs both speed and accuracy.",
   sessionThumb: "thumb",
+  sessionSpaceKey: "Space",
+  sessionStartSpaceBefore: "Press the",
+  sessionStartSpaceAfter: "key on your keyboard to begin.",
   guideTitle: "Before you start: where the hands go",
   guideStep1: "Rest your fingers on the home row — the eight keys in the middle of the keyboard.",
   guideStep2En:
@@ -237,6 +244,10 @@ const fa: Record<DictKey, string> = {
   courseFaDesc: "از ش و س تا ردیف اعداد فارسی — ۲۰ درس.",
   courseEnDesc: "از j و f تا ردیف اعداد انگلیسی — ۲۵ درس.",
   courseStart: "دیدن درس‌ها",
+  courseFaLong:
+    "در این دوره تایپ ده‌انگشتی فارسی را قدم‌به‌قدم یاد می‌گیری؛ از حروف ردیف خانه تا اعداد فارسی. هر درس کوتاه است و تمرین‌هایش فقط از حروف آموخته‌شده ساخته شده‌اند تا هر حرکت را چند بار تکرار کنی.",
+  courseEnLong:
+    "دورهٔ تایپ ده‌انگشتی انگلیسی برای کسانی است که با کیبورد انگلیسی کار می‌کنند: از حروف ردیف خانه تا نشانه‌ها و اعداد. بیست‌وپنج درس کوتاه با متن‌های واقعی و ستاره برای هر درس.",
   lessonWord: "درس",
   lessonKeys: "حروف تمرینی",
 
@@ -315,6 +326,9 @@ const fa: Record<DictKey, string> = {
   sessionStars: "ستاره",
   sessionStarsHint: "برای پنج ستاره باید هم دقت و هم سرعت بالا برود.",
   sessionThumb: "شست",
+  sessionSpaceKey: "فاصله",
+  sessionStartSpaceBefore: "برای شروع، کلید",
+  sessionStartSpaceAfter: "کیبوردتان را فشار دهید.",
   guideTitle: "قبل از شروع: جای دست‌ها",
   guideStep1: "انگشت‌ها را روی ردیف خانه بگذار — همان هشت کلید وسط صفحه‌کلید.",
   guideStep2En:

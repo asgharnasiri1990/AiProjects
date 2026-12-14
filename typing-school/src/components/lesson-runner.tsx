@@ -41,6 +41,7 @@ export function LessonRunner({
         key={lesson.id}
         mode="lesson"
         lessonId={lesson.id}
+        startOnSpace
         text={lessonText(lesson)}
         targetWpm={lesson.targetWpm}
         targetAccuracy={lesson.targetAccuracy}
