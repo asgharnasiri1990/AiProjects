@@ -22,7 +22,7 @@ export function SiteHeader({ locale, t }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-5">
+      <div className="app-header-inner mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-5">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
           <span
             aria-hidden
@@ -64,7 +64,7 @@ export function SiteHeader({ locale, t }: HeaderProps) {
         </div>
       </div>
 
-      <nav aria-label="Main" className="grid grid-cols-4 gap-1 border-t border-line px-2 py-2 sm:hidden">
+      <nav aria-label="Main" className="app-header-nav grid grid-cols-4 gap-1 border-t border-line px-2 py-2 sm:hidden">
         {links.map((link) => {
           const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (

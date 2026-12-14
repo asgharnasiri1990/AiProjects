@@ -135,3 +135,71 @@ html[dir="rtl"] body {
 .no-bar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------------------------------------------------------------------------
+   Landscape phones: the player has to fit above the fold so it can be used
+   with the on-screen keyboard. Tighten the chrome, not the content.
+   --------------------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .app-header-inner {
+    height: 2.5rem;
+  }
+  .app-header-nav {
+    display: none;
+  }
+  .lesson-page {
+    padding: 0.25rem 0.75rem;
+  }
+  .lesson-page nav {
+    display: none;
+  }
+  .finger-guide {
+    display: none;
+  }
+
+  .player > * + * {
+    margin-top: 0.375rem !important;
+  }
+  .player .session-head,
+  .session-bar,
+  .player-card > p:first-child {
+    display: none;
+  }
+
+  .player-card {
+    padding: 0.5rem 0.75rem;
+  }
+  .player [data-testid="stream"] {
+    max-height: 4.25rem;
+    overflow-y: auto;
+  }
+  .stream {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .stream-fa {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .session-controls {
+    gap: 0.375rem;
+  }
+  .session-controls > p {
+    font-size: 11px;
+  }
+  .session-controls button {
+    padding: 0.25rem 0.5rem;
+    font-size: 11px;
+  }
+
+  .session-keys > div > div {
+    min-width: 0 !important;
+    gap: 3px;
+  }
+  .session-keys button {
+    height: 1.75rem;
+    border-radius: 4px;
+    font-size: 9px;
+  }
+}

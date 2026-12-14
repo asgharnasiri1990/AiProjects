@@ -117,6 +117,18 @@ src/app/lessons/[slug]      one lesson, driven by the player
 - **The on-screen keyboard must stay LTR.** Its wrapper carries `dir="ltr"` on
   purpose: a physical keyboard never mirrors, even when the page is RTL. Removing
   it flips Tab to the right-hand side and puts ۰ next to the Tab key.
+- **Sounds are synthesised, not files.** `src/lib/sound.ts` builds a filtered
+  noise burst plus a low thock with Web Audio; the on/off preference lives in
+  `localStorage` (`typing-school.sound.v1`) behind `useSyncExternalStore`. Never
+  ship audio files for this — nothing to load, nothing to licence.
+- **Keys are tappable.** `VirtualKeyboard` takes `onKey`; the player passes
+  `handleKey`, which sends the expected character when the tapped key matches it
+  case-insensitively. That is what makes touch practice work, so keep the keys
+  as `<button>`s and keep `onKey` wired.
+- **Landscape phones are a supported layout**, not an afterthought: a
+  `max-height: 560px` media query hides the title/stats, breadcrumb, finger guide
+  and progress bar, shrinks the stream, and drops key height to 1.75rem so the
+  stream and the full keyboard fit in one screen.
 
 ## Photos
 
