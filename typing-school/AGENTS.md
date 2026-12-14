@@ -129,6 +129,13 @@ src/app/lessons/[slug]      one lesson, driven by the player
   `handleKey`, which sends the expected character when the tapped key matches it
   case-insensitively. That is what makes touch practice work, so keep the keys
   as `<button>`s and keep `onKey` wired.
+- **`HandGuide` mirrors the hint, it does not compute it.** It receives the same
+  `finger`/`shift` the keyboard uses: Shift lights the opposite pinky, a space
+  lights the right thumb, and the player's text names the thumb. It is decorative
+  (`aria-hidden`) so the accessible path stays the hint line.
+- **Badges are derived, never stored.** `src/lib/badges.ts` computes every badge
+  from the progress records (`badgeStats`), so they cannot drift; Persian copy
+  lives with them because the site is Persian-only.
 - **Landscape phones are a supported layout**, not an afterthought: a
   `max-height: 560px` media query hides the title/stats, breadcrumb, finger guide
   and progress bar, shrinks the stream, and drops key height to 1.75rem so the

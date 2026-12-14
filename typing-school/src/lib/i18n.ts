@@ -142,6 +142,7 @@ const en = {
   sessionChart: "Progress chart",
   sessionStars: "stars",
   sessionStarsHint: "Keep practising: five stars needs both speed and accuracy.",
+  sessionThumb: "thumb",
   guideTitle: "Before you start: where the hands go",
   guideStep1: "Rest your fingers on the home row — the eight keys in the middle of the keyboard.",
   guideStep2En:
@@ -309,6 +310,7 @@ const fa: Record<DictKey, string> = {
   sessionChart: "نمودار پیشرفت",
   sessionStars: "ستاره",
   sessionStarsHint: "برای پنج ستاره باید هم دقت و هم سرعت بالا برود.",
+  sessionThumb: "شست",
   guideTitle: "قبل از شروع: جای دست‌ها",
   guideStep1: "انگشت‌ها را روی ردیف خانه بگذار — همان هشت کلید وسط صفحه‌کلید.",
   guideStep2En:

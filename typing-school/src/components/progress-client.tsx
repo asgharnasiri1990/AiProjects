@@ -5,6 +5,8 @@ import { LESSONS } from "@/data/lessons";
 import { LESSONS_FA } from "@/data/lessons-fa";
 import { resetProgress, useProgress } from "@/lib/progress";
 import { ProgressChart } from "@/components/progress-chart";
+import { BadgeGrid } from "@/components/badge-grid";
+import { badgeStats } from "@/lib/badges";
 import { num, type DictKey, type Locale } from "@/lib/i18n";
 
 export function ProgressClient({
@@ -36,15 +38,19 @@ export function ProgressClient({
 
   if (nothingYet) {
     return (
-      <div className="mt-8 rounded-xl border border-dashed border-line-strong bg-surface p-8 text-center">
-        <p className="text-sm text-body">{t.progressEmpty}</p>
-        <Link
-          href="/lessons/fa-1"
-          className="mt-4 inline-block rounded-md bg-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
-        >
-          {t.progressStartCta}
-        </Link>
-      </div>
+      <>
+        <div className="mt-8 rounded-xl border border-dashed border-line-strong bg-surface p-8 text-center">
+          <p className="text-sm text-body">{t.progressEmpty}</p>
+          <Link
+            href="/lessons/fa-1"
+            className="mt-4 inline-block rounded-md bg-teal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-teal-dark"
+          >
+            {t.progressStartCta}
+          </Link>
+        </div>
+
+        <BadgeGrid stats={badgeStats(progress)} />
+      </>
     );
   }
 
@@ -63,6 +69,8 @@ export function ProgressClient({
           value={progress.speedTest ? `${num(progress.speedTest.bestWpm, locale)} WPM` : "—"}
         />
       </dl>
+
+      <BadgeGrid stats={badgeStats(progress)} />
 
       {groups.map(({ key, title, course }) => (
         <section key={key} className="mt-10">
