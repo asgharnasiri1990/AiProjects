@@ -32,7 +32,7 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
   const isFa = localeOfLesson(lesson.id) === "fa";
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-10">
+    <div className="lesson-page mx-auto max-w-4xl px-5 py-10">
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-muted">
         <Link href="/lessons" className="hover:text-teal-dark">
           {t.lessonBreadcrumb}

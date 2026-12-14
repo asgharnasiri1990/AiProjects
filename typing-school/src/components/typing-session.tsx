@@ -6,8 +6,9 @@ import { VirtualKeyboard } from "@/components/virtual-keyboard";
 import { FINGER_LABEL, KEY_ROWS, hintFromRows, type Finger, type KeyDef } from "@/data/keyboard";
 import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
+import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
-import { statsFor } from "@/lib/stats";
+import { starsFor, statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
 
@@ -47,6 +48,8 @@ type State = {
   pausedMs: number;
   /** Timestamp of the last wrong key, for the red flash. */
   errorAt: number | null;
+  /** The most recent character, for the sound engine. */
+  lastChar: string | null;
 };
 
 type Action =
@@ -67,6 +70,7 @@ const BLANK = {
   pausedAt: null,
   pausedMs: 0,
   errorAt: null,
+  lastChar: null,
 } as const;
 
 function reducer(state: State, action: Action): State {
@@ -92,6 +96,7 @@ function reducer(state: State, action: Action): State {
           },
           startedAt: state.startedAt ?? action.at,
           errorAt: action.at,
+          lastChar: action.char,
         };
       }
 
@@ -105,6 +110,7 @@ function reducer(state: State, action: Action): State {
         startedAt: state.startedAt ?? action.at,
         finishedAt: done ? action.at : null,
         errorAt: null,
+        lastChar: action.char,
       };
     }
 
@@ -168,6 +174,8 @@ export function TypingSession({
   const [now, setNow] = useState(() => Date.now());
   const [showKeyboard, setShowKeyboard] = useState(false);
   const recorded = useRef(false);
+  const soundOn = useSoundEnabled();
+  const prevErrors = useRef(0);
 
   const finished = state.finishedAt !== null;
   const paused = state.pausedAt !== null;
@@ -191,6 +199,7 @@ export function TypingSession({
   const fingerLabel = hint.finger ? (labels[hint.finger] ?? FINGER_LABEL[hint.finger as Finger]) : "";
 
   const passed = stats.wpm >= targetWpm && stats.accuracy >= targetAccuracy;
+  const stars = mode === "lesson" ? starsFor(stats.wpm, stats.accuracy, targetWpm, targetAccuracy) : 0;
   const progress = Math.min(100, Math.round((state.typed.length / state.target.length) * 100));
   const secondsLeft =
     mode === "test" && timeLimit && state.startedAt
@@ -242,6 +251,14 @@ export function TypingSession({
     return () => window.clearInterval(id);
   }, [mode, timeLimit, running, state.startedAt, state.pausedMs]);
 
+  // Mechanical click on every keystroke; a lower, harder knock on a mistake.
+  useEffect(() => {
+    if (state.strokes === 0) return;
+    const wrong = state.errors > prevErrors.current;
+    prevErrors.current = state.errors;
+    playKey(wrong ? "error" : state.lastChar === " " ? "space" : "key");
+  }, [state.strokes, state.errors, state.lastChar]);
+
   // Persist exactly once per attempt.
   useEffect(() => {
     if (!finished || recorded.current) return;
@@ -252,16 +269,29 @@ export function TypingSession({
         wpm: stats.wpm,
         accuracy: stats.accuracy,
         passed: stats.wpm >= targetWpm && stats.accuracy >= targetAccuracy,
+        stars,
       });
     } else if (mode === "test") {
       recordSpeedTest(stats.wpm);
     }
-  }, [finished, mode, lessonId, stats.wpm, stats.accuracy, targetWpm, targetAccuracy]);
+  }, [finished, mode, lessonId, stats.wpm, stats.accuracy, targetWpm, targetAccuracy, stars]);
 
   function restart() {
     recorded.current = false;
+    prevErrors.current = 0;
     setNow(Date.now());
     dispatch({ type: "reset", target: makeText ? makeText() : text });
+  }
+
+  /** Tap on the on-screen keyboard: sends the expected character when it fits. */
+  function handleKey(key: KeyDef) {
+    if (key.wide) {
+      if (key.id === "Space") dispatch({ type: "char", char: " ", at: Date.now() });
+      return;
+    }
+    const char =
+      nextChar && key.label.toLowerCase() === nextChar.toLowerCase() ? nextChar : key.label;
+    dispatch({ type: "char", char, at: Date.now() });
   }
 
   function togglePause() {
@@ -273,8 +303,8 @@ export function TypingSession({
   const next = current ? nextLessonIn(current) : null;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="player space-y-6">
+      <div className="session-head flex flex-wrap items-end justify-between gap-4">
         <div>
           {title && <h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>}
           {subtitle && <p className="mt-1 text-sm">{subtitle}</p>}
@@ -303,7 +333,7 @@ export function TypingSession({
         </dl>
       </div>
 
-      <div className="h-1 w-full overflow-hidden rounded-full bg-surface-2">
+      <div className="session-bar h-1 w-full overflow-hidden rounded-full bg-surface-2">
         <div
           className="h-full rounded-full bg-teal transition-[width] duration-150"
           style={{
@@ -316,7 +346,7 @@ export function TypingSession({
         />
       </div>
 
-      <div className="relative rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
+      <div className="player-card relative rounded-xl border border-line bg-white p-6 shadow-[0_20px_50px_-40px_rgba(31,36,36,0.5)] sm:p-8">
         {!state.startedAt && !finished && (
           <p className="mb-4 text-xs font-medium uppercase tracking-[0.14em] text-teal-dark">
             {t.sessionStartTyping}
@@ -362,7 +392,7 @@ export function TypingSession({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="session-controls flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm">
           {hint.finger ? (
             <>
@@ -379,6 +409,18 @@ export function TypingSession({
         </p>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => toggleSound()}
+            aria-pressed={soundOn}
+            className={
+              soundOn
+                ? "rounded-md border border-teal/40 bg-teal-soft px-3 py-1.5 text-sm text-teal-dark transition-colors"
+                : "rounded-md border border-line-strong px-3 py-1.5 text-sm text-ink transition-colors hover:border-teal hover:text-teal-dark"
+            }
+          >
+            {soundOn ? t.sessionSoundOn : t.sessionSoundOff}
+          </button>
           <button
             type="button"
             onClick={() => setShowKeyboard((value) => !value)}
@@ -410,7 +452,11 @@ export function TypingSession({
         </div>
       </div>
 
-      {showKeyboard && <VirtualKeyboard nextChar={nextChar} rows={rows} />}
+      {showKeyboard && (
+        <div className="session-keys">
+          <VirtualKeyboard nextChar={nextChar} rows={rows} onKey={handleKey} />
+        </div>
+      )}
 
       {finished && (
         <div className="rounded-xl border border-teal/30 bg-teal-soft/60 p-6 sm:p-8">
@@ -435,6 +481,26 @@ export function TypingSession({
                 {fill(t.sessionErrors, { n: num(state.errors, locale) })} ·{" "}
                 {fill(t.sessionKeystrokes, { n: num(state.strokes, locale) })}
               </p>
+
+              {mode === "lesson" && (
+                <div className="mt-3">
+                  <div
+                    className="flex items-center gap-1 text-lg leading-none"
+                    aria-label={`${num(stars, locale)} ${t.sessionStars}`}
+                  >
+                    {[1, 2, 3, 4, 5].map((index) => (
+                      <span
+                        key={index}
+                        aria-hidden
+                        className={index <= stars ? "text-teal-dark" : "text-line-strong"}
+                      >
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  {stars < 5 && <p className="mt-1.5 text-xs text-muted">{t.sessionStarsHint}</p>}
+                </div>
+              )}
 
               {missed.length > 0 && (
                 <div className="mt-3">

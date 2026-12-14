@@ -61,7 +61,8 @@ v1 shipped in English; the Persian course and UI are in.
   to exactly 368px. Do not "tidy" it back to `max-w-6xl` or the cards shrink.
 - The reference uses photos behind the gradient; ours uses a faint oversized
   first key as the watermark, because its photographs are not ours to use.
-- A finished lesson keeps one quiet check at `neon/50`; nothing else was added.
+- A finished lesson shows a five-star rating in place of the old check: best
+  rating persisted per lesson, tiny stars at `neon/75`, quiet on the dark card.
 
 - Cards follow the reference site's shape: **درس یک** in large type and
   **حروف تمرینی: ش، س** in medium type, one letter separator (،). Status badges,
@@ -84,10 +85,23 @@ v1 shipped in English; the Persian course and UI are in.
   current character, and leave `typed` unchanged. Backspace is still allowed
   (utype's own keyboard has one); it only undoes correct progress.
 
+### Sound and touch
+
+- Mechanical click + low thock synthesised in `src/lib/sound.ts` (Web Audio), a
+  harder, lower knock on mistakes, with a persisted on/off toggle in the player.
+  No audio files.
+- On-screen keys are real buttons wired to `onKey`, so a phone can practise
+  without a physical keyboard; tapping the highlighted key sends the expected
+  character (case-insensitive match).
+- Landscape phones (`max-height: 560px`): header nav, breadcrumb, finger guide,
+  title/stats and progress bar collapse; the stream shrinks and the full keyboard
+  fits above the fold. Verified at 740×360.
+
 ### Persian
 
-- `ts-locale` cookie + header switch; the root layout sets `dir="rtl"`, loads
-  Vazirmatn, and every page reads its copy from `src/lib/i18n.ts`.
+- The site is Persian-only: `getLocale()` returns `"fa"`, `<html>` is always
+  `lang="fa" dir="rtl"`, Vazirmatn loads unconditionally, and copy comes from
+  `src/lib/i18n.ts`.
 - Persian keyboard (`keyboard-fa.ts`): standard fa-IR layout, آ on Shift+h,
   Persian digits, finger labels.
 - 20 Persian lessons (`lessons-fa.ts`): the 32 letters in keyboard-row order,

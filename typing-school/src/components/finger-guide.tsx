@@ -59,7 +59,7 @@ export function FingerGuide({
     <details
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
-      className="mb-8 rounded-xl border border-line bg-surface"
+      className="finger-guide mb-8 rounded-xl border border-line bg-surface"
     >
       <summary className="flex cursor-pointer items-center justify-between gap-3 px-5 py-4 text-lg font-semibold text-ink">
         {t.guideTitle}

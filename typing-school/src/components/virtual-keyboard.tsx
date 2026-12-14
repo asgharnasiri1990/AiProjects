@@ -40,6 +40,8 @@ type KeyboardProps = {
   compact?: boolean;
   /** Layout; defaults to English QWERTY. */
   rows?: KeyDef[][];
+  /** When provided, keys become tappable (touch practice). */
+  onKey?: (key: KeyDef) => void;
 };
 
 export function VirtualKeyboard({
@@ -47,6 +49,7 @@ export function VirtualKeyboard({
   lastChar,
   compact = false,
   rows = KEY_ROWS,
+  onKey,
 }: KeyboardProps) {
   const hint = hintFromRows(rows, nextChar);
   const last = hintFromRows(rows, lastChar);
@@ -63,6 +66,7 @@ export function VirtualKeyboard({
                 active={hint.key?.id === key.id || (hint.shift && key.label === "Shift")}
                 pressed={last.key?.id === key.id}
                 compact={compact}
+                onKey={onKey}
               />
             ))}
           </div>
@@ -77,19 +81,25 @@ function Key({
   active,
   pressed,
   compact,
+  onKey,
 }: {
   def: KeyDef;
   active: boolean;
   pressed: boolean;
   compact: boolean;
+  onKey?: (key: KeyDef) => void;
 }) {
   const finger: Finger = def.finger;
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={def.wide ? def.label : def.label}
+      onClick={() => onKey?.(def)}
       className={[
         "relative flex items-center justify-center rounded-[6px] border text-[11px] font-medium transition-colors",
         compact ? "h-8" : "h-10 sm:h-11",
+        onKey ? "cursor-pointer active:scale-[0.97]" : "cursor-default",
         active
           ? "border-teal bg-teal text-white shadow-[0_2px_10px_-4px_rgba(0,150,136,0.7)]"
           : pressed
@@ -108,6 +118,6 @@ function Key({
           style={{ backgroundColor: active ? "rgba(255,255,255,0.55)" : FINGER_COLOR[finger] }}
         />
       )}
-    </div>
+    </button>
   );
 }
