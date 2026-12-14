@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { CourseSwitcher } from "@/components/course-switcher";
+import { DesktopNav, MobileNav } from "@/components/site-nav";
 import type { DictKey, Locale } from "@/lib/i18n";
 
 type HeaderProps = {
@@ -11,13 +12,6 @@ type HeaderProps = {
 };
 
 export function SiteHeader({ locale, t }: HeaderProps) {
-  const pathname = usePathname();
-  const links = [
-    { href: "/lessons", label: t.navLessons },
-    { href: "/practice", label: t.navPractice },
-    { href: "/speed-test", label: t.navSpeed },
-    { href: "/progress", label: t.navProgress },
-  ];
   const startHref = locale === "fa" ? "/lessons/fa-1" : "/lessons/lesson-1";
 
   return (
@@ -33,25 +27,9 @@ export function SiteHeader({ locale, t }: HeaderProps) {
           <span className="text-[15px] font-semibold tracking-tight text-ink">{t.brand}</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
-          {links.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className={
-                  active
-                    ? "rounded-md bg-teal-soft px-3 py-2 text-sm font-medium text-teal-dark"
-                    : "rounded-md px-3 py-2 text-sm text-body transition-colors hover:bg-surface-2 hover:text-ink"
-                }
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <Suspense fallback={<div className="hidden sm:block" aria-hidden />}>
+          <DesktopNav />
+        </Suspense>
 
         <div className="flex shrink-0 items-center gap-2">
           <CourseSwitcher label={t.courseSwitchLabel} />
@@ -64,24 +42,9 @@ export function SiteHeader({ locale, t }: HeaderProps) {
         </div>
       </div>
 
-      <nav aria-label="Main" className="app-header-nav grid grid-cols-4 gap-1 border-t border-line px-2 py-2 sm:hidden">
-        {links.map((link) => {
-          const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={
-                active
-                  ? "rounded-md bg-teal-soft px-1 py-1.5 text-center text-[12px] font-medium text-teal-dark"
-                  : "rounded-md px-1 py-1.5 text-center text-[12px] text-body"
-              }
-            >
-              {link.label}
-            </Link>
-          );
-        })}
-      </nav>
+      <Suspense fallback={null}>
+        <MobileNav />
+      </Suspense>
     </header>
   );
 }

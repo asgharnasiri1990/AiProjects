@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { VirtualKeyboard } from "@/components/virtual-keyboard";
+import { HandGuide } from "@/components/hand-guide";
 import { FINGER_LABEL, KEY_ROWS, hintFromRows, type Finger, type KeyDef } from "@/data/keyboard";
 import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
@@ -392,6 +393,8 @@ export function TypingSession({
         )}
       </div>
 
+      <HandGuide finger={hint.finger} shift={hint.shift} space={nextChar === " "} />
+
       <div className="session-controls flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm">
           {hint.finger ? (
@@ -400,7 +403,7 @@ export function TypingSession({
               <span className="font-mono font-semibold text-ink">
                 {nextChar === " " ? "space" : nextChar}
               </span>{" "}
-              — <span className="text-ink">{fingerLabel}</span>
+              — <span className="text-ink">{nextChar === " " ? t.sessionThumb : fingerLabel}</span>
               {hint.shift && <span className="text-muted"> + Shift</span>}
             </>
           ) : (

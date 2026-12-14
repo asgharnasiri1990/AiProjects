@@ -97,6 +97,27 @@ v1 shipped in English; the Persian course and UI are in.
   title/stats and progress bar collapse; the stream shrinks and the full keyboard
   fits above the fold. Verified at 740×360.
 
+### Menus like utype
+
+- Header nav now mirrors the reference: گروه «دورههای آموزش تایپ» with فارسی/انگلیسی
+  and «تست سرعت تایپ» with فارسی/انگلیسی, plus تمرین and پیشرفت. Hover/focus opens
+  the desktop submenu; mobile gets a collapsible «منو» with the same tree.
+- Speed-test submenu links deep-link (`?lang=fa` / `?lang=en`) and the page seeds
+  its language tab from the query, so choosing from the menu lands on the right
+  text list. Active state compares the query, so only one entry highlights.
+- The header course switch is hidden outside `/lessons…` — the menus carry the
+  course choice now.
+
+### Hands and badges
+
+- Two stylised hands above the controls light the finger for the next key, the
+  opposite pinky for Shift and the right thumb for space; hidden in short
+  landscape so the keyboard still fits.
+- Twelve badges are derived from the progress records and render on `/progress`,
+  locked ones showing their condition. Verified: finishing `fa-2` at 100% /
+  5 stars stored `bestStars: 5`, the card showed five stars, and the badge page
+  read `0 از 12` before any attempt.
+
 ### Persian
 
 - The site is Persian-only: `getLocale()` returns `"fa"`, `<html>` is always

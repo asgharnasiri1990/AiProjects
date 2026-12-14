@@ -28,6 +28,10 @@ export function CourseSwitcher({ label }: { label: string }) {
   const here = current(pathname);
   const active: Lang = here?.lang ?? "fa";
 
+  // The menus now carry the course choice; the header switch only matters where
+  // a lesson is open, so it stays out of the way on the other pages.
+  if (!pathname.startsWith("/lessons")) return null;
+
   function go(lang: Lang) {
     if (lang === active && here) return;
 
