@@ -14,6 +14,7 @@ export function LessonCard({ lesson, locale }: { lesson: Lesson; locale: Locale 
   const t = getDict(locale);
   const progress = useProgress();
   const done = progress.lessons[lesson.id]?.completed ?? false;
+  const bestStars = Math.max(1, progress.lessons[lesson.id]?.bestStars ?? 0);
   const watermark = lesson.newKeys[0] ?? "";
 
   return (
@@ -30,19 +31,18 @@ export function LessonCard({ lesson, locale }: { lesson: Lesson; locale: Locale 
 
       {done && (
         <span
-          title={t.progressDone}
-          aria-label={t.progressDone}
-          className="absolute end-4 top-4 text-neon/50 transition-colors group-hover:text-neon"
+          aria-label={`${bestStars} ${t.sessionStars}`}
+          className="absolute end-4 top-4 flex gap-0.5 text-[11px] leading-none"
         >
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden>
-            <path
-              d="M2.5 8.5l3.4 3.4L13.5 4"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {[1, 2, 3, 4, 5].map((index) => (
+            <span
+              key={index}
+              aria-hidden
+              className={index <= bestStars ? "text-neon/75" : "text-white/15"}
+            >
+              ★
+            </span>
+          ))}
         </span>
       )}
 

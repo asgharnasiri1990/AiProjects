@@ -8,7 +8,7 @@ import { findLesson, nextLessonIn } from "@/data/course";
 import { recordLesson, recordSpeedTest } from "@/lib/progress";
 import { playKey, toggleSound, useSoundEnabled } from "@/lib/sound";
 import { fill, num, type DictKey, type Locale } from "@/lib/i18n";
-import { statsFor } from "@/lib/stats";
+import { starsFor, statsFor } from "@/lib/stats";
 
 type Mode = "lesson" | "practice" | "test";
 
@@ -199,6 +199,7 @@ export function TypingSession({
   const fingerLabel = hint.finger ? (labels[hint.finger] ?? FINGER_LABEL[hint.finger as Finger]) : "";
 
   const passed = stats.wpm >= targetWpm && stats.accuracy >= targetAccuracy;
+  const stars = mode === "lesson" ? starsFor(stats.wpm, stats.accuracy, targetWpm, targetAccuracy) : 0;
   const progress = Math.min(100, Math.round((state.typed.length / state.target.length) * 100));
   const secondsLeft =
     mode === "test" && timeLimit && state.startedAt
@@ -268,11 +269,12 @@ export function TypingSession({
         wpm: stats.wpm,
         accuracy: stats.accuracy,
         passed: stats.wpm >= targetWpm && stats.accuracy >= targetAccuracy,
+        stars,
       });
     } else if (mode === "test") {
       recordSpeedTest(stats.wpm);
     }
-  }, [finished, mode, lessonId, stats.wpm, stats.accuracy, targetWpm, targetAccuracy]);
+  }, [finished, mode, lessonId, stats.wpm, stats.accuracy, targetWpm, targetAccuracy, stars]);
 
   function restart() {
     recorded.current = false;
@@ -479,6 +481,26 @@ export function TypingSession({
                 {fill(t.sessionErrors, { n: num(state.errors, locale) })} ·{" "}
                 {fill(t.sessionKeystrokes, { n: num(state.strokes, locale) })}
               </p>
+
+              {mode === "lesson" && (
+                <div className="mt-3">
+                  <div
+                    className="flex items-center gap-1 text-lg leading-none"
+                    aria-label={`${num(stars, locale)} ${t.sessionStars}`}
+                  >
+                    {[1, 2, 3, 4, 5].map((index) => (
+                      <span
+                        key={index}
+                        aria-hidden
+                        className={index <= stars ? "text-teal-dark" : "text-line-strong"}
+                      >
+                        ★
+                      </span>
+                    ))}
+                  </div>
+                  {stars < 5 && <p className="mt-1.5 text-xs text-muted">{t.sessionStarsHint}</p>}
+                </div>
+              )}
 
               {missed.length > 0 && (
                 <div className="mt-3">

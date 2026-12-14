@@ -113,6 +113,7 @@ const en = {
   progressBestWpm: "Best lesson WPM",
   progressBestAcc: "Best accuracy",
   progressSpeedTest: "Speed test",
+  progressStars: "Stars",
   progressReset: "Reset all progress",
   progressColLesson: "Lesson",
   progressColWpm: "Best WPM",
@@ -139,6 +140,8 @@ const en = {
   sessionSoundOff: "Sound off",
   sessionMissed: "Most missed keys",
   sessionChart: "Progress chart",
+  sessionStars: "stars",
+  sessionStarsHint: "Keep practising: five stars needs both speed and accuracy.",
   guideTitle: "Before you start: where the hands go",
   guideStep1: "Rest your fingers on the home row — the eight keys in the middle of the keyboard.",
   guideStep2En:
@@ -277,6 +280,7 @@ const fa: Record<DictKey, string> = {
   progressBestWpm: "بهترین سرعت درس",
   progressBestAcc: "بهترین دقت",
   progressSpeedTest: "تست سرعت",
+  progressStars: "ستاره‌ها",
   progressReset: "پاک‌کردن همه پیشرفت",
   progressColLesson: "درس",
   progressColWpm: "بهترین سرعت",
@@ -303,6 +307,8 @@ const fa: Record<DictKey, string> = {
   sessionSoundOff: "صدا خاموش",
   sessionMissed: "بیشترین اشتباه",
   sessionChart: "نمودار پیشرفت",
+  sessionStars: "ستاره",
+  sessionStarsHint: "برای پنج ستاره باید هم دقت و هم سرعت بالا برود.",
   guideTitle: "قبل از شروع: جای دست‌ها",
   guideStep1: "انگشت‌ها را روی ردیف خانه بگذار — همان هشت کلید وسط صفحه‌کلید.",
   guideStep2En:

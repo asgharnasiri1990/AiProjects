@@ -117,6 +117,10 @@ src/app/lessons/[slug]      one lesson, driven by the player
 - **The on-screen keyboard must stay LTR.** Its wrapper carries `dir="ltr"` on
   purpose: a physical keyboard never mirrors, even when the page is RTL. Removing
   it flips Tab to the right-hand side and puts ۰ next to the Tab key.
+- **Stars follow TypingClub.** `starsFor()` in `src/lib/stats.ts` gives 1–5: one
+  for finishing, then accuracy ≥ target, speed ≥ target, accuracy ≥ 97 and speed
+  ≥ 1.3× target. The best rating is stored in the progress record and is what the
+  lesson card and `/progress` show; never recompute it from `lastWpm`.
 - **Sounds are synthesised, not files.** `src/lib/sound.ts` builds a filtered
   noise burst plus a low thock with Web Audio; the on/off preference lives in
   `localStorage` (`typing-school.sound.v1`) behind `useSyncExternalStore`. Never

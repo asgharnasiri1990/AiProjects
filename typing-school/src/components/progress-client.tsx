@@ -30,6 +30,8 @@ export function ProgressClient({
   const completed = allRecords.filter((record) => record.completed).length;
   const bestLessonWpm = allRecords.reduce((best, record) => Math.max(best, record.bestWpm), 0);
   const bestAccuracy = allRecords.reduce((best, record) => Math.max(best, record.bestAccuracy), 0);
+  const totalStars = allRecords.reduce((sum, record) => sum + (record.bestStars ?? 0), 0);
+  const maxStars = (LESSONS_FA.length + LESSONS.length) * 5;
   const nothingYet = allRecords.length === 0 && !progress.speedTest;
 
   if (nothingYet) {
@@ -48,10 +50,14 @@ export function ProgressClient({
 
   return (
     <>
-      <dl className="mt-8 grid gap-3 sm:grid-cols-4">
+      <dl className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Summary label={t.progressLessonsDone} value={num(completed, locale)} />
         <Summary label={t.progressBestWpm} value={num(bestLessonWpm, locale)} />
         <Summary label={t.progressBestAcc} value={`${num(bestAccuracy, locale)}%`} />
+        <Summary
+          label={t.progressStars}
+          value={`${num(totalStars, locale)} / ${num(maxStars, locale)}`}
+        />
         <Summary
           label={t.progressSpeedTest}
           value={progress.speedTest ? `${num(progress.speedTest.bestWpm, locale)} WPM` : "—"}

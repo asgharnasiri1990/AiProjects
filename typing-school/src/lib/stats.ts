@@ -57,3 +57,21 @@ export function statsFor(
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
+
+/**
+ * TypingClub-style rating, 1–5. One star for finishing, then accuracy, speed,
+ * near-perfect accuracy and well-above-target speed each add one.
+ */
+export function starsFor(
+  wpm: number,
+  accuracy: number,
+  targetWpm: number,
+  targetAccuracy: number,
+): number {
+  let stars = 1;
+  if (accuracy >= targetAccuracy) stars += 1;
+  if (wpm >= targetWpm) stars += 1;
+  if (accuracy >= 97) stars += 1;
+  if (wpm >= Math.round(targetWpm * 1.3)) stars += 1;
+  return Math.min(5, stars);
+}

@@ -20,6 +20,8 @@ export type LessonRecord = {
   lastWpm: number;
   lastAccuracy: number;
   completed: boolean;
+  /** Best star rating (0–5), TypingClub-style. */
+  bestStars: number;
   updatedAt: number;
 };
 
@@ -93,7 +95,7 @@ export function useProgress(): ProgressState {
 
 export function recordLesson(
   lessonId: string,
-  result: { wpm: number; accuracy: number; passed: boolean },
+  result: { wpm: number; accuracy: number; passed: boolean; stars: number },
 ) {
   ensureLoaded();
   const previous = state.lessons[lessonId];
@@ -104,6 +106,7 @@ export function recordLesson(
     lastWpm: result.wpm,
     lastAccuracy: result.accuracy,
     completed: (previous?.completed ?? false) || result.passed,
+    bestStars: Math.max(previous?.bestStars ?? 0, result.stars),
     updatedAt: Date.now(),
   };
 

@@ -61,7 +61,8 @@ v1 shipped in English; the Persian course and UI are in.
   to exactly 368px. Do not "tidy" it back to `max-w-6xl` or the cards shrink.
 - The reference uses photos behind the gradient; ours uses a faint oversized
   first key as the watermark, because its photographs are not ours to use.
-- A finished lesson keeps one quiet check at `neon/50`; nothing else was added.
+- A finished lesson shows a five-star rating in place of the old check: best
+  rating persisted per lesson, tiny stars at `neon/75`, quiet on the dark card.
 
 - Cards follow the reference site's shape: **درس یک** in large type and
   **حروف تمرینی: ش، س** in medium type, one letter separator (،). Status badges,
