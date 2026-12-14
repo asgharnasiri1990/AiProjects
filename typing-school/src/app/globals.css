@@ -150,6 +150,10 @@ html[dir="rtl"] body {
   .lesson-page nav {
     display: none;
   }
+  .lesson-intro,
+  .lesson-toolbar {
+    display: none;
+  }
   .finger-guide {
     display: none;
   }

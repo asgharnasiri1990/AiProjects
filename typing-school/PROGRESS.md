@@ -97,6 +97,14 @@ v1 shipped in English; the Persian course and UI are in.
   title/stats and progress bar collapse; the stream shrinks and the full keyboard
   fits above the fold. Verified at 740×360.
 
+### Lesson page layout (utype-style)
+
+- Each lesson opens with a toolbar (نمودار پیشرفت / فهرست درسها / درس بعدی), then an
+  article block (`lesson-intro.tsx`: course eyebrow, big title, what the drill
+  teaches, lesson N of M, target speed and accuracy), then the finger guide and
+  the player. The player itself no longer prints a title — the article owns the h1.
+- In short landscape the toolbar and intro are hidden so the keyboard still fits.
+
 ### Knowledge base (پایگاه دانش)
 
 - New `/docs` index and `/docs/[slug]` articles, statically generated from
